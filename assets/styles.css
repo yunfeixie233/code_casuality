@@ -806,8 +806,9 @@ a.btn{text-decoration:none}
 .reel .case-bar::before{transition:none}
 .case-n{position:absolute;z-index:1;left:6px;top:6px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:600 var(--fs-1)/1 var(--text);font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:background-color .25s var(--ease),color .25s var(--ease)}
 .case[aria-pressed=true] .case-n{background:var(--ink);color:#fff}
-@media (min-width:1000px){.reel{align-self:start;margin:0}}
-@media (min-width:1200px){.reel-set{padding:10px 9px 11px}}
+/* beside the code the picker fills its row, so it ends on the same line as the code when the code is the taller */
+@media (min-width:1000px){.reel{align-self:stretch;margin:0}}
+@media (min-width:1200px){.reel-set{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:10px 9px 11px}}
 /* where the column under the stage is narrow, three tasks side by side leave videos too small to read:
    the tasks go one under another, each with its name at the left of its row of videos */
 @media (max-width:699px),(min-width:1000px) and (max-width:1199px){

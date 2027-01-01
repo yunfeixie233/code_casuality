@@ -31,7 +31,7 @@ window.SITE = {
     first: "F01",
     groups: [
       { id: "video", name: "Video generation", cases: [
-        { id: "H02", edit: true, name: "Change the yellow dress to navy",
+        { id: "H02", edit: true, chip: "Recolor", name: "Change the yellow dress to navy",
           ask: "Change the yellow dress to navy. Keep all three presenters in view.",
           input: "your video",
           tags: ["Input video", "SAM 3 tracks the dress", "The program’s draft", "Rendered by the video model"],
@@ -99,12 +99,12 @@ window.SITE = {
     lede: "One workflow, three kinds of application, {cases} examples. Pick a tile to go to its examples.",
     groups: [
       { id: "video", title: ["Character and scene video", "generation and editing"], short: "Video generation and editing", parts: [
-        { id: "video-rows", rows: ["editing", "sim"] }
+        { id: "video-rows", rows: ["generation", "editing"] }
       ] },
       { id: "world", title: ["Causal dynamics", "in world modeling"], short: "Causal dynamics in world modeling",
         lede: "Code as Causality delivers precise causal dynamics across fluids, microscopic systems, mechanics, waves, optics, fields, chemistry, reasoning, and robotics, without external physics simulators or Blender. All reasoning is expressed directly in code.",
         parts: [
-          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning", "manipulation"] }
+          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "sim", "reasoning", "manipulation"] }
         ] },
       // An interactive world model with action control: the worlds that take keys.
       { id: "action", title: ["Heuristic", "world model"],
@@ -213,7 +213,32 @@ window.SITE = {
   // Clip IDs are permanent media keys, independent of the row in which they appear.
   world: [
     {
-      id: "editing", title: "Scene editing",
+      id: "generation", title: "Video generation",
+      clips: [
+        { id: "S03", chip: "Residual heat", ask: "Lift a warm hand from the desk",
+          law: ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"],
+          base: "The hand leaves no heat trace.",
+          ours: "A warm handprint remains on the desk." },
+        { id: "W07", chip: "Vibrating plate", ask: "Increase the vibration frequency of a plate covered in salt",
+          law: ["Move grains toward the nodal lines.", "drift = -np.sign(f)[:,None]*gunit"],
+          base: "The grains form a broken ring near the edges of the plate.",
+          ours: "The grains trace a symmetric pattern across the plate." },
+        { id: "W02", chip: "Polarization", ask: "Turn a polarizer over a white screen",
+          law: ["Calculate how much light gets through.", "transmission = .009+.991*np.cos(angle[t])**2"],
+          base: "The covered part of the screen stays white as the sheet turns.",
+          ours: "The covered area darkens while the exposed corners stay bright." },
+        { id: "M09", chip: "Milk acidity", ask: "Add a pH indicator to three milk samples",
+          law: ["Spread the color through the milk.", "mixed=smooth(elapsed/29.)"],
+          base: "All three samples stay nearly white.",
+          ours: "The first sample turns green and the other two turn shades of yellow." },
+        { id: "D03", chip: "Dye mixing", ask: "Pour oil and food coloring into water",
+          law: ["Compute dye absorption along each vertical strand.", "amount=1-np.exp(-1.32*density-0.91*fine-0.72*diffuse)"],
+          base: "A single large blue blob hangs beneath the oil.",
+          ours: "Small droplets pass through the oil and leave blue streaks in the water." }
+      ]
+    },
+    {
+      id: "editing", title: "General editing",
       clips: [
         { id: "H09", edit: true, chip: "Object removal", ask: "Remove the dog and leave the red blanket still",
           law: ["Sample the exposed red fleece.", "fleece = texture(5,258,131,472,37,1.0)"],
@@ -356,11 +381,7 @@ window.SITE = {
         { id: "D01", chip: "Capillary rise", ask: "Compare capillary rise in water and oil",
           law: ["Advance the capillary front under Washburn’s law.", "h = np.sqrt(h*h+K*dt*max(0.,1.-h/limit))"],
           base: "Both paper strips barely wick, then turn dry white again.",
-          ours: "Blue water climbs near the top while viscous oil rises more slowly." },
-        { id: "D03", chip: "Dye mixing", ask: "Pour oil and food coloring into water",
-          law: ["Compute dye absorption along each vertical strand.", "amount=1-np.exp(-1.32*density-0.91*fine-0.72*diffuse)"],
-          base: "A single large blue blob hangs beneath the oil.",
-          ours: "Small droplets pass through the oil and leave blue streaks in the water." }
+          ours: "Blue water climbs near the top while viscous oil rises more slowly." }
       ]
     },
     {
@@ -381,11 +402,7 @@ window.SITE = {
         { id: "D02", chip: "Film boiling", ask: "Drop water onto a 250 °C pan",
           law: ["Drive the bead smoothly across the vapor film.", "ax = 42.-.55*(x-620.)-.24*vx+24.*math.sin(3.7*s+.3)"],
           base: "The drop stays near the center of the pan.",
-          ours: "The drop beads up and glides across the hot surface." },
-        { id: "S03", chip: "Residual heat", ask: "Lift a warm hand from the desk",
-          law: ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"],
-          base: "The hand leaves no heat trace.",
-          ours: "A warm handprint remains on the desk." }
+          ours: "The drop beads up and glides across the hot surface." }
       ]
     },
     {
@@ -395,10 +412,6 @@ window.SITE = {
           law: ["Carry that sideways motion downstream.", "oscillation = amplitude*shutter*(q+age*dq)"],
           base: "The stream keeps a smooth arc.",
           ours: "A series of bends travels down the stream." },
-        { id: "W07", chip: "Vibrating plate", ask: "Increase the vibration frequency of a plate covered in salt",
-          law: ["Move grains toward the nodal lines.", "drift = -np.sign(f)[:,None]*gunit"],
-          base: "The grains form a broken ring near the edges of the plate.",
-          ours: "The grains trace a symmetric pattern across the plate." },
         { id: "W11", edit: true, chip: "Boat wake", ask: "Replace the splashing waves beside the boat with calm water",
           guidedNote: "Pixel-editing program",
           law: ["Reduce the wave amplitude.", "wave *= 0.42"],
@@ -421,10 +434,6 @@ window.SITE = {
           law: ["Find the critical angle for water and air.", "critical=math.asin(na/nw)"],
           base: "The pink beam swings beneath the surface and stays underwater.",
           ours: "The pink beam first reflects inside the water, then emerges into the air." },
-        { id: "W02", chip: "Polarization", ask: "Turn a polarizer over a white screen",
-          law: ["Calculate how much light gets through.", "transmission = .009+.991*np.cos(angle[t])**2"],
-          base: "The covered part of the screen stays white as the sheet turns.",
-          ours: "The covered area darkens while the exposed corners stay bright." },
         { id: "B03", chip: "Thin-film interference", ask: "Illuminate a draining soap film with white light",
           law: ["Find optical phase delay across the soap film.", "phase = 4.*np.pi*n*cos_inside*thickness/wavelength"],
           base: "The film shows only faint bands of color.",
@@ -471,10 +480,6 @@ window.SITE = {
           law: ["Fade the dye as gas dissolves.", "dye*=np.exp(-.078*dissolved)"],
           base: "The liquid bubbles but still looks pink at the end.",
           ours: "The pink color fades until the liquid is nearly clear." },
-        { id: "M09", chip: "Milk acidity", ask: "Add a pH indicator to three milk samples",
-          law: ["Spread the color through the milk.", "mixed=smooth(elapsed/29.)"],
-          base: "All three samples stay nearly white.",
-          ours: "The first sample turns green and the other two turn shades of yellow." },
         { id: "M08", chip: "Milk curdling", ask: "Stir vinegar into warm milk",
           law: ["Form curds where the acid builds up.", "coag += (1.-coag)*smoothstep(.32,.93,acid)*.047"],
           base: "The milk stays mostly smooth as the spoon moves through it.",

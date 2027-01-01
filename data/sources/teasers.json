@@ -1,7 +1,48 @@
 [
   {
+    "id": "G",
+    "title": "Video generation",
+    "clips": [
+      {
+        "id": "S03",
+        "title": "Lift a warm hand from the desk",
+        "mode": "t2v",
+        "rev": "53faf09d92b61fcf",
+        "fast": "38689fff2d26ccac"
+      },
+      {
+        "id": "W07",
+        "title": "Increase the vibration frequency of a plate covered in salt",
+        "mode": "t2v",
+        "rev": "d6d715297466aae2",
+        "fast": "8a7d6570999c408e"
+      },
+      {
+        "id": "W02",
+        "title": "Turn a polarizer over a white screen",
+        "mode": "t2v",
+        "rev": "95a478e84fd158f7",
+        "fast": "9196f25c7f48a53d"
+      },
+      {
+        "id": "M09",
+        "title": "Add a pH indicator to three milk samples",
+        "mode": "t2v",
+        "rev": "3fe355bc7be8da19",
+        "fast": "1ec23487d831e34c"
+      },
+      {
+        "id": "D03",
+        "title": "Pour oil and food coloring into water",
+        "mode": "t2v",
+        "rev": "375d1245f6a5459e",
+        "fast": "820dc43135c62fd8"
+      }
+    ]
+  },
+  {
     "id": "H",
-    "title": "Scene editing",
+    "title": "General editing",
     "clips": [
       {
         "id": "H09",
@@ -235,13 +276,6 @@
         "mode": "t2v",
         "rev": "953498fb8a1f78d0",
         "fast": "332153aa8f5b0964"
-      },
-      {
-        "id": "D03",
-        "title": "Pour oil and food coloring into water",
-        "mode": "t2v",
-        "rev": "375d1245f6a5459e",
-        "fast": "820dc43135c62fd8"
       }
     ]
   },
@@ -276,13 +310,6 @@
         "mode": "t2v",
         "rev": "870c65e46ded188d",
         "fast": "2d90754dbda81ea2"
-      },
-      {
-        "id": "S03",
-        "title": "Lift a warm hand from the desk",
-        "mode": "t2v",
-        "rev": "53faf09d92b61fcf",
-        "fast": "38689fff2d26ccac"
       }
     ]
   },
@@ -296,13 +323,6 @@
         "mode": "t2v",
         "rev": "e2956c5b1e2d8ba7",
         "fast": "e4dc1ff44caea8be"
-      },
-      {
-        "id": "W07",
-        "title": "Increase the vibration frequency of a plate covered in salt",
-        "mode": "t2v",
-        "rev": "d6d715297466aae2",
-        "fast": "8a7d6570999c408e"
       },
       {
         "id": "W11",
@@ -337,13 +357,6 @@
         "mode": "i2v",
         "rev": "70165adf876573dd",
         "fast": "3829e7dfb4cd0f7f"
-      },
-      {
-        "id": "W02",
-        "title": "Turn a polarizer over a white screen",
-        "mode": "t2v",
-        "rev": "95a478e84fd158f7",
-        "fast": "9196f25c7f48a53d"
       },
       {
         "id": "B03",
@@ -419,13 +432,6 @@
         "mode": "t2v",
         "rev": "cbdaa8f18cb08621",
         "fast": "4906813c55ea86cf"
-      },
-      {
-        "id": "M09",
-        "title": "Add a pH indicator to three milk samples",
-        "mode": "t2v",
-        "rev": "3fe355bc7be8da19",
-        "fast": "1ec23487d831e34c"
       },
       {
         "id": "M08",
