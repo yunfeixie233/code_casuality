@@ -7,8 +7,8 @@ It is worked on in the `gh-pages` branch of `yunfeixie233/code_as_casuality`, wh
 https://yunfeixie233.github.io/code_as_casuality/. The address above is served from the `main` branch of
 `code-as-causality/code-as-causality.github.io`, which holds the same files without this repository's history.
 Every path in the page is relative, so the same files serve both addresses. A script at the top of `index.html`
-and of `pusht2/index.html` sends a visit at the old address on to the same place at the new one, and drops the
-service worker and the saved walkthroughs the old address kept in that browser.
+sends a visit at the old address on to the same place at the new one, and drops the service worker and the
+saved walkthroughs the old address kept in that browser.
 
 A push to `gh-pages` reaches the new address by itself: a service on the project's machine (`site-sync` under
 supervisor, log in `/var/log/portal/site-sync.log`) looks at `gh-pages` once a minute and publishes it when it
@@ -34,11 +34,10 @@ media/            videos and images (run node tools/audit.mjs for current sizes)
   cut/              short clips and stills cut for a case: <ID>-cmp.mp4, <ID>-first.mp4, ...
   simulation/       four synchronized videos, an initial frame and a thumbnail per case
   world/            films of the worlds that take keys, one folder per world: film.mp4, draft.mp4 and a still of each
-pusht2/           a playable demo. It is a page of its own and keeps its own copies of what it needs.
 tools/            helpers that are run by hand (below)
 ```
 
-The addresses `index.html`, `sw.js`, `pusht2/` and `media/cut/E02-final.jpg` (the link
+The addresses `index.html`, `sw.js` and `media/cut/E02-final.jpg` (the link
 preview picture) are public. Keep them where they are.
 
 ## Changing the page
