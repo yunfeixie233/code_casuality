@@ -119,13 +119,13 @@ window.SITE = {
   // The first two values describe the two views within each video, in panel order.
   simulations: [
     { id: "water-air", title: "Water and air", clips: [
-      { id: "F01", method: "OpenFOAM", chip: "Tank exchange", ask: "Move the outlet and compare how fast fresh water replaces old water.",
+      { id: "F01", method: "OpenFOAM", chip: "Tank flushing", ask: "Move the outlet and compare how fast fresh water replaces old water.",
         views: ["Outlet on the inlet side", "Outlet on the opposite side"],
         parameters: [["Tank volume", "100 L"], ["Inlet speed", "2 mm/s"]] },
       { id: "F02", method: "OpenFOAM", chip: "Dam break", ask: "Compare how a low barrier changes the wave after a dam breaks.",
         views: ["Flat floor", "4.672 cm barrier"],
         parameters: [["Tank width", "58.4 cm"], ["Water depth", "29.2 cm"]] },
-      { id: "F04", method: "OpenFOAM", chip: "Droplet", ask: "Drop identical water droplets from two heights and compare the splashes.",
+      { id: "F04", method: "OpenFOAM", chip: "Droplet splash", ask: "Drop identical water droplets from two heights and compare the splashes.",
         views: ["27 mm fall", "81 mm fall"],
         parameters: [["Drop diameter", "27 mm"], ["Pool depth", "45 mm"]] },
       { id: "A01", method: "OpenFOAM", chip: "Cylinder wake", ask: "Compare the wakes behind a round post and a square post.",
@@ -136,19 +136,19 @@ window.SITE = {
         parameters: [["Fence height", "10 mm"], ["Wind speed", "0.30 m/s"]] }
     ] },
     { id: "particles-mechanics-heat", title: "Particles, mechanics and heat", clips: [
-      { id: "P04", method: "LAMMPS", chip: "Pegboard", ask: "Compare how beads bounce through two pegboards.",
+      { id: "P04", method: "LAMMPS", chip: "Impact damping", ask: "Compare how beads bounce through two pegboards.",
         views: ["Low damping, 900 s⁻¹", "High damping, 7,800 s⁻¹"],
         parameters: [["Beads per board", "66"], ["Bead diameter", "8 mm"]] },
       { id: "M02", method: "scikit-fem", chip: "Moving load", ask: "Move the same load across two beams at different speeds.",
         views: ["104 ms crossing", "208 ms crossing"],
         parameters: [["Load", "120 kN"], ["Beam length", "8 m"]] },
-      { id: "M04", method: "scikit-fem", chip: "Bouncing ball", ask: "Drop identical balls onto nets with different tensions.",
+      { id: "M04", method: "scikit-fem", chip: "Net tension", ask: "Drop identical balls onto nets with different tensions.",
         views: ["120 N tension", "480 N tension"],
         parameters: [["Ball mass", "1 kg"], ["Drop height", "24 cm"]] },
-      { id: "T05", method: "Finite volumes", chip: "Hot pan", ask: "Heat a copper pan and a cast-iron pan on identical burners.",
+      { id: "T05", method: "Finite volumes", chip: "Heat diffusion", ask: "Heat a copper pan and a cast-iron pan on identical burners.",
         views: ["Copper", "Cast iron"],
         parameters: [["Power per pan", "300 W"], ["Starting temperature", "20 °C"]] },
-      { id: "T01", method: "Heat equation", chip: "Spoons", ask: "Compare how fast heat travels up steel and wooden spoon handles.",
+      { id: "T01", method: "Heat equation", chip: "Heat conduction", ask: "Compare how fast heat travels up steel and wooden spoon handles.",
         views: ["Stainless steel", "Wood"],
         parameters: [["Handle length", "10 cm"], ["Water temperature", "95 °C"]] }
     ] }
@@ -219,7 +219,7 @@ window.SITE = {
           law: ["Sample the exposed red fleece.", "fleece = texture(5,258,131,472,37,1.0)"],
           base: "The dog stays on the sofa and keeps scratching the blanket.",
           ours: "The dog disappears. The red blanket lies still across the seat." },
-        { id: "H02", edit: true, chip: "Wardrobe", ask: "Change the yellow dress to navy",
+        { id: "H02", edit: true, chip: "Clothing recolor", ask: "Change the yellow dress to navy",
           law: ["Change only the selected dress pixels.", "draft_roi[changed] = out[changed]"],
           base: "The dress changes, but a close-up cuts both colleagues out of the shot.",
           ours: "The dress turns navy and all three presenters stay in view." },
@@ -232,7 +232,7 @@ window.SITE = {
           law: ["Keep the presenter’s motion in every frame.", "draft[t][keep]=frames[t][keep]"],
           base: "The animated displays fill the frame and the presenter disappears.",
           ours: "The presenter sweeps her hand to the left as the charts move behind her." },
-        { id: "H07", edit: true, chip: "Sunglasses", ask: "Add black cat-eye sunglasses",
+        { id: "H07", edit: true, chip: "Object insertion", ask: "Add black cat-eye sunglasses",
           law: ["Follow the tilt and position of her head.", "tx,ty,angle,scale = motion[t]"],
           base: "The camera cuts to a close-up that crops out her hair and blazer.",
           ours: "The glasses follow her eyes. Her hair and white blazer stay in view." }
@@ -241,7 +241,7 @@ window.SITE = {
     {
       id: "sim", title: "Counterfactual",
       clips: [
-        { id: "N01", chip: "Bicycle", ask: "Make a bicycle pedal itself",
+        { id: "N01", chip: "Riderless pedaling", ask: "Make a bicycle pedal itself",
           law: ["Keep the two pedals half a turn apart.", "near,far=O+vec,O-vec"],
           base: "A cyclist appears and pumps the pedals.",
           ours: "The pedals turn in opposite positions with nobody on the bike." },
@@ -249,7 +249,7 @@ window.SITE = {
           law: ["Curve the stream back toward the rim.", "yy = lip+dep*(2.*q-q*q)"],
           base: "The wine collects at the bottom and the glass fills up.",
           ours: "The stream turns upward and escapes over the rim." },
-        { id: "N03", chip: "Bookshelf", ask: "Fill the shelf with copies of one book",
+        { id: "N03", chip: "Cloned books", ask: "Fill the shelf with copies of one book",
           law: ["Space the books one spine apart.", "positions = [start+j*pitch for j in range(n+1)]"],
           base: "One book tips over and its pages fan out across the shelf.",
           ours: "A row of identical books grows one copy at a time." },
@@ -257,7 +257,7 @@ window.SITE = {
           law: ["Read the split in reverse.", "s = T - 1 - t"],
           base: "The apple splits open and the pale core stays exposed.",
           ours: "The two halves fuse into a whole apple with unbroken red skin." },
-        { id: "N08", chip: "Solid matter", ask: "Drop a glass through a solid table",
+        { id: "N08", chip: "Passing through solids", ask: "Drop a glass through a solid table",
           law: ["Continue the fall through the tabletop.", "y = y0+v0*dt+0.5*gravity*dt*dt"],
           base: "The glass wobbles and settles on top of the table.",
           ours: "The glass falls below the tabletop without leaving a hole." }
@@ -291,7 +291,7 @@ window.SITE = {
     {
       id: "dynamics", title: "Dynamics",
       clips: [
-        { id: "C13", chip: "Dominoes", ask: "Hit the first domino with the rotating stick",
+        { id: "C13", chip: "Domino effect", ask: "Hit the first domino with the rotating stick",
           law: ["Push the first domino to the left.", "b.apply_force_at_world_point((-force,0.),point)"],
           base: "The platform slides behind the row. All six dominoes stay upright.",
           ours: "The purple domino tips first. The other five fall in order, ending with yellow." },
@@ -316,7 +316,7 @@ window.SITE = {
     {
       id: "solids", title: "Solid mechanics",
       clips: [
-        { id: "E12", chip: "Stability", ask: "Release the blue block on the overhang",
+        { id: "E12", chip: "Overhang stability", ask: "Release the blue block on the overhang",
           law: ["Apply gravity to the blocks.", "space.gravity=(0.,-24800.)"],
           base: "The stack stays upright even with the weight past the red support.",
           ours: "The yellow and blue blocks topple together. The red block stays upright." },
@@ -341,11 +341,11 @@ window.SITE = {
     {
       id: "fluids", title: "Fluid mechanics",
       clips: [
-        { id: "F12", chip: "Water and sand", ask: "Open the water and sand funnels together",
+        { id: "F12", chip: "Funnel flow", ask: "Open the water and sand funnels together",
           law: ["Update both levels as the funnels drain.", "hw=float(wh(s)); vs=max(0.,V0-Qs*s)"],
           base: "Water and sand pour out, yet both funnels stay nearly full.",
           ours: "The water runs out first. The sand keeps flowing as the pile grows." },
-        { id: "F13", chip: "Connected tubes", ask: "Let the oil settle in four connected tubes",
+        { id: "F13", chip: "Communicating vessels", ask: "Let the oil settle in four connected tubes",
           law: ["Average the four starting heights.", "equilibrium = float(initial.mean())"],
           base: "Three levels rise while the first barely drops. All four end above 50 cm on the original scale.",
           ours: "The high column feeds the lower ones. All four settle near 31.5 cm." },
@@ -366,11 +366,11 @@ window.SITE = {
     {
       id: "thermal", title: "Thermal physics",
       clips: [
-        { id: "T01", chip: "Match in water", ask: "Lower a lit match into a glass of water",
+        { id: "T01", chip: "Flame quenching", ask: "Lower a lit match into a glass of water",
           law: ["Fade the flame on contact.", "extinguish=float(smooth((t-contact+1)/2.))"],
           base: "The flame grows brighter as the match sinks deeper into the water.",
           ours: "The flame goes out as the tip enters the water and stays out." },
-        { id: "T18", chip: "Fizzing tablets", ask: "Drop identical fizzing tablets into ice water and hot water",
+        { id: "T18", chip: "Dissolving rate", ask: "Drop identical fizzing tablets into ice water and hot water",
           law: ["Shorten the lifetime in hot water.", "life = 10.0 if hot else 44."],
           base: "Both tablets rise back up and stay almost the same size.",
           ours: "The tablet in hot water dissolves first. A piece remains at the bottom of the cold glass." },
@@ -382,7 +382,7 @@ window.SITE = {
           law: ["Drive the bead smoothly across the vapor film.", "ax = 42.-.55*(x-620.)-.24*vx+24.*math.sin(3.7*s+.3)"],
           base: "The drop stays near the center of the pan.",
           ours: "The drop beads up and glides across the hot surface." },
-        { id: "S03", chip: "Heat conduction", ask: "Lift a warm hand from the desk",
+        { id: "S03", chip: "Residual heat", ask: "Lift a warm hand from the desk",
           law: ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"],
           base: "The hand leaves no heat trace.",
           ours: "A warm handprint remains on the desk." }
@@ -408,7 +408,7 @@ window.SITE = {
           law: ["Set the wave at each gas jet.", "mode = np.sin(2*np.pi*coord/wavelength)"],
           base: "The wave slides along the tube, lifting the flames in the middle.",
           ours: "The middle flames stay short between two fixed peaks." },
-        { id: "W06", chip: "Frequency", ask: "Raise the pitch at a fixed amplitude",
+        { id: "W06", chip: "Rising pitch", ask: "Raise the pitch at a fixed amplitude",
           law: ["Draw every peak at the same height.", "ys = cy-amplitude*np.cos(phase)"],
           base: "The peaks grow so tall that they almost touch the top of the screen.",
           ours: "The peaks move closer together and stay at their original height." }
@@ -454,7 +454,7 @@ window.SITE = {
           law: ["Leave positive charge on the hair.", "glyph(t,hp,True,alpha,8.,hair)"],
           base: "The plus signs leave the hair. A loose ring of blue symbols surrounds the balloon.",
           ours: "The hair stays positive. In each wall pair, the plus sign is closer to the balloon." },
-        { id: "B10", chip: "Iron filings", ask: "Bring two magnets near iron filings suspended in water",
+        { id: "B10", chip: "Magnetic field lines", ask: "Bring two magnets near iron filings suspended in water",
           law: ["Increase the pull as the gap narrows.", "strength = weight*q**(-2.35)"],
           base: "Most filings stay near the surface as the magnets approach.",
           ours: "The filings gather beside each magnet, clearing the water between them." },
@@ -492,7 +492,7 @@ window.SITE = {
     {
       id: "simulation", title: "Microscopic dynamics",
       clips: [
-        { id: "M01", chip: "Methane", ask: "Build a methane molecule",
+        { id: "M01", chip: "Methane structure", ask: "Build a methane molecule",
           baselineNote: "Original image-to-video prompt",
           law: ["Fold the flat bonds into a tetrahedron.", "dirs = planar*(1.0-fold)+tetra*fold"],
           base: "The outer atoms turn into nitrogen, labeled N, and acquire extra bonds.",
@@ -505,7 +505,7 @@ window.SITE = {
           law: ["Advance each column at its own speed.", "origin = first_tip - speeds[p]*t"],
           base: "All three sets of arrows rise at nearly the same speed.",
           ours: "The arrows rise fastest over steel, slower over wood and slowest over rock wool." },
-        { id: "S05", chip: "Acetylene", ask: "Show how a carbon–carbon triple bond forms in acetylene",
+        { id: "S05", chip: "Triple bond", ask: "Show how a carbon–carbon triple bond forms in acetylene",
           baselineNote: "Original image-to-video prompt",
           law: ["Form the second π bond between the carbons.", "pi2=ease(t,91,108)"],
           base: "The orbitals rotate, but the two carbons never join.",
@@ -523,11 +523,11 @@ window.SITE = {
           law: ["Turn halfway before the catch.", "theta=math.pi*u"],
           base: "The bowl tips nearly vertical and most of it leaves the frame.",
           ours: "The bowl stays level as the orange tab turns from right to left." },
-        { id: "E14", chip: "Hinged door", ask: "Open the upper door of the storage box",
+        { id: "E14", chip: "Door opening", ask: "Open the upper door of the storage box",
           law: ["Swing the door open.", "angle=math.radians(96.)*p"],
           base: "The whole door comes off in the gripper.",
           ours: "The door pivots on its right hinge and stays open when the gripper lets go." },
-        { id: "E07", chip: "Dual grippers", ask: "Roll dough with two grippers",
+        { id: "E07", chip: "Bimanual rolling", ask: "Roll dough with two grippers",
           law: ["Measure the span of the rolling pin.", "length=np.hypot(r-l,d-b)"],
           base: "A T-shaped roller turns into a straight pin during the handoff.",
           ours: "The straight pin keeps its shape as both grippers roll the dough." },
