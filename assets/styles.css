@@ -849,26 +849,6 @@ a.btn{text-decoration:none}
 }
 
 
-/* ---------- the wall ---------- */
-/* Every case once on the white of the page: a grid of stills that fills the width and stays where it is. A tile has
-   the corners and the hairline of the page's other pictures, so a white still keeps its edge. */
-.wl{--cols:4;position:relative;z-index:41;margin-top:var(--sec);background:var(--page)}
-.wl-field{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;padding:0 4px}
-.wl-tile{position:relative;aspect-ratio:16/9;min-width:0;padding:0;border:0;border-radius:var(--r-s);background:var(--band);overflow:hidden;cursor:pointer}
-.wl-tile[hidden]{display:none}
-.wl-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);pointer-events:none}
-.wl-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-/* A comparison clip is two panels wide. Its frame shows only the right panel, the result with the method. */
-.wl-clip{position:absolute;left:50%;top:50%;translate:-50% -50%;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
-.wl-tile.live .wl-clip{opacity:1}
-.wl-clip video{position:absolute;inset:0 0 0 auto;width:auto;max-width:none;height:100%}
-.wl-clip video.whole{inset:0;width:100%;object-fit:cover}
-.wl-tile:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
-.wl-tile.held{opacity:0}
-@media (min-width:700px){.wl{--cols:6}}
-@media (min-width:1000px){.wl{--cols:8}}
-@media (min-width:1700px){.wl{--cols:10}}
-@media (min-width:2300px){.wl{--cols:12}}
 /* a phone held sideways: the teaser's stage is no taller than the screen, and the button that names the section
    sits in the corner, clear of what is being read */
 @media (max-height:520px) and (max-width:999px){.hz{max-width:min(760px, (100svh - 36px) * 1280 / 704)}}
@@ -878,7 +858,6 @@ a.btn{text-decoration:none}
   .side-now{height:36px;padding:0 14px 0 12px}
   .side-list{right:0}
 }
-main:has(.wl)+.foot{margin-top:28px}
 
 .foot{margin-top:var(--sec);padding:20px 0 44px;border-top:1px solid var(--hair)}
 .foot p{margin:0;font:400 var(--fs-2)/1.4 var(--text);color:var(--ink2)}

@@ -2025,106 +2025,6 @@
   dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
   $("#filmClose").addEventListener("click", () => dialog.close());
 
-  /* ---------- the wall ---------- */
-  // Every case once, as a grid of stills that fills the width of the page and stays where it is. Pointing at
-  // a tile plays its result, and a click opens its walkthrough or simulation.
-  function wall(cuts, records) {
-    const field = $("#wall");
-    // A case shows the right panel of its comparison clip, which is the result with the method. A wide
-    // panel fills the tile. A tall one is shown whole, as it is in the still.
-    const cases = SITE.films.filter(([id]) => cuts[id]?.cmp).map(([id, title]) => {
-      const { h } = cuts[id].cmp, panel = 584 / h / (16 / 9);
-      return { title, still: cut(id, "mini.jpg"), clip: cut(id, "cmp.mp4"), open: tile => film(id, tile),
-        frame: `width:${((h > 420 ? Math.min(1, panel) : Math.max(1, panel)) * 100).toFixed(1)}%;aspect-ratio:${(584 / h).toFixed(4)}`,
-        shape: `aspect-ratio:${(1204 / h).toFixed(4)}` };
-    });
-    const worlds = SITE.acts.clips.map(clip => {
-      const dir = `${MEDIA}world/${clip.id}-${clip.style}/`, title = `${clip.chip}: ${clip.ask}`;
-      return { title, still: `${dir}mini.jpg`, clip: `${dir}film.mp4`, open: tile => openFilm(`${dir}film.mp4`, `${dir}poster.jpg`, title, tile) };
-    });
-    const simulations = records ? SITE.simulations.flatMap(row => row.clips).map(({ id, ask }) => {
-      const file = leaf => simulationFile(id, records[id], leaf);
-      const hash = `#case-sim-${id}`;
-      return { title: ask, still: file("mini.jpg"), clip: file("ours.mp4"),
-        shape: "width:100%;object-fit:contain;background:#080e18",
-        open() { if (location.hash === hash) follow(); else location.hash = hash; } };
-    }) : [];
-    // Neighbours on the page are far apart on the wall.
-    const all = [...cases, ...worlds, ...simulations], stride = [7, 5, 3, 1].find(k => all.length % k) || 1;
-    const items = all.map((_, i) => all[i * stride % all.length]);
-    // The last row is filled: the first cases come again, as many as that row is short of. MOST is the most
-    // columns the grid has at any width.
-    const MOST = 12;
-    const tiles = [...items, ...items.slice(0, MOST - 1)].map((item, i) => {
-      const again = i >= items.length;
-      const tile = el("button", { class: "wl-tile", type: "button", tabindex: i ? "-1" : "0", "aria-label": `Play: ${item.title}`, ...(again ? { "aria-hidden": "true" } : {}) },
-        el("img", { src: item.still, alt: "", loading: "lazy", draggable: "false" }));
-      return { tile, item };
-    });
-    field.append(...tiles.map(entry => entry.tile));
-    const byTile = new Map(tiles.map(entry => [entry.tile, entry]));
-    let cols = 1;
-    new ResizeObserver(() => {
-      cols = getComputedStyle(field).gridTemplateColumns.split(" ").length;
-      const shown = Math.ceil(items.length / cols) * cols;
-      tiles.forEach((entry, i) => { entry.tile.hidden = i >= shown; });
-    }).observe(field);
-    dialog.addEventListener("close", () => tiles.forEach(entry => entry.tile.classList.remove("held")));
-
-    // Pointing at a tile plays its result over the still.
-    let live = null;
-    function hush() {
-      if (!live) return;
-      const { tile, video, timer } = live;
-      live = null;
-      clearTimeout(timer);
-      tile.classList.remove("live");
-      if (video) setTimeout(() => video.remove(), 220);
-    }
-    function preview(entry) {
-      if (still || live?.tile === entry.tile) return;
-      hush();
-      const mine = live = { tile: entry.tile, video: null, timer: setTimeout(() => {
-        const video = el("video", { playsinline: "", loop: "", "aria-hidden": "true", tabindex: "-1", ...(entry.item.shape ? { style: entry.item.shape } : { class: "whole" }) });
-        mine.video = el("span", { class: "wl-clip", style: entry.item.frame || "width:100%;aspect-ratio:16/9" }, video);
-        video.muted = true;
-        video.src = entry.item.clip;
-        video.addEventListener("playing", () => { if (live === mine) entry.tile.classList.add("live"); });
-        entry.tile.append(mine.video);
-        video.play().catch(() => {});
-      }, 90) };
-    }
-    field.addEventListener("pointerover", event => {
-      const entry = event.pointerType !== "touch" && byTile.get(event.target.closest(".wl-tile"));
-      if (entry) preview(entry);
-    });
-    field.addEventListener("pointerout", event => {
-      if (live && event.target.closest(".wl-tile") === live.tile && !live.tile.contains(event.relatedTarget)) hush();
-    });
-
-    field.addEventListener("click", event => {
-      const entry = byTile.get(event.target.closest(".wl-tile"));
-      if (!entry) return;
-      hush();
-      entry.item.open(entry.tile);
-      if (dialog.open) entry.tile.classList.add("held");
-    });
-
-    // The arrow keys go from tile to tile: along a row, or to the row above or below.
-    field.addEventListener("keydown", event => {
-      const index = tiles.findIndex(entry => entry.tile === document.activeElement);
-      if (index < 0 || index >= items.length || event.altKey || event.ctrlKey || event.metaKey) return;
-      const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[event.key];
-      if (move === undefined) return;
-      event.preventDefault();
-      const to = index + move;
-      if (to < 0 || to >= items.length) return;
-      tiles[index].tile.tabIndex = -1;
-      tiles[to].tile.tabIndex = 0;
-      tiles[to].tile.focus();
-    });
-  }
-
   /* ---------- sidebar ---------- */
   // A slim rail in the page margin that opens to the section names. Without a margin or a mouse it is a
   // floating button that names the section in view and opens the same list.
@@ -2134,8 +2034,7 @@
       ...SITE.apps.groups.flatMap(group => [[group.id, groupName(group)], ...group.parts.flatMap(part => [
         ...(part.title ? [[part.id, part.title]] : []),
         // A part with one row is that row.
-        ...(part.rows.length > 1 ? part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.title ? part.id : group.id]) : [])])]),
-      ["examples", "Examples"]];
+        ...(part.rows.length > 1 ? part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.title ? part.id : group.id]) : [])])])];
     const links = items.map(([id, name, sub]) =>
       el("a", { href: `#${id}`, class: sub ? "sub" : "" }, el("i", { "aria-hidden": "true" }), el("span", { text: name })));
     const list = el("div", { class: "side-list", id: "sideList" }, ...links);
@@ -2262,7 +2161,6 @@
       pipeline($("#method"), SITE.method, outlines, cuts);
       bench();
       apps(cuts, records, outlines);
-      wall(cuts, records);
       sidebar();
       follow();
     });

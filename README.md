@@ -107,16 +107,14 @@ the benchmarks, and then the downstream applications with an overview above thei
   cases. Every case is in sight while scrolling, and nothing is behind a tab. One row of a part has its stage
   open under its line: the first one, then whichever row a case is picked from. A row plays its cases one
   after another, then hands over to the row under it. A link to a row or to a case (`#world-waves`,
-  `#case-B03`) opens its stage. A stage has no button for the walkthrough and no link of its own: a
-  walkthrough opens from the grid at the end of the page. A part with one row, such as the heuristic world model, has its
+  `#case-B03`) opens its stage. A stage has no button for the walkthrough and no link of its own. A part with one row, such as the heuristic world model, has its
   buttons over its stage, without a name beside them.
 - The overview (`apps()` in `assets/app.js`) is three columns, a group each. A part with several rows has a
   tile for each row, and a part of one row has a tile for each of its cases. One tile at a time plays a
   result, and the tile under the pointer keeps playing. `STAY` is how long a tile keeps the light.
-- The grid of pictures at the end (`wall()` in `assets/app.js`) shows every case from `films`, `acts` and
-  `simulations` once. It fills the width of the page and does not move. Hovering over a tile previews the
-  result. Clicking opens its walkthrough or the full simulation comparison. `--cols` on `.wl` is how many
-  columns it has at each width, and the last row is filled with the first cases again.
+- The page ends with the heuristic world model. The grid of every case that closed it is gone, and with it the
+  last way to open a walkthrough: the films in `media/films/`, the `films` list and the dialog are kept, but
+  nothing on the page opens them.
 
 ## Simulation
 
