@@ -225,9 +225,52 @@
     "title": "Video editing",
     "clips": [
       {
+        "id": "H09",
+        "title": "Remove the dog and leave the red blanket still",
+        "mode": "v2v",
+        "rev": "f65721250155ec26",
+        "fast": "825561e11334a65f",
+        "case": "CoW-0076",
+        "benchmark": "cow_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "cow_bench/minimax_h3_768p/CoW-0076.mp4",
+          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0076.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
+          "input": {
+            "dataset": "SpXace/CoW-Bench",
+            "revision": "dac6e7b22ea2425195bee475392bfa0bf9177e40",
+            "path": "videos/CoW-0076.mp4",
+            "sha256": "189135eaa57ce86aa93bc8e9f1cd10d8b35ac309f9c475db7a147d015a1873ad",
+            "scale": "832:480"
+          },
+          "width": 832,
+          "height": 480,
+          "frames": 192,
+          "fps": 24
+        },
+        "program": {
+          "path": "CoW-0076/edit_video.py",
+          "sha256": "ce4c559c7e44a9455616121761d5aa5ad8aafa23ea1f881555957a6cf82ac5c0",
+          "lines": [
+            5,
+            83,
+            92
+          ],
+          "highlight": 83
+        },
+        "comparison": {
+          "frame": 78,
+          "circles": false
+        }
+      },
+      {
         "id": "H02",
         "title": "Change the yellow dress to navy",
         "mode": "v2v",
+        "rev": "4be108fb0993c40c",
+        "fast": "b93138787445a2b5",
         "case": "openve_0098",
         "benchmark": "openve_bench",
         "source": {
@@ -381,60 +424,215 @@
         }
       },
       {
-        "id": "H09",
-        "title": "Remove the falling red-capped bottle",
+        "id": "H03",
+        "title": "Remove one worker and blur the machinery",
         "mode": "v2v",
-        "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
-        "benchmark": "phycove_real",
+        "rev": "f32266083a9071be",
+        "fast": "0c68334a49386bd8",
+        "case": "cove_78",
+        "benchmark": "covebench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24,
-          "baseline": "phycove_real/minimax_h3_768p/real__bottle_cup_knockdown__edit_remove_red_bottle.mp4",
-          "guided": "phycove_real/video_cap_v20_48_astra/real__bottle_cup_knockdown__edit_remove_red_bottle.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
-          "input": "work/benchmarks/phycove/data/real/scenes/bottle_cup_knockdown/cases/source/video.mp4"
-        },
-        "program": {
-          "path": "real__bottle_cup_knockdown__edit_remove_red_bottle/edit_video.py",
-          "lines": [
-            108
-          ],
-          "highlight": 108
-        },
-        "comparison": {
-          "frame": 83,
-          "circles": false
-        }
-      },
-      {
-        "id": "H03",
-        "title": "Remove the blown kiss and keep her smile",
-        "mode": "v2v",
-        "case": "cat1_omni_mdel1",
-        "benchmark": "omniedit_bench",
-        "source": {
-          "collection": "Video CaP Studio",
-          "revision": "showcase640-v1",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "covebench/minimax_h3_base/cove_78.mp4",
+          "guided": "covebench/video_cap_v1_sol/cove_78.mp4",
+          "trajectory": "trajectories/video_cap_v1_sol/covebench_trajectories.tar.gz",
           "width": 640,
-          "height": 352,
-          "frames": 124,
-          "fps": 24,
-          "baseline": "showcase640_v1_minimax_h3/results/cat1_omni_mdel1/minimax_h3_final.mp4",
-          "guided": "showcase640_v1_vcap/results/cat1_omni_mdel1/video_cap_final.mp4",
-          "input": "benchmark/omniedit-bench/dataset/Temporal/Temporal Composition/Motion_deletion/1_1280x720.mp4"
+          "height": 384,
+          "frames": 130,
+          "fps": 24
         },
         "program": {
-          "path": "showcase640_v1_vcap/results/cat1_omni_mdel1/edit_video.py",
+          "path": "cove_78/edit_video.py",
           "lines": [
-            246
+            17,
+            80,
+            88
           ],
-          "highlight": 246
+          "highlight": 80
         },
         "comparison": {
-          "frame": 110,
+          "frame": 116,
+          "baseline": {
+            "cx": 0.276,
+            "cy": 0.555,
+            "radius_norm": 0.173
+          },
+          "guided": {
+            "cx": 0.2957,
+            "cy": 0.5551,
+            "radius_norm": 0.173
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.351,
+                  0.56
+                ],
+                [
+                  15,
+                  0.338,
+                  0.563
+                ],
+                [
+                  29,
+                  0.29,
+                  0.566
+                ],
+                [
+                  48,
+                  0.277,
+                  0.567
+                ],
+                [
+                  62,
+                  0.243,
+                  0.55
+                ],
+                [
+                  80,
+                  0.235,
+                  0.554
+                ],
+                [
+                  95,
+                  0.249,
+                  0.553
+                ],
+                [
+                  105,
+                  0.275,
+                  0.556
+                ],
+                [
+                  106,
+                  0.276,
+                  0.555
+                ],
+                [
+                  129,
+                  0.276,
+                  0.555
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.351,
+                  0.56
+                ],
+                [
+                  15,
+                  0.338,
+                  0.563
+                ],
+                [
+                  29,
+                  0.29,
+                  0.566
+                ],
+                [
+                  48,
+                  0.277,
+                  0.567
+                ],
+                [
+                  62,
+                  0.243,
+                  0.55
+                ],
+                [
+                  80,
+                  0.235,
+                  0.554
+                ],
+                [
+                  95,
+                  0.249,
+                  0.553
+                ],
+                [
+                  109,
+                  0.274,
+                  0.553
+                ],
+                [
+                  119,
+                  0.305,
+                  0.556
+                ],
+                [
+                  129,
+                  0.316,
+                  0.564
+                ]
+              ]
+            ],
+            "source": [
+              [
+                [
+                  0,
+                  0.351,
+                  0.56
+                ],
+                [
+                  15,
+                  0.338,
+                  0.563
+                ],
+                [
+                  29,
+                  0.29,
+                  0.566
+                ],
+                [
+                  48,
+                  0.277,
+                  0.567
+                ],
+                [
+                  62,
+                  0.243,
+                  0.55
+                ],
+                [
+                  80,
+                  0.235,
+                  0.554
+                ],
+                [
+                  95,
+                  0.249,
+                  0.553
+                ],
+                [
+                  109,
+                  0.274,
+                  0.553
+                ],
+                [
+                  119,
+                  0.305,
+                  0.556
+                ],
+                [
+                  129,
+                  0.316,
+                  0.564
+                ]
+              ]
+            ]
+          },
+          "inputFrame": 116,
+          "input": {
+            "cx": 0.2957,
+            "cy": 0.5551,
+            "radius_norm": 0.173
+          },
           "circles": false
         }
       },
@@ -442,6 +640,8 @@
         "id": "H08",
         "title": "Put the presenter in a digital command center",
         "mode": "v2v",
+        "rev": "e48d52143c51a692",
+        "fast": "c4828c48eb32c9c2",
         "case": "openve_0166",
         "benchmark": "openve_bench",
         "source": {
@@ -601,30 +801,129 @@
       },
       {
         "id": "H07",
-        "title": "Change the floral shirt to white and zoom in on her face",
+        "title": "Add black cat-eye sunglasses",
         "mode": "v2v",
-        "case": "cat1_cove_317",
-        "benchmark": "covebench",
+        "rev": "2afc0c09e521e1da",
+        "fast": "6064ff741a535aab",
+        "case": "openve_0078",
+        "benchmark": "openve_bench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "showcase640-v1",
-          "width": 352,
-          "height": 640,
-          "frames": 124,
-          "fps": 23.976,
-          "baseline": "showcase640_v1_minimax_h3/results/cat1_cove_317/minimax_h3_final.mp4",
-          "guided": "showcase640_v1_vcap/results/cat1_cove_317/video_cap_final.mp4",
-          "input": "work/benchmarks/covebench/data/data/mixkit-a-girl-blowing-a-bubble-gum-at-an-amusement-park-1226.mp4"
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0078.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0078.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
+          "width": 704,
+          "height": 1280,
+          "frames": 89,
+          "fps": 30
         },
         "program": {
-          "path": "showcase640_v1_vcap/results/cat1_cove_317/edit_video.py",
+          "path": "openve_0078/edit_video.py",
           "lines": [
-            203
+            34,
+            99,
+            112
           ],
-          "highlight": 203
+          "highlight": 112
         },
         "comparison": {
-          "frame": 117,
+          "frame": 53,
+          "baseline": {
+            "cx": 0.54,
+            "cy": 0.414,
+            "radius_norm": 0.443
+          },
+          "guided": {
+            "cx": 0.6418,
+            "cy": 0.3627,
+            "radius_norm": 0.249
+          },
+          "inputFrame": 53,
+          "input": {
+            "cx": 0.64514,
+            "cy": 0.36357,
+            "radius_norm": 0.244
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.508,
+                  0.387
+                ],
+                [
+                  25,
+                  0.524,
+                  0.403
+                ],
+                [
+                  53,
+                  0.54,
+                  0.414
+                ],
+                [
+                  72,
+                  0.539,
+                  0.409
+                ],
+                [
+                  88,
+                  0.53,
+                  0.409
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.637,
+                  0.365
+                ],
+                [
+                  26,
+                  0.64,
+                  0.36
+                ],
+                [
+                  56,
+                  0.642,
+                  0.363
+                ],
+                [
+                  88,
+                  0.635,
+                  0.371
+                ]
+              ]
+            ],
+            "source": [
+              [
+                [
+                  0,
+                  0.64,
+                  0.368
+                ],
+                [
+                  28,
+                  0.643,
+                  0.36
+                ],
+                [
+                  63,
+                  0.646,
+                  0.365
+                ],
+                [
+                  88,
+                  0.641,
+                  0.37
+                ]
+              ]
+            ]
+          },
           "circles": false
         }
       }

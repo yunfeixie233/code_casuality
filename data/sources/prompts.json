@@ -120,78 +120,6 @@
       },
       "cut_sha256": "d9f02cea19b533c6b7cde925e2df09aaf809ff9c5bd4e5ebef170da235cc0d53"
     },
-    "H09": {
-      "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
-      "mode": "enhanced",
-      "kind": "Ref2VA",
-      "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "53fb51ee4083e73661c885a443cb6f050020aeaf9dd2eb325117aa03525ffd11",
-      "prompt_sha256": "871027660a1bb668a97506aaaea9c76a3d7b7a34e66b015a891c8a95a3c3474c",
-      "baseline_sha256": "54d044af543eb56ea1895e5ef66d6aa7b46c7cc8c2153f95d2f189f97c4d62b4",
-      "guided_sha256": "9ae9c74b70d4746dc044908ccef4a2301157add25a4350e70a5a34a3cff50ab8",
-      "program_sha256": "b543e61f254ba1a42f0d3db7134d60214ebe9477188079ec8b7587c3741c5373",
-      "renders": [
-        {
-          "target": "af6ca24a0abe0aa0f9decea1a6fecbb5d3137cc8ee186e7f6095464274b136fe"
-        }
-      ],
-      "input_rgb_sha256": "c46a1556dd55e3350c16bf8da7a02d04dc01e6806e27c9586fd8a4b0f359687a",
-      "lines": {
-        "108": "draft[t][h] = filled[t][h]"
-      },
-      "cut_sha256": "acc930948b29bdfa18404131dae1318169d5c2f4b482cf1e1cc02e16e4ee0997"
-    },
-    "H03": {
-      "case": "cat1_omni_mdel1",
-      "mode": "enhanced",
-      "kind": "Ref2VA",
-      "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "aa8f5d4fdbfebb2abee01c76dc0706e7d9fd2a3cc9dc93888c2b824ba903def6",
-      "prompt_sha256": "9ad7a2d017989d66f0dbd77b28876bd2a0436ba3100893fc7ab7c6f0039c6585",
-      "baseline_sha256": "9684774d5036aa1b9b6e24a96bff68bd4d73fb7a5cc6085d8c1b053d9494f62d",
-      "guided_sha256": "4dc6850a83a52bf1687fa9b725a4cf92d61ff4975e0ba08b2dbe7b4ccfb74878",
-      "program_sha256": "e05af99dea208451f02efcd4826362a5763e4c6058db49f1031670b40ee8ecb3",
-      "renders": [
-        {
-          "target": "fce57910b0e5e2edb076150d68036c3269201ef3f94d28f9fc78d17a7776979d",
-          "source": "b3901206ab85a686a35aa7f0e7394cda6ad8f8f0a4614b3d984249f5aebd8c91"
-        },
-        {
-          "target": "f4015a000898bade7fa8c50ede599bee9d3c9ec392c8dee05d94ab2bd311dbb0",
-          "source": "b3901206ab85a686a35aa7f0e7394cda6ad8f8f0a4614b3d984249f5aebd8c91"
-        }
-      ],
-      "input_rgb_sha256": "fcc39479f1e0d77dd61003ba7897b9d10dea7b2abd64801d9ddca9060774a0e6",
-      "lines": {
-        "246": "image = blend(image,smile_rgb,face_alpha)"
-      },
-      "cut_sha256": "5113af10fd994f4f58d53fa4641fcd64798f6a2f591be45fc71f6b5d190a43fc"
-    },
-    "H07": {
-      "case": "cat1_cove_317",
-      "mode": "enhanced",
-      "kind": "Ref2VA",
-      "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "53b486d0df54d6eec5d86ffb4b35b560c4e846790a6503af4411f04c043c695f",
-      "prompt_sha256": "c77118b1a6e734e0324b271d65f63691285be8a2fbf5250239bfafbab640a1a9",
-      "baseline_sha256": "56814b6eb6b11052d70160d8441fa81d4ebfd3bc6fecb483625f89418ce64807",
-      "guided_sha256": "cc1d385b6ef894579bf4533a1b89a5740ad86ec4ba1b328e44f4efcbcee03682",
-      "program_sha256": "3ed12b205a93d7b267a6ef72772480a8f897db9fb0169fa0fbf37b263f5ea58d",
-      "renders": [
-        {
-          "target": "2d086f8ba0af0c5a6df5fe806356c1fd58be6b9e2dd2f4b02a047ebc1bb03abd",
-          "source": "3d00e8c269b91664987a38e4e61a60d8adf8f85a1022760ab9f801f927e50575"
-        }
-      ],
-      "input_rgb_sha256": "2d1a533fef3acc5aa580fcda792e2a987c4761ebf98b80b2129088272b5d4516",
-      "lines": {
-        "203": "zoom=1+.78*ease"
-      },
-      "cut_sha256": "a05ffb2b6518d970a284ef14dbe0b89a52ec38faced0ed7d88d3e9bbc3ea1654"
-    },
     "N01": {
       "case": "cat6_custom_mirror_desync",
       "mode": "enhanced",
@@ -1448,9 +1376,21 @@
       "case": "openve_0098",
       "cut_sha256": "9ab15e8e94243c954126136361f7062e9906c667551229068e028675bdea50b8"
     },
+    "H03": {
+      "case": "cove_78",
+      "cut_sha256": "721c9a16dac24d04a4f9b6637328e82543708f48c5df585649921bc365b3c4a2"
+    },
+    "H07": {
+      "case": "openve_0078",
+      "cut_sha256": "38b9f0363a51308588070f83922fb28233404df2a5a2491ee2498ad7f7ed7ece"
+    },
     "H08": {
       "case": "openve_0166",
       "cut_sha256": "d3dfb164b31c108dd7caecb00eeaa2c88256fb6a8afe0695ddf999f070eac107"
+    },
+    "H09": {
+      "case": "CoW-0076",
+      "cut_sha256": "3bca8848b235352c361f6b099e98202e815a2fb7e9eedb00897624d3fe7abd2a"
     },
     "S03": {
       "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
