@@ -658,8 +658,19 @@
     const late = [], fits = [];
     let count = 0;
     // When a mark shows after its step begins: it fades in, or a line draws itself over `time` seconds.
-    const fade = (node, delay = 0) => { node.classList.add("a"); node.style.setProperty("--d", `${delay}s`); return node; };
-    const draw = (node, delay = 0, time = .7) => { node.classList.add("w"); node.style.setProperty("--d", `${delay}s`); node.style.setProperty("--t", `${time}s`); return node; };
+    // The whole round is laid out faint from the start, and a step's marks come up to full strength in its turn.
+    // A line that draws itself has a faint copy under it, so the way is in sight before anything moves along it.
+    // PACE scales every delay and duration of the figure: under 1 is quicker.
+    const PACE = .8, sec = t => `${+(t * PACE).toFixed(3)}s`;
+    const fade = (node, delay = 0) => { node.classList.add("a"); node.style.setProperty("--d", sec(delay)); return node; };
+    const draw = (node, delay = 0, time = .7) => {
+      const ghost = node.cloneNode(true);
+      ghost.classList.add("g");
+      node.classList.add("w");
+      node.style.setProperty("--d", sec(delay));
+      node.style.setProperty("--t", sec(time));
+      return [ghost, node];
+    };
     const text = (x, y, words, cls = "", anchor) => S("text", { x, y, class: cls, ...(anchor ? { "text-anchor": anchor } : {}) }, words);
     const file = leaf => leaf.includes("/") ? MEDIA + leaf : cut(M.id, leaf);
     // A box of the case's shape, centred on a lane, and the middle of a box.
@@ -703,7 +714,7 @@
         const x = at.x + 18 + indent * 7.8, y = at.y + at.h / 2 + 5 + (i - (rows.length - 1) / 2) * 22, cut = kind === "sig" ? words.lastIndexOf(lead) : -1;
         const cover = S("rect", { x: x - 2, y: y - 15, width: words.length * 7.9 + 6, height: 21, class: "pf-type" });
         cover.style.setProperty("--n", words.length);
-        cover.style.setProperty("--d", `${.3 + i * .7}s`);
+        cover.style.setProperty("--d", sec(.3 + i * .7));
         return [S("text", { x, y, class: kind }, ...(cut < 0 ? [words] : [words.slice(0, cut), S("tspan", { class: tint }, lead), words.slice(cut + lead.length)])), cover];
       }),
       S("g", { transform: `translate(${at.x + at.w - 5} ${at.y + 5})`, class: "pf-agent" }, S("circle", { r: 13 }), S("path", { d: "M-3.4-3.6-7 0l3.6 3.6M3.4-3.6 7 0 3.4 3.6M1.3-5.2-1.3 5.2" })));
@@ -783,7 +794,9 @@
       put(4, fade(S("g", { transform: `translate(${out.x + out.w - 18} ${foot - 18})`, class: "pf-ok" }, S("circle", { r: 12 }), S("path", { d: "M-5 .4-1.5 3.9 5.2-3.4" })), .1),
         fade(S("path", { d: `M${round} ${foot + 4}V${turn - 12}Q${round} ${turn} ${round - 12} ${turn}H${back + 12}Q${back} ${turn} ${back} ${turn - 12}V${foot + 12}`, class: "pf-loop" }), .5),
         fade(head(back, foot + 3, "up", "flow"), .9),
-        fade(S("g", {}, S("rect", { x: gap, y: turn - 12, width: 250, height: 24, class: "pf-gap" }), S("circle", { cx: gap + 19, cy: turn, r: 10, class: "pf-dot" }),
+        // The gap the label sits in stays solid while the label is faint, so the dashes do not run through it.
+        S("rect", { x: gap, y: turn - 12, width: 250, height: 24, class: "pf-gap" }),
+        fade(S("g", {}, S("circle", { cx: gap + 19, cy: turn, r: 10, class: "pf-dot" }),
           text(gap + 19, turn + 4.2, "5", "pf-n", "middle"),
           S("text", { x: gap + 36, y: turn + 5, class: "pf-name" }, M.steps[4].name, S("tspan", { dx: 8, class: "pf-sub" }, M.loop.toLowerCase()))), .6));
     } else {
@@ -898,8 +911,12 @@
     new ResizeObserver(wake).observe(fig);
     document.fonts.ready.then(wake);
 
-    // One step at a time, each when the one before it has had its say.
-    const WAIT = [1700, 1500, 2400, 2500, 1900];
+    // One step at a time. A step hands over a little after the last of its marks has begun to show, so a short
+    // step is short and no step leaves the figure standing still. Before the first step the whole round is
+    // there to be read, faint, for LEAD.
+    const LEAD = 700, HOLD = 450;
+    const WAIT = art.steps.map(group => Math.max(1100, HOLD + 1000 *
+      Math.max(0, ...[...group.querySelectorAll(".a, .w")].map(node => parseFloat(node.style.getPropertyValue("--d")) || 0))));
     let timers = [];
     const parts = [...steps, ...loop, ...art.steps];
     const all = () => { parts.forEach(node => node.classList.add("on")); steps.forEach(node => node.classList.add("past")); };
@@ -909,14 +926,14 @@
       parts.forEach(node => node.classList.remove("on", "past"));
       again.hidden = true;
       void fig.offsetWidth;
-      let t = 120;
+      let t = LEAD;
       steps.forEach((node, i) => {
         timers.push(setTimeout(() => { [node, art.steps[i]].forEach(part => part.classList.add("on")); if (i) steps[i - 1].classList.add("past"); }, t));
-        t += WAIT[i % WAIT.length];
+        t += WAIT[i];
       });
       loop.forEach(node => timers.push(setTimeout(() => node.classList.add("on"), t - 700)));
       timers.push(setTimeout(() => { steps.at(-1).classList.add("past"); }, t + 500));
-      timers.push(setTimeout(() => { again.hidden = false; }, t + 2600));
+      timers.push(setTimeout(() => { again.hidden = false; }, t + 1400));
     }
     again.addEventListener("click", play);
     if (still) return all();
@@ -2364,7 +2381,7 @@
   }
   autohideNav();
 
-  // Keep old section links and send retired examples to their discipline.
+  // Keep old links working when a section moves or a comparison is replaced.
   const oldRows = new Map([
     ["world-portrait", "world-editing"], ["world-cause", "world-dynamics"],
     ["world-laws", "world-thermal"], ["world-microfluidics", "world-fluids"],
@@ -2372,10 +2389,11 @@
     ["case-W10", "world-waves"],
     ["case-B08", "world-fields"],
     ["case-V07", "world-reasoning"], ["case-M02", "world-chemistry"],
-    ["case-E14", "world-manipulation"], ["case-E15", "world-manipulation"]
+    ["case-E14", "case-E19"]
   ]);
   function follow() {
     const id = location.hash.slice(1), key = oldRows.get(id) || id;
+    if (key !== id && caseLinks.has(key)) history.replaceState(history.state, "", "#" + key);
     const target = caseLinks.get(key)?.() || document.getElementById(key);
     if (!target) return;
     // A link to a row, or to a case of it, opens its stage.

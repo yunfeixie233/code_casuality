@@ -97,8 +97,8 @@ the benchmarks, and then the downstream applications with an overview above thei
   cases. Every case is in sight while scrolling, and nothing is behind a tab. One row of a part has its stage
   open under its line: the first one, then whichever row a case is picked from. A row plays its cases one
   after another, then hands over to the row under it. A link to a row or to a case (`#world-optics`,
-  `#case-W08`) opens its stage. A part of one row (Robotics, the heuristic world model) has its buttons over
-  its stage, without a name beside them.
+  `#case-W08`) opens its stage. A part with one row, such as the heuristic world model, has its
+  buttons over its stage, without a name beside them.
 - The overview (`apps()` in `assets/app.js`) is three columns, a group each. A part with several rows has a
   tile for each row, and a part of one row has a tile for each of its cases. One tile at a time plays a
   result, and the tile under the pointer keeps playing. `STAY` is how long a tile keeps the light.
@@ -135,6 +135,18 @@ The ball diagram and reference excerpt come from [VBVR-Pro-Bench](https://huggin
 © 2026 Hippocampal, Inc., [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 The walkthrough resizes the diagram and samples the first three seconds of the reference at 24 fps.
 
+## Robotics
+
+E19 uses the original prompt and starting image for Common Manipulation 0048 from
+[DAGroup-PKU/RBench](https://huggingface.co/datasets/DAGroup-PKU/RBench)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The walkthrough resizes the image
+and replays the last two seconds of both results at half speed.
+
+The MiniMax-H3 clip in Video CaP Studio (`hard10-640p-h3`) is the input to `hard10-640p-v20.48`.
+The page shortens the prompt for display. The full prompt, input image and videos have hashes in
+`data/sources/cases.json`. Run `python3 tools/plain-cut.py /path/to/vcap_registry/versions E19`
+to rebuild the comparison from these runs.
+
 ## Classifying comparisons
 
 The sections describe the task. For a world modeling example, use the physical or chemical
@@ -143,7 +155,7 @@ in dynamics. Changing a dress color belongs in scene editing. Use one home per c
 For example, classify a draining soap film by its interference colors under optics, and a
 vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
 
-Keep the three Robotics examples in order (E13 flowers, E02 chair, E07 dough).
+Keep five Robotics comparisons in order (E15 bowl, E19 dustpan, E07 dough, E02 chair, E13 flowers).
 Keep five examples in Scientific animations and separate the two molecule diagrams with other topics.
 This row still uses the original `#world-simulation` link. The S03 handprint is in Thermal physics.
 Give each other comparison row four to six

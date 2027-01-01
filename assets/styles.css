@@ -398,13 +398,16 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-key text{font-size:var(--fs-1);font-weight:600;fill:var(--ink2)}
 .pf-key.lit rect{fill:var(--ink);stroke:var(--ink)}
 .pf-key.lit text{fill:#fff}
-/* a step's marks wait for its turn: they fade in, lines draw themselves, and the program is typed */
-.pf-s .a{opacity:0}
-.pf-s.on .a{opacity:1;transition:opacity .5s var(--ease) var(--d,0s)}
+/* The whole round is laid out from the start, faint, so its shape is read before it plays. A step's marks come up
+   to full strength in its turn: they brighten, lines draw themselves over their faint copies (.g), and the
+   program is typed. */
+.pf-s .a,.pf-s .g{opacity:.3}
+.pf-s .a{transition:opacity .3s var(--ease)}
+.pf-s.on .a{opacity:1;transition:opacity .4s var(--ease) var(--d,0s)}
 .pf-s .w{stroke-dasharray:1 2;stroke-dashoffset:1}
 .pf-s.on .w{stroke-dashoffset:0;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s)}
 .pf-s.on .pf-seen{fill-opacity:.08;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s),fill-opacity .4s var(--ease) 1s}
-.pf-s.on .pf-type{transform:scaleX(0);transition:transform calc(var(--n) * 22ms) steps(var(--n),end) var(--d,0s)}
+.pf-s.on .pf-type{transform:scaleX(0);transition:transform calc(var(--n) * 18ms) steps(var(--n),end) var(--d,0s)}
 /* Under the diagram, what each step does: a list in one column, numbered like the steps, in the page's text size. */
 @container mf (min-width:1060px){
   .mf-flow,.mf-ask{display:none}

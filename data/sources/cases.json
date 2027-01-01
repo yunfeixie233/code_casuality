@@ -5023,36 +5023,49 @@
         }
       },
       {
-        "id": "E14",
-        "title": "Open the upper door of the storage box",
+        "id": "E19",
+        "title": "Sweep the trash into the dustpan, then empty it into the bin",
         "mode": "i2v",
-        "rev": "5de65a222be223a9",
-        "fast": "4140956234abc48a",
-        "case": "rbench__common_manipulation_0039",
+        "rev": "4e15dd2d8aa1a6ad",
+        "fast": "93a1acf35e8f326a",
+        "case": "rbench__common_manipulation_0048",
         "benchmark": "rbench",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0039.mp4",
-          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0039.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
+          "collection": "Video CaP Studio",
+          "revision": "hard10-640p-v20.48",
+          "baseline": "hard10-640p-h3/results/rbench__common_manipulation_0048/video_cap_final.mp4",
+          "guided": "hard10-640p-v20.48/results/rbench__common_manipulation_0048/video_cap_final.mp4",
+          "baseline_sha256": "fadbec6a61dc67d92241b8faf7cd54438820d24f56679ba3f234af767018c80c",
+          "guided_sha256": "28e555fbecbcffd3fd3434a01bda483c3b83c2669152ddf9803acbdbcfad9f11",
+          "draft": "hard10-640p-v20.48/results/rbench__common_manipulation_0048/draft.mp4",
+          "draft_sha256": "0ee3e02ea14627f016df246b4215fdfda7e4555521b83ad567a97308bcc944b6",
+          "seed": 7591,
+          "prompt_mode": "original",
+          "stage1_prompt_sha256": "3bec5187c1d81879191d3a474a1e87ae5f599d68da904b6c5c2407da4ea2b28e",
+          "input": {
+            "dataset": "DAGroup-PKU/RBench",
+            "revision": "6bdccf349ff5a8f68302428351e94f34ecd62450",
+            "path": "imgs/common_manipulation/common_manipulation_0048.jpg",
+            "sha256": "e08aa2348ebeec3abe1df26b77e0fcf14425851f93bd1111c1acb156252cd273",
+            "license": "cc-by-4.0"
+          },
           "width": 640,
           "height": 352,
           "frames": 120,
           "fps": 24.0
         },
         "program": {
-          "path": "rbench__common_manipulation_0039/edit_video.py",
-          "sha256": "c9866cc8bd5b94d4bcf453b9c8475dd5b2a6486a8753f5cb70d9ae412ca0dfe1",
+          "path": "hard10-640p-v20.48/results/rbench__common_manipulation_0048/edit_video.py",
+          "sha256": "2d97f6dbe7d4853fb04c37973ee1aec6c251bd9443e0b92e15aa7bb76f71273e",
           "lines": [
-            165,
-            162,
-            180
+            278,
+            279,
+            389
           ],
-          "highlight": 162
+          "highlight": 279
         },
         "comparison": {
-          "frame": 117,
+          "frame": 99,
           "circles": false
         }
       },
