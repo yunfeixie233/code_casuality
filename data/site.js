@@ -99,11 +99,11 @@ window.SITE = {
       { id: "video", title: ["Character and scene video", "generation and editing"], short: "Video generation and editing", parts: [
         { id: "video-rows", rows: ["editing", "sim"] }
       ] },
-      { id: "world", title: ["World", "modeling"], parts: [
-        { id: "simulation", title: "Simulation", rows: ["water-air", "particles-mechanics-heat", "simulation"],
-          lede: "In the first two rows, MiniMax-H3 starts from the first frame of a numerical simulation. Code as Causality edits the generated video. The last row compares scientific animations, with reference replays in the domino and ball walkthroughs." },
-        { id: "phenomena", title: "Physical phenomena", rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning", "manipulation"] }
-      ] },
+      { id: "world", title: ["Causal dynamics", "in world modeling"], short: "Causal dynamics in world modeling",
+        lede: "Code as Causality delivers precise causal dynamics across fluids, microscopic systems, mechanics, waves, optics, fields, chemistry, reasoning, and robotics, without external physics simulators or Blender. All reasoning is expressed directly in code.",
+        parts: [
+          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning", "manipulation"] }
+        ] },
       // An interactive world model with action control: the worlds that take keys.
       { id: "action", title: ["Heuristic", "world model"],
         lede: ["Rules keep the world consistent.", "The video model makes it look real."], pipeline: "rules",
