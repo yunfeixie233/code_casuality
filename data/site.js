@@ -238,7 +238,7 @@ window.SITE = {
       ]
     },
     {
-      id: "editing", title: "General editing",
+      id: "editing", title: "Video editing",
       clips: [
         { id: "H09", edit: true, chip: "Object removal", ask: "Remove the dog and leave the red blanket still",
           law: ["Sample the exposed red fleece.", "fleece = texture(5,258,131,472,37,1.0)"],

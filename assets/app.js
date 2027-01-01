@@ -2040,14 +2040,10 @@
   $("#filmClose").addEventListener("click", () => dialog.close());
 
   /* ---------- the wall ---------- */
-  // Every case as a tile on a wall that drifts to the left and comes round again. Pointing at a tile plays
-  // its result, a click opens its walkthrough or simulation, and the wall can be dragged.
-  // SIZES is how large the five tiles of a column are, column after column.
-  const SIZES = [[.47, .52, 1.14, .47, .42], [1.05, .64, .47, .52, .57], [.44, .41, .56, 1.02, .83],
-    [.4, .72, .5, .45, .44], [.4, .9, .5, .68, 1.1], [.8, .89, .7, .41, .45]];
-  const STEP = 18;   // seconds the wall takes to drift one column
+  // Every case once, as a grid of stills that fills the width of the page and stays where it is. Pointing at
+  // a tile plays its result, and a click opens its walkthrough or simulation.
   function wall(cuts, records) {
-    const field = $("#wall"), deep = SIZES[0].length;
+    const field = $("#wall");
     // A case shows the right panel of its comparison clip, which is the result with the method. A wide
     // panel fills the tile. A tall one is shown whole, as it is in the still.
     const cases = SITE.films.filter(([id]) => cuts[id]?.cmp).map(([id, title]) => {
@@ -2070,141 +2066,24 @@
     // Neighbours on the page are far apart on the wall.
     const all = [...cases, ...worlds, ...simulations], stride = [7, 5, 3, 1].find(k => all.length % k) || 1;
     const items = all.map((_, i) => all[i * stride % all.length]);
-    const count = SIZES.length * Math.max(2, Math.ceil(items.length / (deep * SIZES.length)));
-
-    const tiles = [];
-    const cols = Array.from({ length: count }, (_, c) => el("div", { class: "wl-col" }, ...SIZES[c % SIZES.length].map((size, r) => {
-      const item = items[(c * deep + r) % items.length];
-      const tile = el("button", { class: "wl-tile", type: "button", tabindex: tiles.length ? "-1" : "0", "aria-label": `Play: ${item.title}`, style: `--scale:${size}` },
+    // The last row is filled: the first cases come again, as many as that row is short of. MOST is the most
+    // columns the grid has at any width.
+    const MOST = 12;
+    const tiles = [...items, ...items.slice(0, MOST - 1)].map((item, i) => {
+      const again = i >= items.length;
+      const tile = el("button", { class: "wl-tile", type: "button", tabindex: i ? "-1" : "0", "aria-label": `Play: ${item.title}`, ...(again ? { "aria-hidden": "true" } : {}) },
         el("img", { src: item.still, alt: "", loading: "lazy", draggable: "false" }));
-      tiles.push({ tile, item, x: 0, y: 0, vx: 0, vy: 0,
-        rate: 19 - 9 * (.7 * ((.618 * tiles.length + .37) % 1) + .25 * size), pull: .012 + .12 * size * size });
-      return tile;
-    })));
-    field.append(...cols);
+      return { tile, item };
+    });
+    field.append(...tiles.map(entry => entry.tile));
     const byTile = new Map(tiles.map(entry => [entry.tile, entry]));
-
-    // Where the wall is, in columns. A column that leaves on the left comes back on the right.
-    let at = 0, wide = 0, row = 0;
-    function place() {
-      cols.forEach((col, c) => { col.style.transform = `translate3d(${((((c - at) % count) + count) % count - 1.5) * wide}px,0,0)`; });
-    }
-    function shift(px) {
-      if (!wide) return;
-      at += px / wide;
-      place();
-    }
+    let cols = 1;
     new ResizeObserver(() => {
-      wide = cols[0].offsetWidth;
-      row = cols[0].offsetHeight / (cols[0].childElementCount || 1);
-      place();
+      cols = getComputedStyle(field).gridTemplateColumns.split(" ").length;
+      const shown = Math.ceil(items.length / cols) * cols;
+      tiles.forEach((entry, i) => { entry.tile.hidden = i >= shown; });
     }).observe(field);
-
-    // The tiles sit on springs. The pointer's movement pushes the ones near it, and a drag pulls the large ones further.
-    let frame = 0, then = 0, push = null, seen = false, grab = null, dragged = false, glide = 0;
-    const soft = (v, most) => Math.round(10 * most * Math.tanh(v / most)) / 10;
-    const drifting = () => seen && !still && !document.hidden && !grab?.pan && !glide && !dialog.open && !field.matches(":focus-within:has(:focus-visible)");
-    function run() { if (!frame) { then = performance.now(); frame = requestAnimationFrame(step); } }
-    function step(now) {
-      const dt = Math.min(.05, (now - then) / 1000);
-      then = now;
-      frame = 0;
-      let busy = drifting();
-      if (busy) shift(dt / STEP * wide);
-      if (push) {
-        const reach = Math.max(140, 1.75 * row), gain = 1.8 * Math.min(1, .36 * row / Math.hypot(push.dx, push.dy));
-        for (const entry of tiles) {
-          const box = entry.tile.getBoundingClientRect();
-          const dx = (box.left + box.width / 2 - push.x) / reach, dy = (box.top + box.height / 2 - push.y) / reach, near = Math.max(0, 1 - dx * dx - dy * dy) ** 2;
-          entry.vx += push.dx * gain * near;
-          entry.vy += push.dy * gain * near;
-        }
-        push = null;
-      }
-      for (const entry of tiles) {
-        if (!entry.x && !entry.y && !entry.vx && !entry.vy) continue;
-        // A critically damped spring, stepped exactly.
-        const fade = Math.exp(-entry.rate * dt), mx = (entry.vx + entry.rate * entry.x) * dt, my = (entry.vy + entry.rate * entry.y) * dt;
-        entry.x = (entry.x + mx) * fade;
-        entry.y = (entry.y + my) * fade;
-        entry.vx = (entry.vx - entry.rate * mx) * fade;
-        entry.vy = (entry.vy - entry.rate * my) * fade;
-        if (Math.abs(entry.x) + Math.abs(entry.y) + (Math.abs(entry.vx) + Math.abs(entry.vy)) / entry.rate < .08) {
-          entry.x = entry.y = entry.vx = entry.vy = 0;
-          entry.tile.style.removeProperty("translate");
-          continue;
-        }
-        busy = true;
-        entry.tile.style.translate = `${soft(entry.x, .08 * row)}px ${soft(entry.y, .022 * row)}px`;
-      }
-      if (busy) run();
-    }
-    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(); }).observe(field);
-    document.addEventListener("visibilitychange", run);
-    dialog.addEventListener("close", () => { tiles.forEach(entry => entry.tile.classList.remove("held")); run(); });
-
-    // Dragging moves the wall, and it keeps going for a moment after the pointer lets go.
-    function pan(px) {
-      shift(px);
-      for (const entry of tiles) entry.x -= entry.pull * px;
-      run();
-    }
-    function drop() {
-      cancelAnimationFrame(glide);
-      glide = 0;
-      grab = null;
-      field.classList.remove("dragging");
-      run();
-    }
-    field.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button) return;
-      drop();
-      dragged = false;
-      grab = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, speed: 0, pan: false };
-    });
-    field.addEventListener("pointermove", event => {
-      if (!event.isPrimary) return;
-      if (!grab || !event.buttons) {
-        if (event.pointerType === "touch" || event.buttons || still) return;
-        push = { x: event.clientX, y: event.clientY, dx: (push?.dx || 0) + event.movementX, dy: (push?.dy || 0) + event.movementY };
-        return run();
-      }
-      if (grab.id !== event.pointerId) return;
-      const px = grab.x - event.clientX;
-      if (!grab.pan) {
-        if (Math.abs(px) < 6) return;
-        if (Math.abs(event.clientY - grab.y) > Math.abs(px)) { grab = null; return; }
-        field.setPointerCapture(event.pointerId);
-        grab.pan = dragged = true;
-        field.classList.add("dragging");
-        hush();
-      }
-      pan(px);
-      const dt = Math.max(1, event.timeStamp - grab.time);
-      grab.speed += (px / dt - grab.speed) * (1 - Math.exp(-dt / 38));
-      grab.time = event.timeStamp;
-      grab.x = event.clientX;
-    });
-    field.addEventListener("pointerup", event => {
-      if (grab?.id !== event.pointerId) return;
-      if (!grab.pan) { grab = null; return; }
-      const most = Math.min(2.6, field.clientWidth / 210);
-      const speed = Math.min(most, Math.max(-most, grab.speed)) * Math.exp(-(event.timeStamp - grab.time) / 50);
-      if (still || Math.abs(speed) < .06) return drop();
-      const from = performance.now();
-      let gone = 0;
-      grab = null;
-      glide = requestAnimationFrame(function slide(now) {
-        const fade = Math.exp(-Math.max(0, now - from) / 240), to = 240 * speed * (1 - fade);
-        pan(to - gone);
-        gone = to;
-        if (Math.abs(speed * fade) < .022) drop(); else glide = requestAnimationFrame(slide);
-      });
-    });
-    field.addEventListener("pointercancel", drop);
-    field.addEventListener("pointerleave", () => { if (grab && !grab.pan) grab = null; });
-    // A drag is not a click.
-    field.addEventListener("click", event => { if (dragged && event.detail) { event.stopPropagation(); event.preventDefault(); } }, true);
+    dialog.addEventListener("close", () => tiles.forEach(entry => entry.tile.classList.remove("held")));
 
     // Pointing at a tile plays its result over the still.
     let live = null;
@@ -2217,7 +2096,7 @@
       if (video) setTimeout(() => video.remove(), 220);
     }
     function preview(entry) {
-      if (still || grab?.pan || live?.tile === entry.tile) return;
+      if (still || live?.tile === entry.tile) return;
       hush();
       const mine = live = { tile: entry.tile, video: null, timer: setTimeout(() => {
         const video = el("video", { playsinline: "", loop: "", "aria-hidden": "true", tabindex: "-1", ...(entry.item.shape ? { style: entry.item.shape } : { class: "whole" }) });
@@ -2230,7 +2109,7 @@
       }, 90) };
     }
     field.addEventListener("pointerover", event => {
-      const entry = event.pointerType !== "touch" && !event.buttons && byTile.get(event.target.closest(".wl-tile"));
+      const entry = event.pointerType !== "touch" && byTile.get(event.target.closest(".wl-tile"));
       if (entry) preview(entry);
     });
     field.addEventListener("pointerout", event => {
@@ -2245,29 +2124,19 @@
       if (dialog.open) entry.tile.classList.add("held");
     });
 
-    // The arrow keys go from tile to tile, and the wall turns to show the one that has the focus.
-    function reveal(tile) {
-      const box = tile.getBoundingClientRect(), frameBox = field.getBoundingClientRect(), room = Math.min(40, frameBox.width * .05);
-      if (box.left < frameBox.left + room) shift(box.left - frameBox.left - room);
-      else if (box.right > frameBox.right - room) shift(box.right - frameBox.right + room);
-    }
+    // The arrow keys go from tile to tile: along a row, or to the row above or below.
     field.addEventListener("keydown", event => {
       const index = tiles.findIndex(entry => entry.tile === document.activeElement);
-      if (index < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
-      const r = index % deep, shown = [...cols[0].children].filter(tile => tile.offsetParent).length || deep;
-      const move = { ArrowLeft: -deep, ArrowRight: deep, ArrowUp: r === 0 ? shown - 1 : -1, ArrowDown: r === shown - 1 ? 1 - shown : 1 }[event.key];
+      if (index < 0 || index >= items.length || event.altKey || event.ctrlKey || event.metaKey) return;
+      const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[event.key];
       if (move === undefined) return;
       event.preventDefault();
-      const next = tiles[(index + move + tiles.length) % tiles.length].tile;
+      const to = index + move;
+      if (to < 0 || to >= items.length) return;
       tiles[index].tile.tabIndex = -1;
-      next.tabIndex = 0;
-      next.focus({ preventScroll: true });
+      tiles[to].tile.tabIndex = 0;
+      tiles[to].tile.focus();
     });
-    field.addEventListener("focusin", event => {
-      const tile = event.target.closest(".wl-tile");
-      if (tile && tile.matches(":focus-visible")) reveal(tile);
-    });
-    field.addEventListener("focusout", run);
   }
 
   /* ---------- sidebar ---------- */

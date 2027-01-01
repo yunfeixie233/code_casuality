@@ -853,15 +853,12 @@ a.btn{text-decoration:none}
 
 
 /* ---------- the wall ---------- */
-/* Every case on the white of the page: columns of five tiles that app.js moves to the left. A tile's size is --scale.
-   A tile has the corners and the hairline of the page's other pictures, so a white still keeps its edge. */
-.wl{--rows:5;--edge:16px;--row:clamp(64px,min(27vw,(100svh - 160px) / var(--rows)),208px);--tile:calc(1.72 * var(--row));position:relative;z-index:41;margin-top:var(--sec);background:var(--page)}
-.wl-field{position:relative;height:calc(var(--rows) * var(--row) + 2 * var(--edge));overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;cursor:grab}
-.wl-field.dragging,.wl-field.dragging .wl-tile{cursor:grabbing}
-.wl-col{position:absolute;left:0;top:var(--edge);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),var(--row));place-items:center;width:max(100px,10vw,1.82 * var(--row));pointer-events:none;will-change:transform}
-.wl-col:has(.wl-tile:hover),.wl-col:has(.wl-tile:focus-visible){z-index:2}
-.wl-tile{position:relative;left:15%;width:clamp(min(80px,1.4 * var(--row)),var(--scale) * var(--tile),1.48 * var(--row));max-width:none;aspect-ratio:16/9;padding:0;border:0;border-radius:var(--r-m);background:var(--band);overflow:hidden;pointer-events:auto;cursor:pointer;transition:scale .32s cubic-bezier(.22,.7,.19,1)}
-.wl-tile:nth-child(2n){left:-36%}
+/* Every case once on the white of the page: a grid of stills that fills the width and stays where it is. A tile has
+   the corners and the hairline of the page's other pictures, so a white still keeps its edge. */
+.wl{--cols:4;position:relative;z-index:41;margin-top:var(--sec);background:var(--page)}
+.wl-field{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;padding:0 4px}
+.wl-tile{position:relative;aspect-ratio:16/9;min-width:0;padding:0;border:0;border-radius:var(--r-s);background:var(--band);overflow:hidden;cursor:pointer}
+.wl-tile[hidden]{display:none}
 .wl-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);pointer-events:none}
 .wl-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 /* A comparison clip is two panels wide. Its frame shows only the right panel, the result with the method. */
@@ -869,11 +866,12 @@ a.btn{text-decoration:none}
 .wl-tile.live .wl-clip{opacity:1}
 .wl-clip video{position:absolute;inset:0 0 0 auto;width:auto;max-width:none;height:100%}
 .wl-clip video.whole{inset:0;width:100%;object-fit:cover}
-@media (hover:hover){.wl-field:not(.dragging) .wl-tile:hover{scale:1.08;z-index:1}}
-.wl-tile:focus-visible{scale:1.08;z-index:1}
-.wl-field:not(.dragging) .wl-tile:active{scale:.97}
+.wl-tile:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .wl-tile.held{opacity:0}
-@media (max-height:520px){.wl{--rows:3}.wl-tile:nth-child(n+4){display:none}}
+@media (min-width:700px){.wl{--cols:6}}
+@media (min-width:1000px){.wl{--cols:8}}
+@media (min-width:1700px){.wl{--cols:10}}
+@media (min-width:2300px){.wl{--cols:12}}
 /* a phone held sideways: the teaser's stage is no taller than the screen, and the button that names the section
    sits in the corner, clear of what is being read */
 @media (max-height:520px) and (max-width:999px){.hz{max-width:min(760px, (100svh - 36px) * 1280 / 704)}}

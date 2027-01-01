@@ -112,9 +112,10 @@ the benchmarks, and then the downstream applications with an overview above thei
 - The overview (`apps()` in `assets/app.js`) is three columns, a group each. A part with several rows has a
   tile for each row, and a part of one row has a tile for each of its cases. One tile at a time plays a
   result, and the tile under the pointer keeps playing. `STAY` is how long a tile keeps the light.
-- The band of drifting pictures at the end (`wall()` in `assets/app.js`) includes cases from
-  `films`, `acts` and `simulations`. Hovering over a tile previews the result. Clicking opens its
-  walkthrough or the full simulation comparison. `STEP` controls speed and `SIZES` controls tile sizes.
+- The grid of pictures at the end (`wall()` in `assets/app.js`) shows every case from `films`, `acts` and
+  `simulations` once. It fills the width of the page and does not move. Hovering over a tile previews the
+  result. Clicking opens its walkthrough or the full simulation comparison. `--cols` on `.wl` is how many
+  columns it has at each width, and the last row is filled with the first cases again.
 
 ## Simulation
 
@@ -161,7 +162,7 @@ to rebuild the comparison from these runs.
 
 The sections describe the task. For a world modeling example, use the physical or chemical
 phenomenon that decides whether the result is correct. An edit that removes a collision belongs
-in mechanics. Changing a dress color belongs in general editing. Use one home per comparison.
+in mechanics. Changing a dress color belongs in video editing. Use one home per comparison.
 For example, classify a draining soap film by its interference colors under waves and optics.
 The input format is a separate field.
 The Video generation row is the exception. It opens the first group with five prompt-only cases
