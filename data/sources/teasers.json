@@ -165,7 +165,7 @@
   },
   {
     "id": "C",
-    "title": "Mechanics",
+    "title": "Classical mechanics",
     "clips": [
       {
         "id": "C13",
@@ -205,29 +205,22 @@
     ]
   },
   {
-    "id": "T",
-    "title": "Heat and chemistry",
+    "id": "M",
+    "title": "Chemistry",
     "clips": [
-      {
-        "id": "T18",
-        "title": "Drop identical fizzing tablets into ice water and hot water",
-        "mode": "t2v",
-        "rev": "4817159969836028",
-        "fast": "29f4c28715f0a41b"
-      },
-      {
-        "id": "T17",
-        "title": "Pour warm and chilled honey side by side",
-        "mode": "t2v",
-        "rev": "f490263352734d93",
-        "fast": "299c495cd2d1586c"
-      },
       {
         "id": "M07",
         "title": "Bubble gas through pink fuchsin solution",
         "mode": "t2v",
         "rev": "cbdaa8f18cb08621",
         "fast": "4906813c55ea86cf"
+      },
+      {
+        "id": "M03",
+        "title": "Shake a yellow indicator solution",
+        "mode": "t2v",
+        "rev": "40b251927d476f2c",
+        "fast": "5fbb153604efe936"
       },
       {
         "id": "D04",
@@ -237,11 +230,18 @@
         "fast": "559180c92395c5fe"
       },
       {
-        "id": "M03",
-        "title": "Shake a yellow indicator solution",
+        "id": "T18",
+        "title": "Drop identical fizzing tablets into ice water and hot water",
         "mode": "t2v",
-        "rev": "40b251927d476f2c",
-        "fast": "5fbb153604efe936"
+        "rev": "4817159969836028",
+        "fast": "29f4c28715f0a41b"
+      },
+      {
+        "id": "M08",
+        "title": "Stir vinegar into warm milk",
+        "mode": "t2v",
+        "rev": "9ace8e58bf6d1bd4",
+        "fast": "69c6a90290b522d9"
       }
     ]
   },
@@ -288,7 +288,7 @@
   },
   {
     "id": "B",
-    "title": "Electricity and magnetism",
+    "title": "Electromagnetism",
     "clips": [
       {
         "id": "L06",
@@ -354,7 +354,7 @@
       },
       {
         "id": "S05",
-        "title": "Show how a carbon–carbon triple bond forms in acetylene",
+        "title": "Show how a carbon\u2013carbon triple bond forms in acetylene",
         "mode": "i2v",
         "rev": "a4917d777aba43de",
         "fast": "f2c337759a63b1d0"
@@ -374,7 +374,7 @@
     "clips": [
       {
         "id": "E15",
-        "title": "Toss a bowl, turn it 180°, catch it and set it down",
+        "title": "Toss a bowl, turn it 180\u00b0, catch it and set it down",
         "mode": "i2v",
         "rev": "fe65ab5f73fc5d74",
         "fast": "7c8b752e42bcb025"

@@ -106,8 +106,9 @@ the benchmarks, and then the downstream applications with an overview above thei
 - A part lists its rows as lines, one under another: the name of the row, then a button for each of its
   cases. Every case is in sight while scrolling, and nothing is behind a tab. One row of a part has its stage
   open under its line: the first one, then whichever row a case is picked from. A row plays its cases one
-  after another, then hands over to the row under it. A link to a row or to a case (`#world-optics`,
-  `#case-W08`) opens its stage. A part with one row, such as the heuristic world model, has its
+  after another, then hands over to the row under it. A link to a row or to a case (`#world-waves`,
+  `#case-B03`) opens its stage. A stage has no button for the walkthrough and no link of its own: a
+  walkthrough opens from the grid at the end of the page. A part with one row, such as the heuristic world model, has its
   buttons over its stage, without a name beside them.
 - The overview (`apps()` in `assets/app.js`) is three columns, a group each. A part with several rows has a
   tile for each row, and a part of one row has a tile for each of its cases. One tile at a time plays a
@@ -168,11 +169,11 @@ The input format is a separate field.
 The Video generation row is the exception. It opens the first group with five prompt-only cases
 (S03 handprint, W07 vibrating plate, W02 polarizer, M09 milk acidity, D03 dye mixing).
 
-World modeling has ten rows of five cases: the two simulator rows, Microscopic dynamics, Mechanics
-(dynamics and solid mechanics together), Waves and optics, Electricity and magnetism, Heat and chemistry,
-Counterfactual, Mathematics and algorithms, and Robotics. There is no fluid row, because the simulator row
-Water and air already shows fluids. A merged row keeps the id of its first half, so `#world-dynamics`,
-`#world-waves` and `#world-thermal` still open.
+World modeling has ten rows of five cases, each named after one field: Fluid mechanics and Solid mechanics
+and heat transfer (the two simulator rows), Microscopic dynamics, Classical mechanics, Waves and optics,
+Electromagnetism, Chemistry, Counterfactual, Mathematics and algorithms, and Robotics. There is no fluid or
+heat comparison row, because the simulator rows already show fluids and heat. Chemistry is five reactions.
+Row ids stay as they were when a row is renamed, so a link such as `#world-water-air` still opens.
 
 Keep five Robotics comparisons in order (E15 bowl, E19 dustpan, E07 dough, E02 chair, E13 flowers).
 Keep five examples in Scientific animations and separate the two molecule diagrams with other topics.

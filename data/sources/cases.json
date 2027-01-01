@@ -1817,7 +1817,7 @@
   },
   {
     "id": "C",
-    "title": "Mechanics",
+    "title": "Classical mechanics",
     "clips": [
       {
         "id": "C13",
@@ -2442,84 +2442,9 @@
     ]
   },
   {
-    "id": "T",
-    "title": "Heat and chemistry",
+    "id": "M",
+    "title": "Chemistry",
     "clips": [
-      {
-        "id": "T18",
-        "title": "Drop identical fizzing tablets into ice water and hot water",
-        "mode": "t2v",
-        "rev": "4817159969836028",
-        "fast": "29f4c28715f0a41b",
-        "case": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f",
-        "benchmark": "sci_vbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
-          "fps": 24
-        },
-        "program": {
-          "path": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f/edit_video.py",
-          "sha256": "1db81c4747cf56b8f2e46c376958d159e02b669de91d32187fb5d8607d0fae08",
-          "lines": [
-            106,
-            94,
-            96
-          ],
-          "highlight": 94
-        },
-        "comparison": {
-          "frame": 340,
-          "circles": false,
-          "start_frame": 48
-        }
-      },
-      {
-        "id": "T17",
-        "title": "Pour warm and chilled honey side by side",
-        "mode": "t2v",
-        "rev": "f490263352734d93",
-        "fast": "299c495cd2d1586c",
-        "case": "vsb_chemistry_125",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_125.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_125.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24
-        },
-        "program": {
-          "path": "vsb_chemistry_125/edit_video.py",
-          "sha256": "ab7e697ae16054741bcd1a889fff913a078958a59bbddf401fbc74d6b9d383b4",
-          "lines": [
-            47,
-            70,
-            75
-          ],
-          "highlight": 75
-        },
-        "comparison": {
-          "frame": 95,
-          "circles": false
-        },
-        "teaser": {
-          "frame": 123,
-          "tracking": "Positive SAM 3 prompt points on the two pools",
-          "file": "sam3-concepts.json",
-          "transition": "Illustrative noise over the recorded draft and final frame"
-        }
-      },
       {
         "id": "M07",
         "title": "Bubble gas through pink fuchsin solution",
@@ -2552,39 +2477,6 @@
         "comparison": {
           "start_frame": 134,
           "frame": 355,
-          "circles": false
-        }
-      },
-      {
-        "id": "D04",
-        "title": "Add water to aluminum and iodine powder",
-        "mode": "t2v",
-        "rev": "9a81916b4a858fb7",
-        "fast": "559180c92395c5fe",
-        "case": "vsb_chemistry_113",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_113.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_113.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24
-        },
-        "program": {
-          "path": "vsb_chemistry_113/edit_video.py",
-          "lines": [
-            85,
-            87,
-            115
-          ],
-          "highlight": 115
-        },
-        "comparison": {
-          "frame": 110,
           "circles": false
         }
       },
@@ -2793,6 +2685,108 @@
               ]
             ]
           },
+          "circles": false
+        }
+      },
+      {
+        "id": "D04",
+        "title": "Add water to aluminum and iodine powder",
+        "mode": "t2v",
+        "rev": "9a81916b4a858fb7",
+        "fast": "559180c92395c5fe",
+        "case": "vsb_chemistry_113",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_113.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_113.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_chemistry_113/edit_video.py",
+          "lines": [
+            85,
+            87,
+            115
+          ],
+          "highlight": 115
+        },
+        "comparison": {
+          "frame": 110,
+          "circles": false
+        }
+      },
+      {
+        "id": "T18",
+        "title": "Drop identical fizzing tablets into ice water and hot water",
+        "mode": "t2v",
+        "rev": "4817159969836028",
+        "fast": "29f4c28715f0a41b",
+        "case": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24
+        },
+        "program": {
+          "path": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f/edit_video.py",
+          "sha256": "1db81c4747cf56b8f2e46c376958d159e02b669de91d32187fb5d8607d0fae08",
+          "lines": [
+            106,
+            94,
+            96
+          ],
+          "highlight": 94
+        },
+        "comparison": {
+          "frame": 340,
+          "circles": false,
+          "start_frame": 48
+        }
+      },
+      {
+        "id": "M08",
+        "title": "Stir vinegar into warm milk",
+        "mode": "t2v",
+        "rev": "9ace8e58bf6d1bd4",
+        "fast": "69c6a90290b522d9",
+        "case": "scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b/edit_video.py",
+          "sha256": "a963d5968100010d3bcfcd8f6b109f5b1d69080a6e06110f135a7f575cd236db",
+          "lines": [
+            178,
+            191,
+            289
+          ],
+          "highlight": 191
+        },
+        "comparison": {
+          "frame": 351,
           "circles": false
         }
       }
@@ -3226,7 +3220,7 @@
   },
   {
     "id": "B",
-    "title": "Electricity and magnetism",
+    "title": "Electromagnetism",
     "clips": [
       {
         "id": "L06",
@@ -3714,7 +3708,7 @@
       },
       {
         "id": "S05",
-        "title": "Show how a carbon–carbon triple bond forms in acetylene",
+        "title": "Show how a carbon\u2013carbon triple bond forms in acetylene",
         "mode": "i2v",
         "rev": "a4917d777aba43de",
         "fast": "f2c337759a63b1d0",
@@ -3796,7 +3790,7 @@
     "clips": [
       {
         "id": "E15",
-        "title": "Toss a bowl, turn it 180°, catch it and set it down",
+        "title": "Toss a bowl, turn it 180\u00b0, catch it and set it down",
         "mode": "i2v",
         "rev": "fe65ab5f73fc5d74",
         "fast": "7c8b752e42bcb025",

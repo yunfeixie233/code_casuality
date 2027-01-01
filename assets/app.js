@@ -1171,11 +1171,6 @@
     marks.set(article, mark);
     return article;
   }
-  function caseLink() {
-    const link = el("a", { class: "case-link", title: "Link to this example" });
-    link.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
-    return link;
-  }
   function comparison(cuts, row, host) {
     const groups = row.groups || [{ name: "", clips: row.clips }];
     const clips = groups.flatMap(group => group.clips);
@@ -1198,16 +1193,13 @@
     });
     const defaultBaselineNote = [...base.note.childNodes];
     const defaultGuidedNote = [...ours.note.childNodes];
-    const link = caseLink();
     const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
     const flow = el("div", { class: "agent-flow" }, law, pointer);
     const agent = el("div", { class: "agent" },
       el("div", { class: "duo-name" }, el("b", { text: "Coding agent" }), el("span", { text: "wrote this line of Python" })),
       flow);
-    const full = el("button", { class: "btn", type: "button" });
-    full.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z" fill="currentColor"/></svg>Watch the walkthrough';
     const duo = el("div", { class: "duo" }, el("div", { class: "duo-trio" },
-      el("div", { class: "duo-top" }, el("div", { class: "duo-prompt ask bubble" }, kind, ask), el("div", { class: "duo-tools" }, full, link)),
+      el("div", { class: "duo-top" }, el("div", { class: "duo-prompt ask bubble" }, kind, ask)),
       source.node, base.node, agent, ours.node));
     const tile = $(".tile", ours.node), rival = $(".tile", base.node);
     const point = () => aim(pointer, flow, law, tile, rival, base.note);
@@ -1232,7 +1224,7 @@
         // Where cases differ in height, the next one moves everything below the stage. A reader who is already
         // past the stage, with only its end left in the upper half of the window, sees this case again instead.
         // A direct link keeps its comparison in view for another look.
-        if (location.hash === link.hash || (!fixed && duo.getBoundingClientRect().bottom < innerHeight / 2)) {
+        if (location.hash === `#case-${current.id}` || (!fixed && duo.getBoundingClientRect().bottom < innerHeight / 2)) {
           pair.over = false;
           pair.videos.forEach(v => { v.currentTime = 0; });
           return start(pair);
@@ -1309,8 +1301,6 @@
     const mark = () => buttons.forEach((button, id) => button.setAttribute("aria-pressed", String(host.shown && id === current.id)));
     function show(clip) {
       current = clip;
-      link.href = `#case-${clip.id}`;
-      link.setAttribute("aria-label", `Link to this example. ${clip.ask}`);
       clearTimeout(turn);
       pair.over = false;
       duo.classList.remove("turn");
@@ -1395,7 +1385,6 @@
         return el("div", { class: "case-group", role: "group", "aria-label": group.name }, el("p", { class: "case-kind", text: group.name }), list);
       }));
 
-    full.addEventListener("click", () => film(current.id));
     show(clips[0]);
     pairs.set(duo, pair);
     watcher.observe(duo);
@@ -1415,7 +1404,6 @@
   // Each film contains both physical setups. The three films are the reference
   // and the two generations, all sampled at the same 124 instants.
   function simulation(row, records, host) {
-    const link = caseLink();
     if (!records) return el("article", { class: "wm sim", id: `world-${row.id}` },
       el("p", { text: "The simulation data could not load. Reload the page to try again." }));
     const stage = el("div", { class: "wm-stage" });
@@ -1437,7 +1425,7 @@
       if (event.key === "Escape" && !details.hidden) { expand(false); toggle.focus(); }
     });
     stage.append(el("div", { class: "sim-task ask bubble" },
-      el("div", { class: "sim-heading" }, el("div", {}, kind, task), el("div", { class: "sim-tools" }, toggle, link)), params, details));
+      el("div", { class: "sim-heading" }, el("div", {}, kind, task), el("div", { class: "sim-tools" }, toggle)), params, details));
 
     // The reference, then the two results under the names they have in every other row.
     const arms = [
@@ -1568,8 +1556,6 @@
       clearTimeout(replay);
       current = clip;
       record = records[clip.id];
-      link.href = `#case-sim-${clip.id}`;
-      link.setAttribute("aria-label", `Link to ${clip.chip}`);
       kind.textContent = clip.chip;
       task.textContent = clip.ask;
       method.textContent = clip.method;
@@ -1601,7 +1587,7 @@
     function pick(clip) {
       host.open();
       show(clip);
-      history.replaceState(history.state, "", link.hash);
+      history.replaceState(history.state, "", `#case-sim-${clip.id}`);
       host.settle();
     }
     const list = el("div", { class: "case-list" }, ...row.clips.map(clip => {

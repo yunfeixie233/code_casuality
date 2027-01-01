@@ -104,7 +104,7 @@ window.SITE = {
       { id: "world", title: ["Causal dynamics", "in world modeling"], short: "Causal dynamics in world modeling",
         lede: "Code as Causality delivers precise causal dynamics across fluids, microscopic systems, mechanics, waves, optics, fields, chemistry, counterfactuals, algorithms, and robotics, without external physics simulators or Blender. All reasoning is expressed directly in code.",
         parts: [
-          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "waves", "fields", "thermal", "sim", "reasoning", "manipulation"] }
+          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "waves", "fields", "chemistry", "sim", "reasoning", "manipulation"] }
         ] },
       // An interactive world model with action control: the worlds that take keys.
       { id: "action", title: ["Heuristic", "world model"],
@@ -118,7 +118,7 @@ window.SITE = {
   // These two rows use the prompts and paired films in data/simulation.json.
   // The first two values describe the two views within each video, in panel order.
   simulations: [
-    { id: "water-air", title: "Water and air", clips: [
+    { id: "water-air", title: "Fluid mechanics", clips: [
       { id: "F01", method: "OpenFOAM", chip: "Tank flushing", ask: "Move the outlet and compare how fast fresh water replaces old water.",
         views: ["Outlet on the inlet side", "Outlet on the opposite side"],
         parameters: [["Tank volume", "100 L"], ["Inlet speed", "2 mm/s"]] },
@@ -135,7 +135,7 @@ window.SITE = {
         views: ["Solid fence", "Three 1 mm slots"],
         parameters: [["Fence height", "10 mm"], ["Wind speed", "0.30 m/s"]] }
     ] },
-    { id: "particles-mechanics-heat", title: "Particles, mechanics and heat", clips: [
+    { id: "particles-mechanics-heat", title: "Solid mechanics and heat transfer", clips: [
       { id: "P04", method: "LAMMPS", chip: "Impact damping", ask: "Compare how beads bounce through two pegboards.",
         views: ["Low damping, 900 s⁻¹", "High damping, 7,800 s⁻¹"],
         parameters: [["Beads per board", "66"], ["Bead diameter", "8 mm"]] },
@@ -314,7 +314,7 @@ window.SITE = {
       ]
     },
     {
-      id: "dynamics", title: "Mechanics",
+      id: "dynamics", title: "Classical mechanics",
       clips: [
         { id: "C13", chip: "Domino effect", ask: "Hit the first domino with the rotating stick",
           law: ["Push the first domino to the left.", "b.apply_force_at_world_point((-force,0.),point)"],
@@ -339,28 +339,28 @@ window.SITE = {
       ]
     },
     {
-      id: "thermal", title: "Heat and chemistry",
+      id: "chemistry", title: "Chemistry",
       clips: [
-        { id: "T18", chip: "Dissolving rate", ask: "Drop identical fizzing tablets into ice water and hot water",
-          law: ["Shorten the lifetime in hot water.", "life = 10.0 if hot else 44."],
-          base: "Both tablets rise back up and stay almost the same size.",
-          ours: "The tablet in hot water dissolves first. A piece remains at the bottom of the cold glass." },
-        { id: "T17", chip: "Honey viscosity", ask: "Pour warm and chilled honey side by side",
-          law: ["Delay contact with the plate.", "contact=float(smooth((f-109.)/5.))"],
-          base: "Both streams reach the plate in quick succession.",
-          ours: "The warm honey spreads into a pool while the chilled honey still hangs from the spoon." },
         { id: "M07", chip: "Dye bleaching", ask: "Bubble gas through pink fuchsin solution",
           law: ["Fade the dye as gas dissolves.", "dye*=np.exp(-.078*dissolved)"],
           base: "The liquid bubbles but still looks pink at the end.",
           ours: "The pink color fades until the liquid is nearly clear." },
+        { id: "M03", chip: "Redox indicator", ask: "Shake a yellow indicator solution",
+          law: ["Estimate oxygen uptake from shaking.", "oxygen += .19*(float(drive[t])-oxygen)"],
+          base: "The liquid sloshes up the glass and stays yellow.",
+          ours: "The liquid turns red as the flask is shaken." },
         { id: "D04", chip: "Iodine vapor", ask: "Add water to aluminum and iodine powder",
           law: ["Advect and diffuse violet iodine gas upward.", "vapor=sat(blur(vapor,1.8)*.982+.19*emission)"],
           base: "The powder stays dark. No visible vapor rises.",
           ours: "A violet plume rises from the powder and spreads above the dish." },
-        { id: "M03", chip: "Redox indicator", ask: "Shake a yellow indicator solution",
-          law: ["Estimate oxygen uptake from shaking.", "oxygen += .19*(float(drive[t])-oxygen)"],
-          base: "The liquid sloshes up the glass and stays yellow.",
-          ours: "The liquid turns red as the flask is shaken." }
+        { id: "T18", chip: "Dissolving rate", ask: "Drop identical fizzing tablets into ice water and hot water",
+          law: ["Shorten the lifetime in hot water.", "life = 10.0 if hot else 44."],
+          base: "Both tablets rise back up and stay almost the same size.",
+          ours: "The tablet in hot water dissolves first. A piece remains at the bottom of the cold glass." },
+        { id: "M08", chip: "Milk curdling", ask: "Stir vinegar into warm milk",
+          law: ["Form curds where the acid builds up.", "coag += (1.-coag)*smoothstep(.32,.93,acid)*.047"],
+          base: "The milk stays mostly smooth as the spoon moves through it.",
+          ours: "Small white curds appear in the pale yellow liquid." }
       ]
     },
     {
@@ -389,7 +389,7 @@ window.SITE = {
       ]
     },
     {
-      id: "fields", title: "Electricity and magnetism",
+      id: "fields", title: "Electromagnetism",
       clips: [
         { id: "L06", chip: "Conductivity", ask: "Compare pure water and salt water",
           law: ["Keep the bulb beside pure water dark.", "put(t,x0,y0,unlit,a,0.24)"],
@@ -527,7 +527,7 @@ window.SITE = {
     ["L05", "Connect two springs end to end"],
     ["D03", "Pour oil and food coloring into water"],
     ["T18", "Drop identical fizzing tablets into ice water and hot water"],
-    ["T17", "Pour warm and chilled honey side by side"],
+    ["M08", "Stir vinegar into warm milk"],
     ["S03", "Lift a warm hand from the desk"],
     ["W09", "Play a low tone through a speaker with a water tube attached"],
     ["W07", "Increase the vibration frequency of a plate covered in salt"],
