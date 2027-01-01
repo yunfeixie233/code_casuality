@@ -1,130 +1,124 @@
 {
   "revision": "199b7d0e1fd95e7b3eafa8c15eca692534142427",
   "cases": {
-    "S03": {
-      "case": "portrait_rain_portrait",
-      "mode": "enhanced",
-      "kind": "T2VA",
-      "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "efcbe0ff60d45747845ebcef28ab3e6ea76463cd500d1f5c59538e9e65259706",
-      "prompt_sha256": "af7517461235225470932c186fb0501c7340edef4b239a53145d09c8b6f08ae0",
-      "baseline_sha256": "8fe3d1ebacabb2c338e9ef39dd9da1753709a2dcbd790713e4cb71ee86041af4",
-      "guided_sha256": "93be824d5cc00a68235dc9f29584cc3fa8d65d5de864b3435256dbc722f4dd40",
-      "program_sha256": "aa628c3b97b9e5fa97564ae6d2392400d679f6bdce6d1691661dacf8534357cb",
-      "renders": [
-        {
-          "target": "a2ba6691f0dc450e4702a8c988f5fa9842328a3ab009d2a28aa53037d102931d",
-          "source": "9e80e0becb19dd123896d9ccd954480737e802107caf5ab1b2c2802457a2bc56"
-        }
-      ],
-      "lines": {
-        "42": "band_width = 0.36 * W",
-        "53": "lum = gray[t].astype(np.float32)",
-        "61": "center = W * t / max(1, T - 1)"
-      },
-      "cut_sha256": "911d8dd7121114e8431f044fe55f750fd156c073ff4407ee1230b1e51f33da9d"
-    },
     "W07": {
-      "case": "portrait_fox_pilot",
+      "case": "vsb_physics_3",
       "mode": "enhanced",
       "kind": "T2VA",
       "model": "gpt-6.3-astra",
       "seed": 7591,
-      "key": "7b6357e0a38241fdffd720a89abab152b93a3ba6544c3115a491126aa46a9f82",
-      "prompt_sha256": "8370f6d22409fa6c4252118e302a64121fe499260e35dda6f3ea55a2f674cf06",
-      "baseline_sha256": "30efc7ab7f6f88e0462669c7c0614ff44641c04fadc95a3b8bc74da78b4618d8",
-      "guided_sha256": "162569b7e87f26bf6f0e42a3d001e5a8aa15508fa27f1afdc00dac42ed2dadb7",
-      "program_sha256": "ec4569a9735b874c82a38fc1467fcf9564fecc50a1f778dd12b704364f28897c",
+      "key": "7affbe294d5f3846328d64efb7b33c242a31b1d7f3a9d86750d7df8ffcdc6c4d",
+      "prompt_sha256": "f0cf6c6f493c28e312db94679de64d7d9ebd62372cdb086804242601167505ac",
+      "baseline_sha256": "43cdb5de708789b301f4d2144f64d201ac77ebffa95f62c8b4f02996772d49bc",
+      "guided_sha256": "62a074fbcf30e4c542e2f4f073b6b8f852f652618f8210cf4e3d7e3833527ee4",
+      "program_sha256": "5516d759baaba05f7beac3f447aefecf8dd1a82c47ebf72745d66b0535df4da2",
       "renders": [
         {
-          "target": "e3a5498f0778d1efa95df3b3bfefddcccda4056c249fe1b8a02eee18854f9081",
-          "source": "0ba1adf306a5ed9f4b9119efee30ef52df2b72cd75f255d49e4f76601e23bdc5"
+          "target": "20417897c6d9e6f8dd2e879272fbf8cb18fb797adb1947fd72480690afdd6e7a"
         },
         {
-          "target": "20b2696ab19b1b354e4b0f40044606d1f4d519497bb7b7fe88f47f74ba46c088",
-          "source": "0ba1adf306a5ed9f4b9119efee30ef52df2b72cd75f255d49e4f76601e23bdc5"
+          "target": "3ec9586d72c3ee4954b1e1f88705d2311c559a8ddef88dd91b903a1e5731302d"
         }
       ],
       "lines": {
-        "292": "theta = 0.49+2*math.pi*t/36.0",
-        "293": "for i in range(3):",
-        "294": "phase = theta+i*2*math.pi/3"
+        "140": "f,g = mode(pos,s)",
+        "145": "drift = -np.sign(f)[:,None]*gunit",
+        "151": "pos += velocity/substeps"
       },
-      "cut_sha256": "b31df7fff0abece456e2ffa840262929985ec105fddde4cea974c2a3d73a325c"
+      "cut_sha256": "085296cfdf1877eb17cf109849d6cc3dd273cb27ea60c2134ad4defdddc6adc5"
     },
     "W02": {
-      "case": "portrait_forest_stag",
+      "case": "vsb_physics_169",
       "mode": "enhanced",
       "kind": "T2VA",
       "model": "gpt-6.3-astra",
       "seed": 7591,
-      "key": "7e257c1eb1ad8ac001b884a4865062b25943e77ef6a7b676a1b7c80cfc636778",
-      "prompt_sha256": "a65d5d88a3ef475a1b35010a261142ae05170b39f64156d2a05c800492c5dbc3",
-      "baseline_sha256": "fa295e52c2eeecb0fa9dcdfcebd3aca78c99bd0bc71ccede44f9a1c3b5dc7012",
-      "guided_sha256": "11cb295b473890ff45b39083a8d5f0237a41862adeb4ba7503016949e9c9e02f",
-      "program_sha256": "348f177b24259173daafad007b1443adb771e536676f91b7ed0c0d3ec92ee4ab",
+      "key": "18b0e94f1928df763d6974732009180ea6b774df662df6d99b8eb7c02253d1a6",
+      "prompt_sha256": "558d212f153ad63624e278b4ef3ca6d0bea0685c559a6dbe286247546704c8ca",
+      "baseline_sha256": "6ad0f2a7505fe41d119c1f3c42f3d60cf1d2cdc9a8e47a6e6595bd4af3e3040e",
+      "guided_sha256": "204e095e1daa9a55ac2aebdca8aa6a142cf50142ac99b1da7e7227fd5864536e",
+      "program_sha256": "4a11e2f81ca923ed29ba3601285069d20fa7fa4b488a54ab93a8f5f0328e21f5",
       "renders": [
         {
-          "target": "48d32e43079a6ea226605ceff4f7aefbe9751a5ed96b072261617d23a071586b",
-          "source": "3a3875208c950a056d2301e8ab78152fb6e40ce51695c08d9b7508f9db5219ab"
+          "target": "30bb22ae589b8861727d72fbf408e332dc7765530f768f1eca3c67779f78b3e6"
         },
         {
-          "target": "fb2d98f9601aa7bd8b3c3347acb34e901452a998a0039c9f508e91ad0845e778",
-          "source": "3a3875208c950a056d2301e8ab78152fb6e40ce51695c08d9b7508f9db5219ab"
+          "target": "63acf0a5c6fdc5b9447319ed38ccba74fabcfedf38d7b69c780eea76c01f1a27"
         }
       ],
       "lines": {
-        "107": "angle = .52+2.*np.pi*h/pitch+da"
+        "81": "angle = gaussian_filter1d(angle,2.4,mode='nearest')",
+        "84": "angle -= angle[0]",
+        "120": "transmission = .009+.991*np.cos(angle[t])**2"
       },
-      "cut_sha256": "2575c675de5910215262befefe04eb29d71f70d73d2f84b51971dbc2cf002e58"
+      "cut_sha256": "0e16c50ce479222952064dd4db1d9f218bbf5bab09fc8f1a4da0cf94867bd14a"
     },
     "M09": {
-      "case": "portrait_jazz_portrait",
+      "case": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d6f",
       "mode": "enhanced",
       "kind": "T2VA",
       "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "eae20f864479127523aa15d2086245c349933f6f0e83261edfef87f158fe7465",
-      "prompt_sha256": "65e3df2505c9c590fe84344616d45cbbe5a7027904097e8290b76aa259d3778c",
-      "baseline_sha256": "9af4220edb69423de16e6a28c0fb130fa4b9cbb64e30e3f1faf9bad82eae40dc",
-      "guided_sha256": "4fead682e338286cb69c2344f63b14aa65d9cb29f30dd42b167b30b28ab15e7e",
-      "program_sha256": "b86bc433d63400c889b18fdb0114bf375a082b8132c8a64b66524f58f646013c",
+      "seed": 20260803,
+      "key": "9923c0f87ae156e444411f2b85f63812860155f1cd0219030eaef54ece10ad06",
+      "prompt_sha256": "a524f460f929b06fdf8c8763c14f181c2936d9802cbbdcbf32ad01c1bc8ce783",
+      "baseline_sha256": "c043ba7ed99f2fe9a3fb29d0a48a76da43ff50333aa239cd4059bf68c21fc400",
+      "guided_sha256": "700b1b7be536669d8c78d3b1d22bd5b9502a2c526e098d98ed460635100ddf00",
+      "program_sha256": "48f8a3b594a94ac1f7a37d0e3c4667c17df308efa1fd7f3b4ef37281b4fb0e1d",
       "renders": [
         {
-          "target": "a9c14ae507ca883bb4d23563619b3833945ccf3df71c9207724848b076ca9b6a",
-          "source": "644ddb8a990f0413036e0c4d95048a75936f7f735803b55740bf41a280e5ffb2"
+          "target": "7f0631077c01d1bc7feacf12c37c1a4096fba302f86c5b589ba177e4189da3fa"
         },
         {
-          "target": "70084db7ad3b7e58847f5c6b0e16af54135a4a21bd43849ce7e2aab1ac879090"
+          "target": "1071fe20ec2575d78dadc3f43e12dc6b2741a62051a7460fbe47beea07dcf041"
+        },
+        {
+          "target": "c4d4d94cbcc1c81f4e314ddb9d424208e1193bb2f1c9775b45f102413e654492"
+        },
+        {
+          "target": "0460e18564347d2092baf49bcaaa45b7755f86813a745fb8b275700b5914ff30"
+        },
+        {
+          "target": "3cf3349a041cd0f8d76f36c340045ce3d42ac54c349a9b7e735cbefeb619c750"
+        },
+        {
+          "target": "f2c5d35bfedb0cba5ecb0a3705959ea5ca30d4a2ab573f43943daae4579a59bd"
+        },
+        {
+          "target": "50ae0a685d21ca84c9f036dcc58aab229e823883ec6cc8480dddb1e8ec434a99"
+        },
+        {
+          "target": "c987931bc9ea5627033bcf1ea58113967163768cfc42eb1a8b82d5aac70b9a69"
         }
       ],
       "lines": {
-        "196": "phase = 112.0 * t / max(1, T - 1)"
+        "227": "releases=[[236,258],[274,281],[305,330]]",
+        "274": "elapsed=t-hit",
+        "281": "mixed=smooth(elapsed/29.)"
       },
-      "cut_sha256": "fb58bd17c98a628583b8477ed2ee618eca57b5c25c921bd11718054156b3f900"
+      "cut_sha256": "a041a4f5ff3144b30a84217322f11d253e52dc317a8c092d881dcc0d81cbec4e"
     },
     "D03": {
-      "case": "portrait_tuscan_hills",
+      "case": "vsb_physics_18",
       "mode": "enhanced",
       "kind": "T2VA",
       "model": "gpt-6.3-astra",
       "seed": 7591,
-      "key": "38dca48d10a28960662d2875b2a91442bccdff36bf62d9678f28d579fd05e31d",
-      "prompt_sha256": "930d34cb9bb2941a9dc45ff015bc5ef6f358742ba89a84cfaa22261f62e9a9c3",
-      "baseline_sha256": "fc718362d0eec3a3e5424fccc3a8964f11a6f55080891a40b6f9d4bc2bd8c0f5",
-      "guided_sha256": "0c4fae992bde724737aa9a7dc6011431b99ab742f95adcdc0c7a7f59014fccb3",
-      "program_sha256": "d47c562d7cb3b301fbf1e86d55afd913c19beb574e344bf711ab6a661ad7005c",
+      "key": "2067151f7244625fddbdd43eef4c09f909d8ef14f85a6b00aa240140048b3d10",
+      "prompt_sha256": "98d17734cd5d40531e1758b43e2dbbcc6bb0f174d9152800b76b0cd2d71aeb1a",
+      "baseline_sha256": "fc14e7f366db86d975e4a5e191d33f36fc0e331b339fdf8ada1896a0e5d6d9af",
+      "guided_sha256": "23f53a4488f792a8cd94e32bf03f3b6fddd40ff7358de34d24929b49b237528a",
+      "program_sha256": "4a747112384daa6e81936eb577079851d123e748d41a1f5205b3766b1072e5ed",
       "renders": [
         {
-          "target": "3dfbffb603b9cbd19292f0e345b250efd6c85b5d1fff401a472ba230f4d59df3",
-          "source": "441416cceaf6faf5cce40be8d1ffd90a327ef4fb19bc15f4941250774315c197"
+          "target": "ed96427298a3ac2fd79c6327b189805399edf58009124a92eafb02f21e0a359c"
         }
       ],
       "lines": {
-        "171": "q = rank/5."
+        "186": "falloff=np.exp(-(dx*dx+dy*dy)/(2*rad*rad))",
+        "216": "diffuse=blur(density,4.5)",
+        "217": "amount=1-np.exp(-1.32*density-0.91*fine-0.72*diffuse)"
       },
-      "cut_sha256": "45ec02536d6cfc06ff38e37a34a3405764b33b0be42142b318a018b3556f1ef4"
+      "cut_sha256": "d9f02cea19b533c6b7cde925e2df09aaf809ff9c5bd4e5ebef170da235cc0d53"
     },
     "N01": {
       "case": "cat6_custom_mirror_desync",
@@ -1397,6 +1391,10 @@
     "H09": {
       "case": "CoW-0076",
       "cut_sha256": "3bca8848b235352c361f6b099e98202e815a2fb7e9eedb00897624d3fe7abd2a"
+    },
+    "S03": {
+      "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
+      "cut_sha256": "1edce563e615423f821f431f541b605670f443b5406c5c605d0aa1062453597e"
     }
   }
 }

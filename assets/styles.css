@@ -235,7 +235,6 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 #hzLabs span.beside{transform:translate(8px,0) scale(.9);transform-origin:left}
 .hz-stage.tracked #hzLabs span.beside{transform:translate(8px,0)}
 .hz-tag{position:absolute;left:14px;top:14px;max-width:calc(100% - 84px);padding:8px 13px;border-radius:var(--r-m);background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);font:600 var(--fs-2)/1.2 var(--text);letter-spacing:-.005em;color:var(--ink)}
-.hz-tag.below{top:auto;bottom:14px}
 .hz-tag:empty{display:none}
 /* the speed of a clip that plays faster than it was made */
 .hz-tag i{margin-left:8px;padding-left:8px;border-left:1px solid rgba(0,0,0,.22);font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
@@ -253,7 +252,6 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .hz-stage.done .bd{opacity:1;transform:none}
 @media (max-width:560px){
   .hz-tag{left:10px;top:10px;max-width:calc(100% - 64px);padding:6px 9px;font-size:var(--fs-1)}
-  .hz-tag.below{bottom:10px}
   #hzLabs span{font-size:var(--fs-1);padding:4px 7px}
   .hz-stage .bd{right:12px;bottom:12px;--bd:28px}
   .hz-tag i{margin-left:6px;padding-left:6px}

@@ -5,148 +5,213 @@
     "clips": [
       {
         "id": "S03",
-        "title": "Sweep a band of color across a black-and-white portrait",
+        "title": "Lift a warm hand from the desk",
+        "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
         "mode": "t2v",
-        "case": "portrait_rain_portrait",
-        "benchmark": "Characters and scenes",
+        "benchmark": "sci_vbench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "gallery-recovery-20270101",
+          "repository": "yunfeixie233/code_as_casuality",
+          "revision": "3c24295a8c05f425803d798d1cc3b47efaff4094",
+          "comparison": "media/cut/S03-cmp.mp4",
+          "walkthrough": "media/S03.mp4",
           "width": 640,
           "height": 352,
-          "frames": 124,
-          "fps": 24.0,
-          "baseline": "portrait-gallery-h3-pe/results/portrait_rain_portrait/minimax_h3_final.mp4",
-          "guided": "portrait-gallery-v20.48-astra/results/portrait_rain_portrait/video_cap_final.mp4",
-          "draft": "portrait-gallery-v20.48-astra/results/portrait_rain_portrait/draft.mp4",
-          "draft_sha256": "dbbf9c5c7bc1f006eff41ed09b75f03eebc41022982c5dbbe16ccc3cc4947120"
+          "frames": 362,
+          "fps": 24,
+          "comparison_raw": {
+            "baseline": "video-cap-v1 work/runs/s80_640p_minimax_h3/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/minimax_h3_final.mp4",
+            "guided": "video-cap-v1 work/runs/s80_640p_vcap_v2048/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/video_cap_final.mp4"
+          }
         },
         "program": {
-          "path": "portrait-gallery-v20.48-astra/results/portrait_rain_portrait/edit_video.py",
+          "path": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/edit_video.py",
           "lines": [
-            42,
-            53,
-            61
+            133,
+            134,
+            179
           ],
-          "highlight": 61
+          "highlight": 134
         },
         "comparison": {
-          "frame": 67,
-          "circles": false,
-          "teaser_frame": 67
+          "frame": 346,
+          "baseline": {
+            "cx": 0.605,
+            "cy": 0.55,
+            "radius_norm": 0.177
+          },
+          "guided": {
+            "cx": 0.59,
+            "cy": 0.56,
+            "radius_norm": 0.181
+          },
+          "circles": false
         }
       },
       {
         "id": "W07",
-        "title": "Make three stars circle a fox pilot",
+        "title": "Increase the vibration frequency of a plate covered in salt",
         "mode": "t2v",
-        "case": "portrait_fox_pilot",
-        "benchmark": "Characters and scenes",
+        "case": "vsb_physics_3",
+        "benchmark": "videoscience_bench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "gallery-recovery-20270101",
-          "width": 640,
-          "height": 352,
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_3.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_3.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
           "frames": 124,
-          "fps": 24.0,
-          "baseline": "portrait-gallery-h3-pe/results/portrait_fox_pilot/minimax_h3_final.mp4",
-          "guided": "portrait-gallery-v20.48-astra/results/portrait_fox_pilot/video_cap_final.mp4",
-          "draft": "portrait-gallery-v20.48-astra/results/portrait_fox_pilot/draft.mp4",
-          "draft_sha256": "4e9f73eddf1888e568373c211747a23ddaf653a11d9fd052b48122ab44a1754c"
+          "fps": 24
         },
         "program": {
-          "path": "portrait-gallery-v20.48-astra/results/portrait_fox_pilot/edit_video.py",
+          "path": "vsb_physics_3/edit_video.py",
+          "sha256": "5516d759baaba05f7beac3f447aefecf8dd1a82c47ebf72745d66b0535df4da2",
           "lines": [
-            292,
-            293,
-            294
+            140,
+            145,
+            151
           ],
-          "highlight": 294
+          "highlight": 145
         },
         "comparison": {
-          "frame": 59,
-          "circles": false,
-          "teaser_frame": 59
+          "frame": 122,
+          "circles": false
         }
       },
       {
         "id": "W02",
-        "title": "Have fireflies spiral up around a stag",
+        "title": "Turn a polarizer over a white screen",
         "mode": "t2v",
-        "case": "portrait_forest_stag",
-        "benchmark": "Characters and scenes",
+        "case": "vsb_physics_169",
+        "benchmark": "videoscience_bench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "gallery-recovery-20270101",
-          "width": 640,
-          "height": 352,
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_169.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_169.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
           "frames": 124,
-          "fps": 24.0,
-          "baseline": "portrait-gallery-h3-pe/results/portrait_forest_stag/minimax_h3_final.mp4",
-          "guided": "portrait-gallery-v20.48-astra/results/portrait_forest_stag/video_cap_final.mp4"
+          "fps": 24
         },
         "program": {
-          "path": "portrait-gallery-v20.48-astra/results/portrait_forest_stag/edit_video.py",
+          "path": "vsb_physics_169/edit_video.py",
           "lines": [
-            107
+            81,
+            84,
+            120
           ],
-          "highlight": 107
+          "highlight": 120
         },
         "comparison": {
-          "frame": 66,
+          "frame": 123,
+          "baseline": {
+            "cx": 0.466,
+            "cy": 0.502,
+            "radius_norm": 0.144
+          },
+          "guided": {
+            "cx": 0.466,
+            "cy": 0.502,
+            "radius_norm": 0.144
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.466,
+                  0.502
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.466,
+                  0.502
+                ]
+              ]
+            ]
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                32,
+                123
+              ]
+            ],
+            "final": [
+              [
+                32,
+                123
+              ]
+            ]
+          },
           "circles": false
         }
       },
       {
         "id": "M09",
-        "title": "Sweep four parallel bands of blue light across a singer",
+        "title": "Add a pH indicator to three milk samples",
         "mode": "t2v",
-        "case": "portrait_jazz_portrait",
-        "benchmark": "Characters and scenes",
+        "case": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d6f",
+        "benchmark": "sci_vbench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "gallery-recovery-20270101",
-          "width": 640,
-          "height": 352,
-          "frames": 124,
-          "fps": 24.0,
-          "baseline": "portrait-gallery-h3-pe/results/portrait_jazz_portrait/minimax_h3_final.mp4",
-          "guided": "portrait-gallery-v20.48-astra/results/portrait_jazz_portrait/video_cap_final.mp4"
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d6f.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d6f.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24
         },
         "program": {
-          "path": "portrait-gallery-v20.48-astra/results/portrait_jazz_portrait/edit_video.py",
+          "path": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d6f/edit_video.py",
+          "sha256": "48f8a3b594a94ac1f7a37d0e3c4667c17df308efa1fd7f3b4ef37281b4fb0e1d",
           "lines": [
-            196
+            227,
+            274,
+            281
           ],
-          "highlight": 196
+          "highlight": 281
         },
         "comparison": {
-          "frame": 112,
-          "circles": false
+          "frame": 352,
+          "circles": false,
+          "start_frame": 220
         }
       },
       {
         "id": "D03",
-        "title": "Show eleven birds flying in a V over the hills",
+        "title": "Pour oil and food coloring into water",
         "mode": "t2v",
-        "case": "portrait_tuscan_hills",
-        "benchmark": "Characters and scenes",
+        "case": "vsb_physics_18",
+        "benchmark": "videoscience_bench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "gallery-recovery-20270101",
-          "width": 640,
-          "height": 352,
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_18.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_18.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
           "frames": 124,
-          "fps": 24.0,
-          "baseline": "portrait-gallery-h3-pe/results/portrait_tuscan_hills/minimax_h3_final.mp4",
-          "guided": "portrait-gallery-v20.48-astra/results/portrait_tuscan_hills/video_cap_final.mp4"
+          "fps": 24
         },
         "program": {
-          "path": "portrait-gallery-v20.48-astra/results/portrait_tuscan_hills/edit_video.py",
+          "path": "vsb_physics_18/edit_video.py",
           "lines": [
-            171
+            186,
+            216,
+            217
           ],
-          "highlight": 171
+          "highlight": 217
         },
         "comparison": {
           "frame": 108,

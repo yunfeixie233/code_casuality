@@ -354,7 +354,6 @@
     // Once a world's film has swept to its second look, the label names the new prompt and what did not change.
     function label(i, speed = 1) {
       const tag = $("#hzTag"), cfg = current(), swept = i === 3 && cfg.sweep && stage.classList.contains("swept");
-      tag.classList.toggle("below", Boolean(cfg.tagBelow));
       tag.textContent = (swept ? cfg.sweep.tag : cfg.tags[i]) || "";
       if (speed > 1.05 && tag.textContent) tag.append(el("i", { text: `${+speed.toFixed(1)}×` }));
       if (swept) tag.append(el("small", { text: SITE.hero.swept }));
@@ -2090,8 +2089,6 @@
     });
     look();
 
-    // Keep both videos visible from the first frame of a shared comparison.
-    if (location.hash.startsWith("#case-")) return;
     // Open the rail once per visit, so it explains itself before it folds away.
     try {
       if (sessionStorage.getItem("side")) return;
