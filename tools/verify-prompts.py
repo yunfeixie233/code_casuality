@@ -36,6 +36,13 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def cut_digest(key):
+    content = sha256()
+    for path in sorted((ROOT / "media/cut").glob(f"{key}-*")):
+        content.update(path.read_bytes())
+    return content.hexdigest()
+
+
 def files_for(rows, dataset, runs):
     """Read each large trajectory archive once. No files are extracted to disk."""
     wanted = defaultdict(dict)
@@ -43,6 +50,22 @@ def files_for(rows, dataset, runs):
     for key, row in rows.items():
         source = row["source"]
         case = row["case"]
+        if "paired_run" in source:
+            # The dataset stores this first-stage prompt with the guided run.
+            # Verify both movies against the archived Studio pair.
+            require(row["mode"] == "i2v" and source["dataset"] == "Hongyang-Du/code_as_causal",
+                    f"{key}: expected an image-to-video pair")
+            directory = runs.parent / "vcap_registry/versions" / source["paired_run"] / "results" / case
+            pair = records[key]
+            pair["studio"] = directory
+            pair["baseline"] = dataset / source["baseline"]
+            pair["guided"] = dataset / source["guided"]
+            summary = dataset / source["summary"]
+            require(pair["baseline"].stem == case and pair["guided"].parent.name == case
+                    and summary == pair["guided"].with_name("summary.json"), f"{key}: wrong pair paths")
+            pair["guided", "summary.json"] = summary.read_bytes()
+            pair["guided", "edit_video.py"] = (directory / "edit_video.py").read_bytes()
+            continue
         for side, names in (("baseline", ["summary.json", "prompt.txt"]),
                             ("guided", ["summary.json", "edit_video.py"])):
             path = Path(source[side])
@@ -174,8 +197,8 @@ def check_cut(key, row, files, pe, project, video_io):
                     f"Wrong input frame {i}")
 
 
-def verify(key, row, files, project, h3, video_io):
-    base, guided = [json.loads(files[side, "summary.json"]) for side in ("baseline", "guided")]
+def check_standalone(key, row, files, project, h3, video_io, guided):
+    base = json.loads(files["baseline", "summary.json"])
     pe = base["prompt_enhancement"]
     kind, mode = KINDS[row["mode"]]
     require(base["case"] == guided["case"] == row["case"], "Different tasks")
@@ -192,18 +215,64 @@ def verify(key, row, files, project, h3, video_io):
     for field in ("width", "height", "frames"):
         require(pe[field] == row["source"][field] == base["num_frames" if field == "frames" else field],
                 f"Wrong {field}")
+    require(digest(files["baseline"].read_bytes()) == base["sha256"], "Wrong H3 output")
+    return base["seed"]
+
+
+def check_studio_pair(key, row, files, project, h3, video_io, guided):
+    """Verify a saved H3 pair for which there is no standalone baseline summary."""
+    from benchmarks.common import minimax_h3 as runner
+
+    directory = files["studio"]
+    record = read(directory / "summary.json")
+    source = row["source"]
+    require(record["case"] == guided["case"] == row["case"] and guided["generator"] == "vcap",
+            f"{key}: different paired tasks")
+    for field in ("h3_stage1_pe", "h3_prompt_mode", "h3_pe_revision", "receipt", "render"):
+        require(record[field] == guided[field], f"Studio and dataset disagree on {field}")
+    require(guided["h3_prompt_mode"] == "enhanced" and guided["h3_pe_revision"] == h3.REV
+            and not guided.get("stage2_retained_h3_rollout"), "Expected an enhanced pair")
+    pe = guided["h3_stage1_pe"]
+    check_pe(pe, "I2VA", h3)
+    task = (project / source["input"]).with_name("prompt.txt").read_text().strip()
+    require(task == pe["instruction"] and task in record["instruction"] and task in guided["instruction"],
+            "Different paired instructions")
+    require(all(source[k] == pe[k] for k in ("width", "height", "frames")), "Wrong video geometry")
+    image = runner._extract_cond_frame_rgb({"cond_image_path": project / source["input"]},
+                                           pe["width"], pe["height"])
+    require(pe["media"] == {"<Picture 1>": [list(image.shape), video_io.rgb_hash(image)]},
+            "Wrong first frame for paired run")
+    for side, name in (("baseline", "ref2va_edit.mp4"), ("guided", "video_cap_final.mp4")):
+        require(files[side].read_bytes() == (directory / name).read_bytes(), f"Unmatched {side} video")
+    decision = guided["post_render_critic"]
+    require(decision["applied"] and decision["decision"]["code"].encode() == files["guided", "edit_video.py"],
+            "Displayed program differs from the final edit")
+    seed = guided["render"]["seed"]
+    require(row["case"].endswith(f"_seed{seed}"), "Unexpected pair seed")
+    return seed
+
+
+def verify(key, row, files, project, h3, video_io):
+    guided = json.loads(files["guided", "summary.json"])
+    check = check_studio_pair if "studio" in files else check_standalone
+    seed = check(key, row, files, project, h3, video_io, guided)
+    pe = guided["h3_stage1_pe"]
+    kind = KINDS[row["mode"]][0]
     renders = list(render_prompts(guided["render"], h3))
     require(renders, "No guided render")
     left, right = (digest(files[side].read_bytes()) for side in ("baseline", "guided"))
-    require(left == base["sha256"] and left != right, "Wrong H3 output or duplicate sides")
+    require(left != right, "Duplicate sides")
     code = files["guided", "edit_video.py"]
     require(digest(code) == guided["receipt"]["code_sha256"], "Wrong program")
-    proof = dict(case=row["case"], mode=pe["mode"], kind=kind, model=pe["model"], seed=base["seed"],
+    proof = dict(case=row["case"], mode=pe["mode"], kind=kind, model=pe["model"], seed=seed,
                  key=pe["key"], prompt_sha256=pe["sha256"], baseline_sha256=left, guided_sha256=right,
                  program_sha256=digest(code), renders=renders)
+    if "studio" in files:
+        proof["paired_run"] = row["source"]["paired_run"]
     if pe["media"]:
         proof["input_rgb_sha256"] = next(iter(pe["media"].values()))[1]
     if key.startswith("sim-"):
+        base = json.loads(files["baseline", "summary.json"])
         media = row["sha256"]
         require(guided["enhanced_prompt"] == pe["sha256"] and
                 guided["source_rgb"] == video_io.rgb_hash(video_io.decode_video_rgb(files["baseline"])),
@@ -222,10 +291,7 @@ def verify(key, row, files, project, h3, video_io):
         check_cut(key, row, files, pe, project, video_io)
         lines = code.decode().splitlines()
         proof["lines"] = {str(i): lines[i - 1].strip() for i in row["program"]["lines"]}
-        web = sha256()
-        for path in sorted((ROOT / "media/cut").glob(f"{key}-*")):
-            web.update(path.read_bytes())
-        proof["cut_sha256"] = web.hexdigest()
+        proof["cut_sha256"] = cut_digest(key)
     return proof
 
 
@@ -248,8 +314,19 @@ def main():
                       guided=f"physics25-vcap/results/{case}/video_cap_final.mp4")
         rows["sim-" + key] = dict(task, mode="i2v", source=source)
     require(len({r["case"] for r in rows.values()}) == len(rows), "Duplicate case in gallery")
-    files = files_for(rows, args.dataset, args.project / "work/runs")
     cuts = read(DATA / "cuts.json")
+
+    # Archived cuts have a media digest but no verified pair of prompt records.
+    archived = read(PROOF).get("archived", {}) if PROOF.is_file() else {}
+    for key, record in archived.items():
+        require(key in cuts and key in rows and rows[key]["case"] == record["case"],
+                f"Wrong archived case for {key}")
+        media_hash = cut_digest(key)
+        require(media_hash == record["cut_sha256"] and cuts[key]["rev"] == media_hash[:16],
+                f"Archived media changed for {key}")
+        del rows[key]
+
+    files = files_for(rows, args.dataset, args.project / "work/runs")
     proofs = {}
     for key, row in rows.items():
         print(f"Verifying {key} {row['case']}", flush=True)
@@ -257,6 +334,8 @@ def main():
         if "cut_sha256" in proof:
             cuts[key]["rev"] = proof["cut_sha256"][:16]
     result = dict(revision=h3_pe.REV, cases=proofs)
+    if archived:
+        result["archived"] = archived
     if args.write:
         for path, data in [(PROOF, result), (DATA / "cuts.json", cuts)]:
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

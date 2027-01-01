@@ -167,7 +167,9 @@ for (const name of ["cases"]) {
       if (!proof) continue;
       const files = record.source;
       if (![files.baseline, files.guided, record.program.path].every(name => name?.split(/[/.]/).includes(record.case)) ||
-          (clip.edit || record.mode === "i2v") && !files.input && !files.first_frame_record)
+          (clip.edit || record.mode === "i2v") && !files.input ||
+          proof.paired_run !== files.paired_run ||
+          (files.paired_run && (record.mode !== "i2v" || record.program.sha256 !== proof.program_sha256)))
         gaps.push(`Check the source paths for ${clip.id}`);
       if ("baselineNote" in clip || "guidedNote" in clip || proof.lines?.[record.program.highlight] !== clip.law[1])
         gaps.push(`Check the credits and program for ${clip.id}`);

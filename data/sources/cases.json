@@ -2278,7 +2278,9 @@
           "height": 800,
           "frames": 124,
           "fps": 24,
-          "first_frame_record": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json#/h3_stage1_pe/media/<Picture 1>"
+          "input": "work/benchmarks/phys_last_exam/inputs/easy/P29/first_frame.png",
+          "input_revision": "9af43dc004e40a18137801481fb07a19da533742",
+          "paired_run": "ple-gallery-v20.49"
         },
         "program": {
           "path": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json#/post_render_critic/decision/code",

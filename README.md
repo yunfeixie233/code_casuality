@@ -119,12 +119,22 @@ the benchmarks, and then the downstream applications with an overview above thei
 ## Verifying the comparisons
 
 The gallery credits GPT-6.3 Astra for MiniMax-H3 prompt enhancement on 47 comparisons and
-ten simulation tasks. Three archived comparisons (H02, H08 and S03) display only the model name. These are selected examples. The radar summarizes separate
-evaluation runs whose prompt settings vary. Scripted worlds compare a rules draft with its render.
+ten simulation tasks. Three archived comparisons (H02, H08 and S03) display only the model name.
+Both checks verify their media hashes. The Python check preserves these records with `--write`.
+
+The gallery shows selected examples. The radar chart summarizes separate evaluation runs with
+different prompt settings. Scripted worlds compare a rules draft with its render.
 
 The page shows short descriptions. `data/sources/prompts.json` records the prompt mode, model,
 guide revision and hashes of the enhanced prompts, source videos and program. The `sim-` prefix
 distinguishes simulation tasks. `data/sources/cases.json` maps each gallery slot to its source.
+
+B06 uses the paired record in the Studio archive (`ple-gallery-v20.49`). The verifier matches
+both videos byte for byte with the dataset and checks the saved first-stage prompt against the
+[original P29 task](https://github.com/Einsia/phys-last-exam/tree/9af43dc004e40a18137801481fb07a19da533742/easy/P29).
+Keep `first_frame.png` and `prompt.txt` together in `work/benchmarks/phys_last_exam/inputs/easy/P29/`
+under the project checkout.
+
 Dataset paths start at the root of `code_as_causal`. Studio output paths start at
 `video-cap-v1/work/runs`. Original image and video inputs are relative to `video-cap-v1`.
 

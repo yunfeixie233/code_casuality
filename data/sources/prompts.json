@@ -888,6 +888,7 @@
           "target": "71507b3aef4cfed168902099616523adcee83b4ba141bf82c31439d0422b23c1"
         }
       ],
+      "paired_run": "ple-gallery-v20.49",
       "input_rgb_sha256": "3e8622a2a8f75d9cb7abf2a284f598374737e678d027aac808ec6c4438870416",
       "lines": {
         "99": "return (time/duration)**2",
