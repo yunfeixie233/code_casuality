@@ -4,7 +4,7 @@ window.SITE = {
   // the frozen model's score, the score with the method, the top of the scale, and an optional unit suffix.
   // The key under the radar takes the two names from NAMES in assets/app.js.
   bench: {
-    title: "Consistent gains across ten benchmarks",
+    title: "Consistent gains across nine benchmarks",
     rows: [
       ["World Models’ Last Exam", 58.37, 70.54, 100],
       ["VBVR-Pro", 73.68, 85.77, 100],
@@ -14,7 +14,6 @@ window.SITE = {
       ["Sci-VBench (SCC)", 2.702, 3.156, 5],
       ["RBench (Task Comp.)", 41.5, 51.5, 100],
       ["CoW-Bench", 81.43, 87.14, 100],
-      ["Physics-IQ Verified", 49.81, 53.52, 100],
       ["CoVEBench (IFS)", 77.53, 90.24, 100],
     ],
   },
