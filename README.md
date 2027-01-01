@@ -18,7 +18,7 @@ has moved. `sh tools/publish.sh` does the same by hand, for when that machine is
 
 ```
 index.html        the page
-sw.js             service worker: keeps the page and watched walkthroughs for the next visit
+sw.js             service worker: keeps the page for the next visit
 assets/           what the page is made of
   app.js            all behaviour of index.html
   styles.css        all styles
@@ -30,7 +30,6 @@ data/             what the page shows
   outlines.json     SAM 3 outlines or recorded prompt points for the teaser
   sources/          records of where each case came from; the page does not load them
 media/            videos and images (run node tools/audit.mjs for current sizes)
-  films/            one walkthrough per case: <ID>.mp4, <ID>-fast.mp4, <ID>.jpg, <ID>-thumb.jpg
   cut/              short clips and stills cut for a case: <ID>-cmp.mp4, <ID>-first.mp4, ...
   simulation/       four synchronized videos, an initial frame and a thumbnail per case
   world/            films of the worlds that take keys, one folder per world: film.mp4, draft.mp4 and a still of each
@@ -55,8 +54,8 @@ preview picture) are public. Keep them where they are.
 - After any change under `assets/` or `data/`, run `node tools/bump.mjs`. The page has one version number.
   It is `VERSION` in `sw.js` and the `?v=` on the page's files in `index.html`.
   A new number makes browsers and the service worker fetch the new files.
-- `assets/app.js` builds every media address in one place (`MEDIA`, `cut()`, `filmFile()` at the top).
-  Moving a folder, or serving films from another host, is a change there and in `sw.js`.
+- `assets/app.js` builds every media address in one place (`MEDIA`, `cut()` at the top).
+  Moving a folder, or serving media from another host, is a change there.
 - A row of comparisons plays its cases one after another, like the teaser. How long a finished case holds
   its last frame and fades is `END` and `FADE` in `world()` in `assets/app.js`.
 - Teaser speed is the `PACE` table in `assets/app.js`. To try another pace without editing, open the page
@@ -107,14 +106,16 @@ the benchmarks, and then the downstream applications with an overview above thei
   cases. Every case is in sight while scrolling, and nothing is behind a tab. One row of a part has its stage
   open under its line: the first one, then whichever row a case is picked from. A row plays its cases one
   after another, then hands over to the row under it. A link to a row or to a case (`#world-waves`,
-  `#case-B03`) opens its stage. A stage has no button for the walkthrough and no link of its own. A part with one row, such as the heuristic world model, has its
+  `#case-B03`) opens its stage. A stage has no link of its own. A part with one row, such as the heuristic world model, has its
   buttons over its stage, without a name beside them.
 - The overview (`apps()` in `assets/app.js`) is three columns, a group each. A part with several rows has a
   tile for each row, and a part of one row has a tile for each of its cases. One tile at a time plays a
   result, and the tile under the pointer keeps playing. `STAY` is how long a tile keeps the light.
-- The page ends with the heuristic world model. The grid of every case that closed it is gone, and with it the
-  last way to open a walkthrough: the films in `media/films/`, the `films` list and the dialog are kept, but
-  nothing on the page opens them.
+- The page ends with the heuristic world model. It has no walkthrough films: the button, the grid of every
+  case and the dialog that opened them are gone, and so are `media/films/`, the `films` list in
+  `data/site.js` and `data/sources/teasers.json`, which recorded the films' hashes. They are in the
+  repository's history (the last commit with them is `cc88823`). `rev` and `fast` in
+  `data/sources/cases.json` are the hashes of the film a case had.
 
 ## Simulation
 
@@ -137,20 +138,17 @@ same two results in the same words.
 
 The third row, Scientific animations, uses the paired outputs in `data/sources/cases.json`.
 M01 methane, S05 acetylene and S06 ball rebounds start from an image. T15 heat flow starts from text.
-S04 heavy domino is an edit, so it also shows the original video. The S04 and S06 walkthroughs replay
-the benchmark reference alongside both outputs at matching times.
+S04 heavy domino is an edit, so it also shows the original video.
 
 The domino source and reference come from [PCVE-RigidBench](https://huggingface.co/datasets/ccmoony/PCVE-RigidBench).
 The ball diagram and reference excerpt come from [VBVR-Pro-Bench](https://huggingface.co/datasets/Video-Reason/VBVR-Pro-Bench),
 © 2026 Hippocampal, Inc., [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
-The walkthrough resizes the diagram and samples the first three seconds of the reference at 24 fps.
 
 ## Robotics
 
 E19 uses the original prompt and starting image for Common Manipulation 0048 from
 [DAGroup-PKU/RBench](https://huggingface.co/datasets/DAGroup-PKU/RBench)
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The walkthrough resizes the image
-and replays the last two seconds of both results at half speed.
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
 The MiniMax-H3 clip in Video CaP Studio (`hard10-640p-h3`) is the input to `hard10-640p-v20.48`.
 The page shortens the prompt for display. The full prompt, input image and videos have hashes in
@@ -187,8 +185,8 @@ When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
 
 ## Adding a case
 
-1. Put its walkthrough in `media/films/` and its cuts in `media/cut/`, named by the case ID.
-2. Add its sizes to `data/cuts.json` and its text to `data/site.js` (`world`, `films`, and `hero` if it is
+1. Put its cuts in `media/cut/`, named by the case ID.
+2. Add its sizes to `data/cuts.json` and its text to `data/site.js` (`world`, and `hero` if it is
    one of the teaser videos). A new row also needs a place in a part of `apps`.
    The row "Heuristic world model" is `acts` in `data/site.js`: each case names a world by `id` and `style` (its
    films are in `media/world/<id>-<style>/`), and its `law` is a line copied from that world's rules.
@@ -199,8 +197,8 @@ When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
    draft and the result at that frame), `-render.mp4` (noise over the draft, clearing to the result),
    `-ours.mp4` (the result, unless the case names a `film`), `-loop.mp4` and `-loop.jpg` (its button), and
    `stage` in `data/cuts.json`: the frame size and the seconds of `first` and `ours`.
-3. Mirror the row titles, order, clips and input modes in `data/sources/cases.json` and
-   `data/sources/teasers.json`. Record the source revision, paired outputs and program lines.
+3. Mirror the row titles, order, clips and input modes in `data/sources/cases.json`.
+   Record the source revision, paired outputs and program lines.
    Check the baseline's prompt setting in the run metadata. Use `baselineNote` to override the
    default enhanced-prompt credit when needed and `guidedNote` for a different coding setup.
 4. Run `node tools/audit.mjs` to check the files and the gallery records.
@@ -212,10 +210,10 @@ A red and a blue circle are drawn into a case's comparison clip (and a green one
 only when the difference sits in one small place that is easy to miss: a bulb at the edge of the frame,
 keys in a dark room, a ball among clutter. When the difference fills the frame, or the circle would only
 ring the subject, the clip carries none. `comparison.circles` in `data/sources/cases.json` records the
-choice for each case, and the case's walkthrough film follows it: circles in both or in neither.
+choice for each case.
 `python3 tools/plain-cut.py RAW_ROOT ID` cuts a clip without circles from the raw results.
 
-The page asks for a case's clips and its film as `...?v=<rev>`, with `rev` from `data/cuts.json`. Give
+The page asks for a case's clips as `...?v=<rev>`, with `rev` from `data/cuts.json`. Give
 the case a new `rev` whenever one of those files is replaced, or returning visitors keep the old one.
 
 ## Weight

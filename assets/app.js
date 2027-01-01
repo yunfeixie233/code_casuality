@@ -7,15 +7,12 @@
   // The page's one version number, as index.html wrote it on this script's address.
   const BUILD = new URL(document.currentScript.src).search;
   // Every media address is built here, so the folders can move, or go to another host, in one place.
-  // (The service worker only keeps copies of films that stay on this site.)
   const MEDIA = "media/";
   const revisions = new Map();
   const version = id => revisions.has(id) ? `?v=${revisions.get(id)}` : "";
   // A cut is one of the short clips and stills made for a case: media/cut/E02-first.mp4.
   const cut = (id, leaf) => `${MEDIA}cut/${id}-${leaf}` +
     (/^(cmp|src)\./.test(leaf) ? version(id) : "");
-  // A film is a whole walkthrough, with a smaller copy, a poster and a thumbnail: media/films/E02-fast.mp4.
-  const filmFile = (id, leaf) => `${MEDIA}films/${id}${leaf}`;
   const simulationFile = (id, record, leaf) => `${MEDIA}simulation/${id}/${leaf}?v=${record.sha256[leaf].slice(0, 12)}`;
   const NS = "http://www.w3.org/2000/svg";
   // Every prompt on the page is the same two lines: which kind it is, then the prompt.
@@ -1028,7 +1025,7 @@
   const pairs = new Map();
   // A comparison that has played through is not simply played again: its row decides what comes next.
   const start = pair => {
-    if (pair.grip.paused || dialog.open) return;
+    if (pair.grip.paused) return;
     if (pair.play) return pair.play();
     if (still) return;
     if (pair.over) pair.next();
@@ -1233,7 +1230,7 @@
         turn = setTimeout(() => {
           duo.classList.remove("turn");
           // Paused or scrolled away during the fade: the case stays, and goes on when it plays again.
-          if (!pair.seen || grip.paused || dialog.open) return;
+          if (!pair.seen || grip.paused) return;
           // After its last case the row hands over to the next row of its part, and waits there at its first case.
           if (current === clips.at(-1) && host.onward()) { pair.seen = false; show(clips[0]); }
           else show(after());
@@ -1666,7 +1663,7 @@
         duo.classList.add("turn");
         turn = setTimeout(() => {
           duo.classList.remove("turn");
-          if (!pair.seen || grip.paused || dialog.open) return;
+          if (!pair.seen || grip.paused) return;
           if (current === row.clips.at(-1) && host.onward()) { pair.seen = false; show(row.clips[0]); }
           else show(after());
         }, FADE);
@@ -1972,7 +1969,7 @@
     const STAY = 3200;
     function step() {
       clearTimeout(timer);
-      if (!seen || document.hidden || dialog.open) return rest();
+      if (!seen || document.hidden) return rest();
       if (!held) {
         // Neighbours on the map are far apart in time.
         turn = (turn + 7) % tiles.length;
@@ -1992,38 +1989,6 @@
       entry.tile.addEventListener("pointerleave", () => { if (held === entry) held = null; });
     }
   }
-
-  /* ---------- walkthroughs ---------- */
-  const titles = new Map(SITE.films);
-  const dialog = $("#film"), filmVideo = $("#filmVideo");
-
-  // What the dialog plays. `from` is the tile it was opened from: the film grows out of it.
-  function openFilm(src, poster, label, from) {
-    filmVideo.poster = poster;
-    filmVideo.src = src;
-    dialog.setAttribute("aria-label", label);
-    pairs.forEach(pair => pair.videos.forEach(v => v.pause()));
-    dialog.showModal();
-    filmVideo.play().catch(() => {});
-    const start = from && !still && from.getBoundingClientRect(), end = start && filmVideo.getBoundingClientRect();
-    if (!start || !start.width || !end.width) return;
-    const ease = "cubic-bezier(.22,.7,.19,1)";
-    filmVideo.animate([
-      { transform: `translate(${start.left + start.width / 2 - end.left - end.width / 2}px,${start.top + start.height / 2 - end.top - end.height / 2}px) scale(${start.width / end.width})`, opacity: .5 },
-      { transform: "none", opacity: 1 }], { duration: 480, easing: ease });
-    dialog.animate([{ backgroundColor: "rgba(0,0,0,0)" }, {}], { duration: 320, easing: "ease-out" });
-  }
-  function film(id, from) {
-    openFilm(filmFile(id, `${navigator.connection?.saveData ? "-fast" : ""}.mp4`) + version(id), filmFile(id, ".jpg"), titles.get(id) || "Walkthrough", from);
-  }
-  dialog.addEventListener("close", () => {
-    filmVideo.pause();
-    filmVideo.removeAttribute("src");
-    filmVideo.load();
-    pairs.forEach(pair => { if (pair.seen) start(pair); });
-  });
-  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-  $("#filmClose").addEventListener("click", () => dialog.close());
 
   /* ---------- sidebar ---------- */
   // A slim rail in the page margin that opens to the section names. Without a margin or a mouse it is a
@@ -2135,8 +2100,9 @@
   // Keep old links working when a section moves or a comparison is replaced.
   const oldRows = new Map([
     ["world-portrait", "world-editing"], ["world-cause", "world-dynamics"],
-    ["world-laws", "world-thermal"], ["world-microfluidics", "world-fluids"],
-    ["world-micro", "world-chemistry"],
+    ["world-laws", "world-chemistry"], ["world-thermal", "world-chemistry"], ["world-micro", "world-chemistry"],
+    ["world-microfluidics", "world-water-air"], ["world-fluids", "world-water-air"],
+    ["world-solids", "world-dynamics"], ["world-optics", "world-waves"],
     ["case-W10", "world-waves"],
     ["case-B08", "world-fields"],
     ["case-V07", "world-reasoning"], ["case-M02", "world-chemistry"],

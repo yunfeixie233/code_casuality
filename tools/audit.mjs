@@ -25,7 +25,6 @@ const simulations = JSON.parse(fs.readFileSync(at("data/simulation.json"), "utf8
 const need = new Map();
 const want = (file, why) => { if (!need.has(file)) need.set(file, why); };
 const cut = (id, leaf, why) => want(`media/cut/${id}-${leaf}`, why);
-for (const [id] of SITE.films) for (const leaf of [".mp4", "-fast.mp4", ".jpg", "-thumb.jpg"]) want(`media/films/${id}${leaf}`, "walkthrough");
 // The teaser's cases: three tasks with two each. One that names a film of its own plays that and has no ours.mp4.
 const heroes = SITE.hero.groups.flatMap(group => group.cases);
 for (const cfg of heroes) {
@@ -67,7 +66,7 @@ const unused = [...have].filter(file => !need.has(file));
 
 // Every case in the data needs its sizes, and a teaser case its outline.
 const gaps = [];
-// The simulation namespace is separate from the walkthroughs (both have T01).
+// The simulation namespace is separate from the comparisons (both have had a T01).
 if (SITE.simulations.length !== 2 || SITE.simulations.some(row => row.clips.length !== 5) ||
     tasks.map(t => t.id).join() !== Object.keys(simulations).join())
   gaps.push("data/site.js: the two simulation rows must match the ten imported tasks in order");
@@ -91,8 +90,8 @@ for (const cfg of heroes) {
   if (!cuts[cfg.id]?.stage?.first) gaps.push(`data/cuts.json has no stage timing for ${cfg.id}`);
   if (!outlines[cfg.id]) gaps.push(`data/outlines.json has no outline for ${cfg.id}`);
 }
-// A clip has one home in the gallery and one walkthrough. Check the two source lists
-// against the public rows so moves and replacements cannot leave an old catalog behind.
+// A clip has one home in the gallery. Check the source list against the public rows, so moves and
+// replacements cannot leave an old catalog behind.
 // The keyboard demos live in SITE.acts and do not count as model comparisons.
 const simulation = SITE.world.find(row => row.id === "simulation");
 if (simulation?.clips?.length !== 5)
@@ -106,11 +105,7 @@ if (sizes.some(size => size < 4 || size > 6))
   gaps.push(`data/site.js: give each row except Microscopic dynamics and Robotics four to six comparisons (found ${sizes.join(", ")})`);
 const byId = new Map(clips.map(clip => [clip.id, clip]));
 if (byId.size !== clips.length) gaps.push("data/site.js: a case ID occurs in multiple comparisons");
-const films = new Map(SITE.films);
-if (films.size !== SITE.films.length) gaps.push("data/site.js: a walkthrough is listed twice");
-for (const { id, ask } of clips) if (films.get(id) !== ask) gaps.push(`data/site.js: missing or mismatched walkthrough for ${id}`);
-for (const id of films.keys()) if (!byId.has(id)) gaps.push(`data/site.js: no comparison for walkthrough ${id}`);
-for (const name of ["cases", "teasers"]) {
+for (const name of ["cases"]) {
   const file = `data/sources/${name}.json`;
   const groups = JSON.parse(fs.readFileSync(at(file), "utf8"));
   if (groups.length !== SITE.world.length) gaps.push(`${file}: unexpected row count`);
