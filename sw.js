@@ -34,7 +34,8 @@ async function asset(request, path, event) {
   const hit = await cache.match(key);
   if (hit && !navigation) return hit;
   try {
-    const fresh = await fetch(request);
+    // A new gallery can reuse a case ID. Revalidate the page before loading its captions and cuts.
+    const fresh = navigation ? await fetch(request, {cache:'no-cache'}) : await fetch(request);
     if (!fresh.ok) return hit || fresh;
     event.waitUntil(cache.put(key, fresh.clone()).catch(() => {}));
     return fresh;
