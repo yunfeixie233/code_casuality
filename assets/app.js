@@ -1618,32 +1618,31 @@
   }
 
   /* ---------- worlds that take keys ---------- */
-  // The row of worlds that take keys. On the left, a few rules take the keys and keep the state (with the size of
-  // the file they are in), over the frames those rules drew. On the right, and larger, the video model's painting
-  // of those frames. The two films are the same play, with the held keys drawn into both.
+  // The row of worlds that take keys. On the left, one under another: the scripted keys, a few rules that take
+  // them and keep the state (with the size of the file they are in), and the frames those rules drew. On the
+  // right, and larger, the video model's painting of those frames. The two films are the same play, with the
+  // held keys drawn into both.
   function acts(row, host) {
     const file = (clip, leaf) => `${MEDIA}world/${clip.id}-${clip.style}/${leaf}`;
     const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" }), size = el("span");
     const [draft, ours] = [
-      ["base draft", "Rules’ draft", "Rendered directly from code", "draft"],
-      ["ours", NAMES.ours, `${NAMES.base} renders the same frames`, "film"]
-    ].map(([side, name, text, leaf]) => {
+      ["base draft", "Rules’ draft", "draft"],
+      ["ours", NAMES.ours, "film"]
+    ].map(([side, name, leaf]) => {
       const video = el("video", { playsinline: "", preload: "none" });
       video.muted = true;
       video.controls = still;
-      const cap = el("p"), note = el("span", { text });
-      return { video, cap, note, leaf, node: el("figure", { class: `duo-side ${side}` },
-        el("div", { class: "duo-name" }, el("b", { text: name }), note), el("div", { class: "tile" }, video), cap) };
+      const cap = el("p");
+      return { video, cap, leaf, node: el("figure", { class: `duo-side ${side}` },
+        el("div", { class: "duo-name" }, el("b", { text: name })), el("div", { class: "tile" }, video), cap) };
     });
     const law = el("div", { class: "law" }, lawTitle, lawCode);
     const flow = el("div", { class: "agent-flow" }, law);
-    const agent = el("div", { class: "agent" },
-      el("div", { class: "duo-name sized" }, el("b", { text: "Heuristic rules" }), size),
-      flow);
-    const duo = el("div", { class: "duo acts" }, el("div", { class: "duo-trio" },
-      el("div", { class: "duo-top" },
-        el("div", { class: "duo-prompt ask bubble" }, el("span", { class: "ask-kind", text: "Scripted keys" }), ask)),
-      agent, draft.node, ours.node));
+    const rules = el("div", { class: "duo-name sized" }, el("b", { text: "Heuristic rules" }), size);
+    const agent = el("div", { class: "agent" }, rules, flow);
+    const keys = el("div", { class: "duo-top" },
+      el("div", { class: "duo-prompt ask bubble" }, el("span", { class: "ask-kind", text: "Scripted keys" }), ask));
+    const duo = el("div", { class: "duo acts" }, el("div", { class: "duo-trio" }, keys, agent, draft.node, ours.node));
     duo.style.setProperty("--ar", "1280/768");
     const tile = $(".tile", draft.node), painted = $(".tile", ours.node), label = $(".duo-name", draft.node);
     const videos = [ours.video, draft.video], sides = [draft, ours];
@@ -1684,24 +1683,27 @@
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
       draft.cap.replaceChildren(units(clip.draft));
       ours.cap.replaceChildren(units(clip.ours));
+      fit();
     }
 
-    // On wide screens the stage keeps the height of its tallest case, so changing case does not move the page under it.
-    // There the rules and the draft share the film's height: the draft is as wide as their column, or as wide as
-    // the longest rule above it leaves room for, so that it ends where the film ends.
+    // On wide screens the keys, the rules and the draft are one column, as tall as the film beside it with its
+    // name: the draft takes the height the keys and the rules of this case leave, and is as wide as that allows.
+    function fit() {
+      if (!fixed) return;
+      const px = (node, side) => parseFloat(getComputedStyle(node)[side]);
+      const card = px(law, "paddingTop") + lawTitle.offsetHeight + px(lawCode, "marginTop") + lawCode.offsetHeight + px(law, "paddingBottom");
+      const above = keys.offsetHeight + px(keys, "marginBottom") + rules.offsetHeight + px(flow, "marginTop") + card +
+        px(label, "marginTop") + label.offsetHeight + px(tile, "marginTop");
+      const room = px(painted, "marginTop") + painted.offsetHeight - above;
+      duo.style.setProperty("--draft", `${Math.floor(Math.max(160, Math.min(draft.node.clientWidth, room * 1280 / 768)))}px`);
+    }
+    // The stage keeps the height of its tallest case, so changing case does not move the page under it.
     function reserve() {
       duo.style.removeProperty("--tall");
       duo.style.removeProperty("--draft");
       fixed = matchMedia("(min-width:1000px)").matches;
       if (!fixed) return;
-      const px = (node, side) => parseFloat(getComputedStyle(node)[side]);
-      let card = 0, tall = 0;
-      for (const clip of row.clips) {
-        lay(clip);
-        card = Math.max(card, px(law, "paddingTop") + lawTitle.offsetHeight + px(lawCode, "marginTop") + lawCode.offsetHeight + px(law, "paddingBottom"));
-      }
-      const room = painted.offsetHeight - card - px(label, "marginTop") - label.offsetHeight - px(tile, "marginTop");
-      duo.style.setProperty("--draft", `${Math.floor(Math.max(160, Math.min(draft.node.clientWidth, room * 1280 / 768)))}px`);
+      let tall = 0;
       for (const clip of row.clips) {
         lay(clip);
         tall = Math.max(tall, duo.offsetHeight);
