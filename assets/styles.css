@@ -35,7 +35,9 @@ img,video{display:block;max-width:100%}
 /* ---------- nav pill ---------- */
 .nav{position:fixed;z-index:50;top:max(8px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:calc(100% - 16px);height:54px;display:flex;align-items:center;gap:8px;padding:0 10px 0 20px;border-radius:var(--r-l);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 6px 24px rgba(0,0,0,.04);transition:transform .32s var(--ease),opacity .26s var(--ease)}
 .nav.away:not(:hover):not(:focus-within){transform:translate(-50%,calc(-100% - 24px));opacity:0;pointer-events:none}
-.nav-title{font:600 var(--fs-3)/1 var(--display);letter-spacing:-.01em;margin-right:auto;white-space:nowrap;color:inherit;text-decoration:none}
+.nav-title{position:relative;font:600 var(--fs-3)/1 var(--display);letter-spacing:-.01em;margin-right:auto;white-space:nowrap;color:inherit;text-decoration:none}
+/* the whole height of the bar takes the tap, not only the line of type */
+.nav-title::after{content:"";position:absolute;inset:-18px -10px}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 13px;border-radius:var(--r-m);font:500 var(--fs-1)/1 var(--text);letter-spacing:0;white-space:nowrap;border:1px solid var(--ink2);background:none;color:var(--ink);text-decoration:none;transition:background-color .2s var(--ease)}
 .pill svg{width:13px;height:13px;flex:none}
 a.pill,.btn{position:relative}
@@ -268,6 +270,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-ask .ask-text{font-size:var(--fs-3)}
 .mf-flow{display:grid;grid-template-columns:var(--node) minmax(0,1fr);gap:0 14px;margin:22px 0 0;padding:0;list-style:none}
 .mf-step{position:relative;display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start;padding-bottom:30px}
+/* the last step of a list is followed by the space between parts, not by a step's own as well */
+.mf-flow>.mf-step:last-child{padding-bottom:0}
 .mf-step>*{grid-column:2;min-width:0}
 .mf-step>:not(.mf-node){opacity:.3;transition:opacity .5s var(--ease)}
 .mf-step.on>*{opacity:1}
@@ -293,7 +297,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-chip.say em{font-style:italic;font-weight:600}
 /* the picture moves in on the keys drawn into its lower left corner */
 /* A line of the rules is longer than a line of Python. Where its picture is narrow, its type follows the picture's width. */
-.mf-flow.lead .draft .tile{container-type:inline-size}
+.mf-flow .draft .tile{container-type:inline-size}
+.mf-flow .mf-code{font-size:min(var(--fs-1), 4.6cqw)}
 .mf-flow.lead .mf-code{font-size:min(var(--fs-1), 3.5cqw)}
 .mf-zoom{transform-origin:0 100%}
 .mf-step.on .mf-zoom{transform:scale(2.5);transition:transform 1.1s .3s var(--ease)}
@@ -318,7 +323,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-verdict .ok::before{content:"";width:8px;height:4px;margin-top:-3px;border:solid var(--blue);border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)}
 .mf-verdict .more{background:none;box-shadow:none;border:1.5px dashed var(--blue)}
 /* the loop: in one column a dashed pill under the check, on a wide screen an arc from the check back to the code */
-.mf-loop{grid-column:2;justify-self:start;margin-top:-14px;padding:6px 12px;border:1.5px dashed var(--blue);border-radius:100px;font:600 var(--fs-1)/1.2 var(--text);opacity:.3;transition:opacity .5s var(--ease)}
+.mf-loop{grid-column:2;justify-self:start;margin-top:-14px;padding:7px 14px;border:1.5px dashed var(--blue);border-radius:18px;font:600 var(--fs-2)/1.3 var(--text);letter-spacing:-.005em;text-wrap:balance;opacity:.3;transition:opacity .5s var(--ease)}
 .mf-loop.on{opacity:1}
 .mf-loop small{font:inherit}
 /* The figure lays itself out by its own width, which is the column's. Below 1060px the round is a list of steps. */
@@ -414,11 +419,14 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .bn-pair{--base:#86868b;--ours:var(--blue);max-width:760px;margin:32px auto 0;text-align:left}
 .bn-card{min-width:0;padding:20px 28px;border-radius:var(--r-l);background:var(--band)}
 .bn-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:6px 0 0;font:400 var(--fs-2)/1.3 var(--text);color:var(--ink2)}
-.bn-key span{display:inline-flex;align-items:center;gap:7px}
+/* a key is its swatch and one run of text: the name never breaks, and a credit too long for the line wraps evenly */
+.bn-key>span{display:inline-flex;align-items:baseline;gap:7px;min-width:0}
+.bn-key span span{text-wrap:balance}
 .bn-key i{flex:none;width:14px;height:8px;border-radius:2px;background:var(--base)}
 .bn-key .ours i{background:var(--ours)}
-.bn-key b{font-weight:600;color:var(--ink)}
-@media (max-width:519px){.bn-card{padding:18px 16px}}
+.bn-key b{font-weight:600;color:var(--ink);white-space:nowrap}
+/* a phone: a name on its own line, its credit under it */
+@media (max-width:519px){.bn-card{padding:18px 16px}.bn-key{justify-content:flex-start;gap:8px 18px}.bn-key b{display:block}}
 .bn-list{display:none;margin:16px 0 0;padding:0;list-style:none;font:400 var(--fs-2)/1.3 var(--text);font-variant-numeric:tabular-nums}
 .bn-card.tight .bn-list{display:grid;gap:7px}
 .bn-list li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;column-gap:8px;align-items:baseline}
@@ -454,6 +462,10 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .map-lane{min-width:0}
 .map-part{display:block;width:fit-content;margin-bottom:8px;font:600 var(--fs-2)/1.3 var(--text);letter-spacing:-.005em;color:var(--ink2);text-decoration:none}
 span.map-part{font-weight:500}
+/* a name is one line of type: the room around it takes the tap as well */
+a.map-head,a.map-part{position:relative}
+a.map-head::after{content:"";position:absolute;inset:-8px -8px -5px}
+a.map-part::after{content:"";position:absolute;inset:-7px -8px -4px}
 @media (hover:hover){a.map-head:hover b,a.map-part:hover{color:var(--blue)}}
 .map-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .map-lane.big .map-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -470,7 +482,12 @@ span.map-part{font-weight:500}
 .map-lane.big .map-tile b{font-size:var(--fs-2)}
 .map-tile:focus-visible{outline-offset:4px;border-radius:var(--r-m)}
 @media (hover:hover){.map-tile:hover b{color:var(--blue)}}
-@media (min-width:700px) and (max-width:999px){.map-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:700px) and (max-width:999px){
+  .map-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  /* two large tiles across the whole column would dwarf the rest: they take two thirds of it, beside their group's name */
+  .map-group:has(.map-lane.big){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;column-gap:16px}
+  .map-group:has(.map-lane.big) .map-lanes{margin-top:0}
+}
 @media (min-width:1000px){
   .map{flex-direction:row}
   .map-group{flex:var(--w) 1 0}
@@ -768,6 +785,8 @@ a.btn{text-decoration:none}
 /* a name takes one line or two, and the videos under it stay in one row */
 .reel .case-kind{display:grid;place-items:center;min-height:2.6em;margin:0 0 8px;text-align:center;color:var(--ink2);text-decoration:none;text-wrap:balance;transition:color .3s var(--ease)}
 .reel .case-kind::after{content:none}
+.reel .case-kind{position:relative}
+.reel .case-kind::before{content:"";position:absolute;inset:-8px 0 -6px}
 .reel-set.on .case-kind{color:var(--ink)}
 @media (hover:hover){.reel .case-kind:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
 .reel .case{flex:0 0 calc((100% - 14px) / 3);gap:6px;width:auto;padding:0;border-radius:var(--r-m);background:none}
@@ -847,6 +866,15 @@ a.btn{text-decoration:none}
 .wl-field:not(.dragging) .wl-tile:active{scale:.97}
 .wl-tile.held{opacity:0}
 @media (max-height:520px){.wl{--rows:3}.wl-tile:nth-child(n+4){display:none}}
+/* a phone held sideways: the teaser's stage is no taller than the screen, and the button that names the section
+   sits in the corner, clear of what is being read */
+@media (max-height:520px) and (max-width:999px){.hz{max-width:min(760px, (100svh - 36px) * 1280 / 704)}}
+@media (max-height:520px) and (max-width:899px),(max-height:520px) and (hover:none){
+  .side{left:auto;right:max(12px,env(safe-area-inset-right));transform:none;justify-items:end}
+  .side.start:not(.open){transform:translateY(16px)}
+  .side-now{height:36px;padding:0 14px 0 12px}
+  .side-list{right:0}
+}
 main:has(.wl)+.foot{margin-top:28px}
 
 .foot{margin-top:var(--sec);padding:20px 0 44px;border-top:1px solid var(--hair)}
