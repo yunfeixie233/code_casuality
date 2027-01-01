@@ -1254,6 +1254,7 @@
       ask.replaceChildren(...joined(clip.ask));
       lawTitle.textContent = clip.law[0];
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
+      base.note.replaceChildren(...(clip.archived ? ["\u00a0"] : [NOTES.base, " ", el("i", { text: AUTHOR })]));
       base.cap.replaceChildren(units(clip.base));
       ours.cap.replaceChildren(units(clip.ours));
     }

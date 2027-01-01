@@ -86,7 +86,7 @@ function checkPrompt(key, record, kind) {
   return p;
 }
 if (prompts.revision !== "199b7d0e1fd95e7b3eafa8c15eca692534142427" ||
-    Object.keys(prompts.cases).length !== clips.length + tasks.length)
+    Object.keys(prompts.cases).length + Object.keys(prompts.archived).length !== clips.length + tasks.length)
   gaps.push("Check the MiniMax-H3 guide revision and the number of prompt records");
 // The simulation namespace is separate from the comparisons (both have had a T01).
 if (SITE.simulations.length !== 2 || SITE.simulations.some(row => row.clips.length !== 5) ||
@@ -115,7 +115,7 @@ for (const clip of clips) if (!cuts[clip.id]?.cmp) gaps.push(`data/cuts.json has
 for (const cfg of heroes) {
   if (!cuts[cfg.id]?.stage?.first) gaps.push(`data/cuts.json has no stage timing for ${cfg.id}`);
   if (!outlines[cfg.id]) gaps.push(`data/outlines.json has no outline for ${cfg.id}`);
-  if (cfg.keys) continue;
+  if (cfg.keys || prompts.archived[cfg.id]) continue;
   const src = teaserSources[cfg.id];
   const proof = prompts.cases[simulations[cfg.id] ? "sim-" + cfg.id : cfg.id];
   if (!src || !proof || src.case !== proof.case || src.program.sha256 !== proof.program_sha256 ||
@@ -152,11 +152,22 @@ for (const name of ["cases"]) {
       const record = actual.clips[j];
       if (record.id !== clip.id || record.title !== clip.ask || (record.mode === "v2v") !== Boolean(clip.edit))
         gaps.push(`${file}: check the ID, title and input mode of ${clip.id} in ${row.id}`);
+      if (clip.archived) {
+        const archived = prompts.archived[clip.id];
+        const content = createHash("sha256");
+        for (const path of [...have].filter(p => p.startsWith(`media/cut/${clip.id}-`)).sort())
+          content.update(fs.readFileSync(at(path)));
+        const sha = content.digest("hex");
+        if (!["H02", "H08", "S03"].includes(clip.id) || prompts.cases[clip.id] ||
+            archived?.case !== record.case || sha !== archived?.cut_sha256 || cuts[clip.id]?.rev !== sha.slice(0, 16))
+          gaps.push(`Check archived comparison ${clip.id}`);
+        continue;
+      }
       const proof = checkPrompt(clip.id, record, { t2v: "T2VA", i2v: "I2VA", v2v: "Ref2VA" }[record.mode]);
       if (!proof) continue;
       const files = record.source;
       if (![files.baseline, files.guided, record.program.path].every(name => name?.split(/[/.]/).includes(record.case)) ||
-          (clip.edit || record.mode === "i2v") && !files.input)
+          (clip.edit || record.mode === "i2v") && !files.input && !files.first_frame_record)
         gaps.push(`Check the source paths for ${clip.id}`);
       if ("baselineNote" in clip || "guidedNote" in clip || proof.lines?.[record.program.highlight] !== clip.law[1])
         gaps.push(`Check the credits and program for ${clip.id}`);
@@ -208,4 +219,4 @@ if (missing.length || gaps.length) {
   process.exit(1);
 }
 console.log("Nothing the page needs is missing.");
-console.log(`Checked GPT-6.3 Astra prompt records for ${clips.length} comparisons and ${tasks.length} simulations.`);
+console.log(`Checked GPT-6.3 Astra prompt records for ${clips.length - Object.keys(prompts.archived).length} comparisons and ${tasks.length} simulations. Checked ${Object.keys(prompts.archived).length} archived cuts.`);

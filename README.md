@@ -118,8 +118,8 @@ the benchmarks, and then the downstream applications with an overview above thei
 
 ## Verifying the comparisons
 
-Each of the 50 gallery comparisons and ten simulation tasks uses a MiniMax-H3 baseline with
-prompt enhancement by GPT-6.3 Astra. These are selected examples. The radar summarizes separate
+The gallery credits GPT-6.3 Astra for MiniMax-H3 prompt enhancement on 47 comparisons and
+ten simulation tasks. Three archived comparisons (H02, H08 and S03) display only the model name. These are selected examples. The radar summarizes separate
 evaluation runs whose prompt settings vary. Scripted worlds compare a rules draft with its render.
 
 The page shows short descriptions. `data/sources/prompts.json` records the prompt mode, model,

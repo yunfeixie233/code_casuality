@@ -5,35 +5,46 @@
     "clips": [
       {
         "id": "S03",
-        "title": "Layer hot red water over cold blue water, then remove the divider",
+        "title": "Lift a warm hand from the desk",
+        "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
         "mode": "t2v",
-        "case": "cat2_thm_vsb_227",
-        "benchmark": "videoscience_bench",
+        "benchmark": "sci_vbench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "showcase640-v1",
+          "repository": "yunfeixie233/code_as_casuality",
+          "revision": "3c24295a8c05f425803d798d1cc3b47efaff4094",
+          "comparison": "media/cut/S03-cmp.mp4",
+          "walkthrough": "media/S03.mp4",
           "width": 640,
           "height": 352,
-          "frames": 124,
+          "frames": 362,
           "fps": 24,
-          "baseline": "showcase640_v1_minimax_h3/results/cat2_thm_vsb_227/minimax_h3_final.mp4",
-          "guided": "showcase640_v1_vcap/results/cat2_thm_vsb_227/video_cap_final.mp4",
-          "draft": "showcase640_v1_vcap/results/cat2_thm_vsb_227/draft.mp4",
-          "draft_sha256": "84b13fd6bf846353c31800a92a1cefb3dc8bc359a588313b17634bda58ae1734"
+          "comparison_raw": {
+            "baseline": "video-cap-v1 work/runs/s80_640p_minimax_h3/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/minimax_h3_final.mp4",
+            "guided": "video-cap-v1 work/runs/s80_640p_vcap_v2048/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/video_cap_final.mp4"
+          }
         },
         "program": {
-          "path": "showcase640_v1_vcap/results/cat2_thm_vsb_227/edit_video.py",
+          "path": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/edit_video.py",
           "lines": [
-            110,
-            141,
-            184
+            133,
+            134,
+            179
           ],
-          "highlight": 141
+          "highlight": 134
         },
         "comparison": {
-          "frame": 113,
-          "circles": false,
-          "teaser_frame": 105
+          "frame": 346,
+          "baseline": {
+            "cx": 0.605,
+            "cy": 0.55,
+            "radius_norm": 0.177
+          },
+          "guided": {
+            "cx": 0.59,
+            "cy": 0.56,
+            "radius_norm": 0.181
+          },
+          "circles": false
         }
       },
       {
@@ -215,36 +226,158 @@
     "clips": [
       {
         "id": "H02",
-        "title": "Turn the jump off the ramp into a headfirst dive",
+        "title": "Change the yellow dress to navy",
         "mode": "v2v",
-        "case": "cat1_omni_dive",
-        "benchmark": "omniedit_bench",
+        "case": "openve_0098",
+        "benchmark": "openve_bench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "showcase640-v1",
-          "width": 640,
-          "height": 352,
-          "frames": 124,
-          "fps": 24,
-          "baseline": "showcase640_v1_minimax_h3/results/cat1_omni_dive/minimax_h3_final.mp4",
-          "guided": "showcase640_v1_vcap/results/cat1_omni_dive/video_cap_final.mp4",
-          "input": "benchmark/omniedit-bench/dataset/Temporal/Motion Semantic/Action_content_change/4_1280x720.mp4",
-          "draft": "showcase640_v1_vcap/results/cat1_omni_dive/draft.mp4",
-          "draft_sha256": "8e883aa05aad4c7c0b391e3c019d274fdce4b657d71f8fd0f92e9929a82c0cf1"
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0098.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0098.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 77,
+          "fps": 29.97
         },
         "program": {
-          "path": "showcase640_v1_vcap/results/cat1_omni_dive/edit_video.py",
+          "path": "openve_0098/edit_video.py",
           "lines": [
-            187,
-            193,
-            211
+            70,
+            122,
+            134
           ],
-          "highlight": 211
+          "highlight": 134
         },
         "comparison": {
-          "frame": 82,
-          "circles": false,
-          "teaser_frame": 90
+          "frame": 23,
+          "baseline": {
+            "cx": 0.48227,
+            "cy": 0.50455,
+            "radius_norm": 0.231
+          },
+          "guided": {
+            "cx": 0.46991,
+            "cy": 0.43091,
+            "radius_norm": 0.133
+          },
+          "inputFrame": 23,
+          "input": {
+            "cx": 0.46991,
+            "cy": 0.43091,
+            "radius_norm": 0.133
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.469,
+                  0.499
+                ],
+                [
+                  13,
+                  0.475,
+                  0.5
+                ],
+                [
+                  24,
+                  0.483,
+                  0.505
+                ],
+                [
+                  34,
+                  0.49,
+                  0.504
+                ],
+                [
+                  51,
+                  0.483,
+                  0.501
+                ],
+                [
+                  66,
+                  0.475,
+                  0.503
+                ],
+                [
+                  76,
+                  0.474,
+                  0.503
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.47,
+                  0.429
+                ],
+                [
+                  18,
+                  0.469,
+                  0.43
+                ],
+                [
+                  29,
+                  0.471,
+                  0.432
+                ],
+                [
+                  47,
+                  0.475,
+                  0.43
+                ],
+                [
+                  62,
+                  0.478,
+                  0.43
+                ],
+                [
+                  76,
+                  0.479,
+                  0.428
+                ]
+              ]
+            ],
+            "source": [
+              [
+                [
+                  0,
+                  0.47,
+                  0.429
+                ],
+                [
+                  18,
+                  0.469,
+                  0.43
+                ],
+                [
+                  29,
+                  0.471,
+                  0.432
+                ],
+                [
+                  47,
+                  0.475,
+                  0.43
+                ],
+                [
+                  62,
+                  0.478,
+                  0.43
+                ],
+                [
+                  76,
+                  0.479,
+                  0.428
+                ]
+              ]
+            ]
+          },
+          "circles": false
         }
       },
       {
@@ -307,30 +440,162 @@
       },
       {
         "id": "H08",
-        "title": "Make the red team win the tug-of-war",
+        "title": "Put the presenter in a digital command center",
         "mode": "v2v",
-        "case": "cat1_omni_tugofwar",
-        "benchmark": "omniedit_bench",
+        "case": "openve_0166",
+        "benchmark": "openve_bench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "showcase640-v1",
-          "width": 640,
-          "height": 352,
-          "frames": 124,
-          "fps": 24,
-          "baseline": "showcase640_v1_minimax_h3/results/cat1_omni_tugofwar/minimax_h3_final.mp4",
-          "guided": "showcase640_v1_vcap/results/cat1_omni_tugofwar/video_cap_final.mp4",
-          "input": "benchmark/omniedit-bench/dataset/Reasoning/Causal_reasoning_editing/4_1280x720.mp4"
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0166.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0166.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 93,
+          "fps": 29.97
         },
         "program": {
-          "path": "showcase640_v1_vcap/results/cat1_omni_tugofwar/edit_video.py",
+          "path": "openve_0166/edit_video.py",
           "lines": [
-            145
+            256,
+            281,
+            291
           ],
-          "highlight": 145
+          "highlight": 291
         },
         "comparison": {
-          "frame": 113,
+          "frame": 27,
+          "baseline": {
+            "cx": 0.524,
+            "cy": 0.293,
+            "radius_norm": 0.158
+          },
+          "guided": {
+            "cx": 0.524,
+            "cy": 0.293,
+            "radius_norm": 0.158
+          },
+          "inputFrame": 27,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.546,
+                  0.293
+                ],
+                [
+                  19,
+                  0.535,
+                  0.293
+                ],
+                [
+                  27,
+                  0.524,
+                  0.293
+                ],
+                [
+                  32,
+                  0.51,
+                  0.299
+                ],
+                [
+                  54,
+                  0.475,
+                  0.3
+                ],
+                [
+                  74,
+                  0.464,
+                  0.304
+                ],
+                [
+                  92,
+                  0.464,
+                  0.302
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.546,
+                  0.293
+                ],
+                [
+                  19,
+                  0.535,
+                  0.293
+                ],
+                [
+                  27,
+                  0.524,
+                  0.293
+                ],
+                [
+                  32,
+                  0.51,
+                  0.299
+                ],
+                [
+                  54,
+                  0.475,
+                  0.3
+                ],
+                [
+                  74,
+                  0.464,
+                  0.304
+                ],
+                [
+                  92,
+                  0.464,
+                  0.302
+                ]
+              ]
+            ],
+            "source": [
+              [
+                [
+                  0,
+                  0.538,
+                  0.302
+                ],
+                [
+                  17,
+                  0.533,
+                  0.301
+                ],
+                [
+                  30,
+                  0.514,
+                  0.302
+                ],
+                [
+                  48,
+                  0.477,
+                  0.299
+                ],
+                [
+                  73,
+                  0.462,
+                  0.306
+                ],
+                [
+                  92,
+                  0.462,
+                  0.305
+                ]
+              ]
+            ]
+          },
+          "input": {
+            "cx": 0.51838,
+            "cy": 0.30177,
+            "radius_norm": 0.159
+          },
           "circles": false
         }
       },
@@ -1999,29 +2264,34 @@
     "clips": [
       {
         "id": "B06",
-        "title": "Close the switch to show the magnetic field of a coil",
-        "mode": "t2v",
-        "case": "cat4_micro_solenoid_field_gen",
-        "benchmark": "custom_science_micro",
+        "title": "Release a magnet and a plain puck on a copper ramp",
+        "mode": "i2v",
+        "case": "ple_P29_seed45",
+        "benchmark": "phys_last_exam",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "showcase640-v1",
-          "width": 640,
-          "height": 352,
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "phys_last_exam/minimax_h3_768p/ple_P29_seed45.mp4",
+          "guided": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/video_cap_final.mp4",
+          "summary": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json",
+          "width": 1216,
+          "height": 800,
           "frames": 124,
           "fps": 24,
-          "baseline": "showcase640_v1_minimax_h3/results/cat4_micro_solenoid_field_gen/minimax_h3_final.mp4",
-          "guided": "showcase640_v1_vcap/results/cat4_micro_solenoid_field_gen/video_cap_final.mp4"
+          "first_frame_record": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json#/h3_stage1_pe/media/<Picture 1>"
         },
         "program": {
-          "path": "showcase640_v1_vcap/results/cat4_micro_solenoid_field_gen/edit_video.py",
+          "path": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json#/post_render_critic/decision/code",
+          "sha256": "aa56b5acf1094166c1d63639dbba9c37c5763f97b66664034808e8afbe28f114",
           "lines": [
-            208
+            99,
+            100,
+            144
           ],
-          "highlight": 208
+          "highlight": 144
         },
         "comparison": {
-          "frame": 101,
+          "frame": 121,
           "circles": false
         }
       },

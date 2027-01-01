@@ -1,32 +1,6 @@
 {
   "revision": "199b7d0e1fd95e7b3eafa8c15eca692534142427",
   "cases": {
-    "S03": {
-      "case": "cat2_thm_vsb_227",
-      "mode": "enhanced",
-      "kind": "T2VA",
-      "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "f040d64be68a16af0ff50e556675ed326655458e7a2e6760a82644c51789de52",
-      "prompt_sha256": "5c8f8011497c22f44b0ae7f6addbceb8a63828ffc33d5404debd76bceaac53a4",
-      "baseline_sha256": "e0c7db50866aa86cfb8b88e23f028baf37ca9f1ec9575b16c077dbd84e3d59bd",
-      "guided_sha256": "c07af7667340a4708f03858624d76d4caec0f3758b46892ce0df37487c37cc52",
-      "program_sha256": "ebbee5fee34c8bbbdf237492184e2129af190993e31422938eb8cffd6d60f733",
-      "renders": [
-        {
-          "target": "421ba19040c6c5823b11c048aa09d28c2a78f6a78db3c9086dda6d46d3f40bd3"
-        },
-        {
-          "target": "170723ec87909091977c7bb943d51ba5532952c422d1ceaac1826c971978e15f"
-        }
-      ],
-      "lines": {
-        "110": "reach=(4.3 if hot else 3.25)*age+.009*age*age",
-        "141": "paint(t,liquid,core*concentration,.86)",
-        "184": "blue=ease(.5+dist/(2.*thickness))"
-      },
-      "cut_sha256": "df02aeb97ec07fdc65b39e31cfd0a55de4ae12b9c6bbf12bde1a61a27b012121"
-    },
     "W07": {
       "case": "vsb_physics_3",
       "mode": "enhanced",
@@ -146,31 +120,6 @@
       },
       "cut_sha256": "d9f02cea19b533c6b7cde925e2df09aaf809ff9c5bd4e5ebef170da235cc0d53"
     },
-    "H02": {
-      "case": "cat1_omni_dive",
-      "mode": "enhanced",
-      "kind": "Ref2VA",
-      "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "936a00720c5744f142f194a99b1a66e4983cc212d9f92ffecc31cd73dddb148c",
-      "prompt_sha256": "5f06a7c523b6b8bf007e11c627c74fff45f7ddfd69ff822d08fc7c6b6fb4638d",
-      "baseline_sha256": "3354f0918cc5900c73bc2e1d37b2b4008de152a79aea2f04971e3ae8f80351a2",
-      "guided_sha256": "78551993e81ccd0aa6f278f6214de61ffd189307aecf882b8050249a399c2129",
-      "program_sha256": "22eb6f6d2b3705d4628262e8e252dd758b64ac4d6e751aeada15cc31d0eb8316",
-      "renders": [
-        {
-          "target": "193a6eca6df9a086e75b813c063cf1757f614680fb9f32f88b346863613e26eb",
-          "source": "277e3b867aeaa93ad67d398130808cc660a1d734f9a5d99fc44a8d493bdd3e65"
-        }
-      ],
-      "input_rgb_sha256": "384a140cb14e5eee932ec79f7539e87ccb27c63ceb926c3daac087e3f550318b",
-      "lines": {
-        "187": "hx,hy,scale,theta = motion(t)",
-        "193": "straighten = smooth(58,95,t)",
-        "211": "reach = smooth(56,76,t)"
-      },
-      "cut_sha256": "a7763e484ca7bf73483ffec46716502874581ba1a4dd0e02469e4aef896e1283"
-    },
     "H09": {
       "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
       "mode": "enhanced",
@@ -219,28 +168,6 @@
         "246": "image = blend(image,smile_rgb,face_alpha)"
       },
       "cut_sha256": "5113af10fd994f4f58d53fa4641fcd64798f6a2f591be45fc71f6b5d190a43fc"
-    },
-    "H08": {
-      "case": "cat1_omni_tugofwar",
-      "mode": "enhanced",
-      "kind": "Ref2VA",
-      "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "6a06b10a2fe82d2f74509a191e7332b44210a6adfc4206bcade39a0aea987981",
-      "prompt_sha256": "0dd9055dcd5803cbf52259d3d7cce1f27812df5b881b7a1f13a3d35f8ab28c2f",
-      "baseline_sha256": "21304da7c764b5656a21168acdb2d2be82f91961757d2a344d55ae3c6c7e240a",
-      "guided_sha256": "6c6b0f7be0fa8765df923382d1069c2adbd5dee7c8b1812c642fb268a956686a",
-      "program_sha256": "b3841000522b3977f6e8822ba61a2cbbbd7aa39cdea9be8ab37b28214a90fa3a",
-      "renders": [
-        {
-          "target": "315f7cb0a80607d2eef20e165da3e01b7ef7930648c173c00cc6b0dbd1b80cf6"
-        }
-      ],
-      "input_rgb_sha256": "93e25b9c7c42b4bef7b43678421ef12047e5c0e9b82827c0d04c4d23da212a68",
-      "lines": {
-        "145": "cx=center-travel"
-      },
-      "cut_sha256": "7cdcbd9723aa375d7787522c4352c35db7db978f65b4f206303372bc925e8cd8"
     },
     "H07": {
       "case": "cat1_cove_317",
@@ -943,25 +870,31 @@
       "cut_sha256": "431dc9c234d448258f73ab769d98bf8152520be7387a63a9e1ecf49a09b9cbf8"
     },
     "B06": {
-      "case": "cat4_micro_solenoid_field_gen",
+      "case": "ple_P29_seed45",
       "mode": "enhanced",
-      "kind": "T2VA",
+      "kind": "I2VA",
       "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "2ffa0a21a7a06c8a66a6f9c525bec02d1dce6f9fb312f93cf6a6a854eb4df954",
-      "prompt_sha256": "ded65057c4afa8001cdd7d04c5e5ce77e46e6929a817c477c07b80d1d8ed5396",
-      "baseline_sha256": "bc7160b711fc6e63302457a3b2323936eefc2db3bbe56560ef217d3349e1728b",
-      "guided_sha256": "691ff13e2a046f2477cac4255622e39b4fd44fef85abdb97a895457731432e83",
-      "program_sha256": "0754326c1a2a50c33676aecb70d0c027b58cd821847fd20c8a11e3bec573ce55",
+      "seed": 45,
+      "key": "f09fa976a59449bc875197b54d621e57c1aef7fb0896075164d3a89f3607139a",
+      "prompt_sha256": "1fc34a45f9a919337ebde4e97b13450caaf0f8510df55386ca18c650e3a92181",
+      "baseline_sha256": "c0bad34d5173e662f6a65b0e9e88bd3296f86c256bd9359cda0a7b8f2ffd0632",
+      "guided_sha256": "6799af29a4e6a988d0996c6af3e369e438770135f4ec9a0b0b143e67a88f2d46",
+      "program_sha256": "aa56b5acf1094166c1d63639dbba9c37c5763f97b66664034808e8afbe28f114",
       "renders": [
         {
-          "target": "97ca7503b9f741ec0fc45fbdc60d317994fd32c8d6d782646c6ec1fde79e3ef8"
+          "target": "78160a46784b613986a9892b68019aa9e3841d9a84dffc6f31635fe3c307a591"
+        },
+        {
+          "target": "71507b3aef4cfed168902099616523adcee83b4ba141bf82c31439d0422b23c1"
         }
       ],
+      "input_rgb_sha256": "3e8622a2a8f75d9cb7abf2a284f598374737e678d027aac808ec6c4438870416",
       "lines": {
-        "208": "field=np.maximum(field,bore)"
+        "99": "return (time/duration)**2",
+        "100": "return 2*tau*(time+tau*math.expm1(-time/tau))/(duration*duration)",
+        "144": "uv = start+(end-start)*f"
       },
-      "cut_sha256": "0d7acd141d081119d66ed852291265a157242d4061bcedda9dc629f0c12d0e6f"
+      "cut_sha256": "51c9aa26bdf6861f7ab19991c1b5ce37c07996db67670a6b0fd170352b350b0a"
     },
     "L06": {
       "case": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08",
@@ -1507,6 +1440,20 @@
         }
       ],
       "input_rgb_sha256": "7223529277a1259a31799e9224c657eea8113253e1ac473c4cc1d1efc655563d"
+    }
+  },
+  "archived": {
+    "H02": {
+      "case": "openve_0098",
+      "cut_sha256": "9ab15e8e94243c954126136361f7062e9906c667551229068e028675bdea50b8"
+    },
+    "H08": {
+      "case": "openve_0166",
+      "cut_sha256": "d3dfb164b31c108dd7caecb00eeaa2c88256fb6a8afe0695ddf999f070eac107"
+    },
+    "S03": {
+      "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
+      "cut_sha256": "1edce563e615423f821f431f541b605670f443b5406c5c605d0aa1062453597e"
     }
   }
 }
