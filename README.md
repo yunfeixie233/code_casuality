@@ -1,18 +1,18 @@
-# Code as Causality: project page
+# Code as Causality project page
 
-The site is https://code-as-causality.github.io/. There is no build step: what is in this folder is what is
-served.
+[GitHub Pages](https://code-as-causality.github.io/) serves
+[`project/docs`](https://github.com/code-as-causality/code-as-causality.github.io/tree/project/docs).
+Follow the [publish instructions](https://github.com/code-as-causality/code-as-causality.github.io/blob/project/docs/README.md#preview-and-publish)
+in that folder for a live release.
 
-It is worked on in the `gh-pages` branch of `yunfeixie233/code_as_casuality`, which GitHub also serves at
-https://yunfeixie233.github.io/code_as_casuality/. The address above is served from the `main` branch of
-`code-as-causality/code-as-causality.github.io`, which holds the same files without this repository's history.
-Every path in the page is relative, so the same files serve both addresses. A script at the top of `index.html`
-sends a visit at the old address on to the same place at the new one, and drops the service worker and the
-saved walkthroughs the old address kept in that browser.
+This checkout maintains `gh-pages` at the [old address](https://yunfeixie233.github.io/code_as_casuality/).
+The redirect preserves the path, query and case link, and clears the old service worker and saved videos.
+The controller’s `site-sync` service mirrors this branch to the organisation’s `main` branch once a minute.
+`sh tools/publish.sh` updates the same mirror manually.
 
-A push to `gh-pages` reaches the new address by itself: a service on the project's machine (`site-sync` under
-supervisor, log in `/var/log/portal/site-sync.log`) looks at `gh-pages` once a minute and publishes it when it
-has moved. `sh tools/publish.sh` does the same by hand, for when that machine is off.
+To take demo changes from this mirror live, merge them into `docs/` on `project`. Preserve the Code link
+and any project-specific files. Verify the prompt and media records in the destination, bump its cache
+version, run the audit and push `project`. Check playback on the public site after deployment.
 
 ## Layout
 

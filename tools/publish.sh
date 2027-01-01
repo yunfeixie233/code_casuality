@@ -1,8 +1,6 @@
 #!/bin/sh
-# Brings https://code-as-causality.github.io/ up to date with this repository's gh-pages branch.
-# That address is served from the main branch of the organisation's repository, which holds the files of
-# gh-pages as commits of its own: each run adds one commit with the tree gh-pages has on origin, without
-# this repository's history. It never forces a push, and does nothing when the site already has that tree.
+# Mirror gh-pages to the organisation's main branch without importing history or forcing updates.
+# The live website is served from docs/ on project. See README.md for release instructions.
 set -e
 SITE=https://github.com/code-as-causality/code-as-causality.github.io.git
 git fetch -q origin gh-pages
