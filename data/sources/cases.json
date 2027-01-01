@@ -3873,8 +3873,8 @@
         "id": "E07",
         "title": "Roll dough with two grippers",
         "mode": "i2v",
-        "rev": "47782672b9dd4bac",
-        "fast": "53a2241d020c1ced",
+        "rev": "14ad201c9ddddbbe",
+        "fast": "3a3d4f37887944f6",
         "case": "rbench__common_manipulation_0046",
         "benchmark": "rbench",
         "source": {
