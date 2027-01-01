@@ -497,7 +497,19 @@ window.SITE = {
       { id: "shoot", style: "dust", bytes: 11806, chip: "Shoot", ask: "Peek right, 1-tap headshot, flick right, spray-transfer two",
         law: ["Mouse Δ sweeps aim across targets while each AK-47 shot kicks the barrel up.", "hero.yaw = wrap(hero.yaw + clamp(wrap(act.targetYaw - hero.yaw), -act.turnRate * DT, act.turnRate * DT));"],
         draft: "The rules track counter-strafe steps, mouse aim Δ, AK-47 recoil, and three hits.",
-        ours: "The AK-47 lands the 1-tap headshot, whips right, and spray-transfers both enemies." }
+        ours: "The AK-47 lands the 1-tap headshot, whips right, and spray-transfers both enemies." },
+      { id: "slay", style: "end", bytes: 13869, chip: "Slay", ask: "Sky-drop plunge strike, bounce back, land three sword strikes on the dragon",
+        law: ["Each strike that lands drains dragon HP and triggers knockback recoil.", "dragon.hp--; dragon.recoil = 1.0;"],
+        draft: "The rules track the sky-drop recoil, dragon swoops, sword hits, and collapse.",
+        ours: "The warrior plunges onto the obsidian dragon, battles through the storm, and shatters it in light." },
+      { id: "dash", style: "subway", bytes: 10345, chip: "Dash", ask: "Dodge left, jump the barrier, climb the ramp, leap roof to roof, slide under",
+        law: ["Each lane switch snaps across the three tracks while ramps lift the runner onto train roofs.", "return TRAIN_H * clamp((dist - rampStart) / ob.rampLen, 0, 1);"],
+        draft: "The rules track three lanes, oncoming trains, roof ramps, jumps, and slides.",
+        ours: "The runner weaves past oncoming trains, leaps across rooftops, and slides through the dust." },
+      { id: "stack", style: "jelly", bytes: 10193, chip: "Stack", ask: "Shift, rotate, fast-drop four pieces and clear the bottom row twice",
+        law: ["Every full row clears and drops the entire upper stack down one level.", "const kept = s.board.filter(rw => !rw.every(v => v > 0));"],
+        draft: "The rules step rigid tetrominoes on a 10 × 13 grid and clear full rows.",
+        ours: "Each rigid piece becomes translucent fruit jelly that bounces on impact and pops cleanly twice." }
     ]
   }
 };
