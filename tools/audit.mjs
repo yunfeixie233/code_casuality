@@ -96,14 +96,14 @@ for (const cfg of heroes) {
 // The keyboard demos live in SITE.acts and do not count as model comparisons.
 const simulation = SITE.world.find(row => row.id === "simulation");
 if (simulation?.clips?.length !== 5)
-  gaps.push("data/site.js: keep five comparisons in Scientific animations");
+  gaps.push("data/site.js: keep five comparisons in Microscopic dynamics");
 const sizes = SITE.world.filter(row => row.id !== "manipulation" && row.id !== "simulation")
   .map(row => row.groups ? row.groups.flatMap(group => group.clips).length : row.clips.length);
 const robotics = SITE.world.find(row => row.id === "manipulation");
 if (robotics?.clips?.map(clip => clip.id).join(",") !== "E15,E14,E07,E02,E13")
   gaps.push("data/site.js: keep the Robotics comparisons in order (E15, E14, E07, E02, E13)");
 if (sizes.some(size => size < 4 || size > 6))
-  gaps.push(`data/site.js: give each row except Scientific animations and Robotics four to six comparisons (found ${sizes.join(", ")})`);
+  gaps.push(`data/site.js: give each row except Microscopic dynamics and Robotics four to six comparisons (found ${sizes.join(", ")})`);
 const byId = new Map(clips.map(clip => [clip.id, clip]));
 if (byId.size !== clips.length) gaps.push("data/site.js: a case ID occurs in multiple comparisons");
 const films = new Map(SITE.films);

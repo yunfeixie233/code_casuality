@@ -452,7 +452,7 @@
   },
   {
     "id": "S",
-    "title": "Scientific animations",
+    "title": "Microscopic dynamics",
     "clips": [
       {
         "id": "M01",
@@ -463,10 +463,10 @@
       },
       {
         "id": "S04",
-        "title": "Make the second domino ten times as heavy",
-        "mode": "v2v",
-        "rev": "614410139a0ccc60",
-        "fast": "0aff2551b5d2e44f"
+        "title": "Propagate sound waves through sponge and glass",
+        "mode": "t2v",
+        "rev": "cb06ceac0cfc89ae",
+        "fast": "1e1d6e6d29c7d395"
       },
       {
         "id": "T15",
@@ -484,10 +484,10 @@
       },
       {
         "id": "S06",
-        "title": "Drop a ball that keeps 70% of its impact speed after each bounce",
-        "mode": "i2v",
-        "rev": "d8ccdef4a853b6c6",
-        "fast": "b505feb8402fcaff"
+        "title": "Observe Elodea leaf cells under a microscope",
+        "mode": "t2v",
+        "rev": "e8c3d8a3ea4153cb",
+        "fast": "b2252a9e9672db32"
       }
     ]
   },

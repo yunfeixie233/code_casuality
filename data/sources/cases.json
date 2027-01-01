@@ -4672,7 +4672,7 @@
   },
   {
     "id": "S",
-    "title": "Scientific animations",
+    "title": "Microscopic dynamics",
     "clips": [
       {
         "id": "M01",
@@ -4838,49 +4838,37 @@
       },
       {
         "id": "S04",
-        "title": "Make the second domino ten times as heavy",
-        "mode": "v2v",
-        "rev": "614410139a0ccc60",
-        "fast": "0aff2551b5d2e44f",
-        "case": "domino_chain__edit_heavy_domino_2",
-        "benchmark": "pcve_rigidbench",
+        "title": "Propagate sound waves through sponge and glass",
+        "mode": "t2v",
+        "rev": "cb06ceac0cfc89ae",
+        "fast": "1e1d6e6d29c7d395",
+        "case": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb11ac",
+        "benchmark": "sci_vbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "60ebb934c4109e1c3a3f5082267b502d32131d25",
-          "baseline": "pcve_rigidbench/minimax_h3_768p/domino_chain__edit_heavy_domino_2.mp4",
-          "guided": "pcve_rigidbench/video_cap_v20_40a_r6_astra/domino_chain__edit_heavy_domino_2.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/pcve_rigidbench_trajectories.tar.gz",
-          "input": {
-            "dataset": "ccmoony/PCVE-RigidBench",
-            "revision": "772f7b50c9be0648a5b5598861b70211d8b73907",
-            "path": "scenes/domino_chain/cases/domino_chain_baseline/video.mp4",
-            "sha256": "825b124354b3db32dfaaeae407f97392e8a9a92ac61c8ee6bab64da23cbe25db",
-            "scale": "1280:704"
-          },
-          "target": {
-            "dataset": "ccmoony/PCVE-RigidBench",
-            "revision": "772f7b50c9be0648a5b5598861b70211d8b73907",
-            "path": "scenes/domino_chain/cases/edit_heavy_domino_2/video.mp4",
-            "sha256": "7c2b40690f086d629d204fc94e55cbeac6950795cd68d62426dba27387c918e5"
-          },
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb11ac.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb11ac.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
           "fps": 24.0
         },
         "program": {
-          "path": "domino_chain__edit_heavy_domino_2/edit_video.py",
-          "sha256": "f2a9c498a321e9f728d91a99b05835ccb17aacf3cf4a0c3425e27add255a300c",
+          "path": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb11ac/edit_video.py",
+          "sha256": "e392f4dadbdbfdaa87583f6ff1138393004f180983741ee0be7115fedc46d729",
           "lines": [
-            51,
-            52,
-            66
+            79,
+            104,
+            132
           ],
-          "highlight": 51
+          "highlight": 79
         },
         "comparison": {
-          "frame": 76,
-          "circles": false
+          "frame": 340,
+          "circles": false,
+          "start_frame": 144
         }
       },
       {
@@ -4961,50 +4949,37 @@
       },
       {
         "id": "S06",
-        "title": "Drop a ball that keeps 70% of its impact speed after each bounce",
-        "mode": "i2v",
-        "rev": "d8ccdef4a853b6c6",
-        "fast": "b505feb8402fcaff",
-        "case": "vbvr_O-62_gravity_physics_00001",
-        "benchmark": "vbvr_pro",
+        "title": "Observe Elodea leaf cells under a microscope",
+        "mode": "t2v",
+        "rev": "e8c3d8a3ea4153cb",
+        "fast": "b2252a9e9672db32",
+        "case": "scivb_3283039785a794254fdc38c4c0ca4b587b531662",
+        "benchmark": "sci_vbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "60ebb934c4109e1c3a3f5082267b502d32131d25",
-          "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-62_gravity_physics_00001.mp4",
-          "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-62_gravity_physics_00001.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
-          "input": {
-            "dataset": "Video-Reason/VBVR-Pro-Bench",
-            "archive": "VBVR-Pro-Bench-Video.tar.gz",
-            "path": "VBVR-Pro-Bench-Video/Out-of-Domain_50/O-62_gravity_physics_data-generator/00001/first_frame.png",
-            "sha256": "5d5dbe69c0b57f74eabc61f995960417786495fbb60f50bda827dc8155c1fae9",
-            "revision": "fee09ecc6dcf78f44622cb7d80dc578e07ccf804"
-          },
-          "target": {
-            "dataset": "Video-Reason/VBVR-Pro-Bench",
-            "archive": "VBVR-Pro-Bench-Video.tar.gz",
-            "path": "VBVR-Pro-Bench-Video/Out-of-Domain_50/O-62_gravity_physics_data-generator/00001/ground_truth.mp4",
-            "sha256": "4d143840bac69d683a72d137d6f6d3bd78e3fe808ca76995a8fe82dff9074f87",
-            "revision": "fee09ecc6dcf78f44622cb7d80dc578e07ccf804"
-          },
-          "width": 1024,
-          "height": 1024,
-          "frames": 294,
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_3283039785a794254fdc38c4c0ca4b587b531662.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_3283039785a794254fdc38c4c0ca4b587b531662.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
           "fps": 24.0
         },
         "program": {
-          "path": "vbvr_O-62_gravity_physics_00001/edit_video.py",
-          "sha256": "51e58cd527a077731a1698024530eed18f97455a3f1dbe8179eaa723d8b36fce",
+          "path": "scivb_3283039785a794254fdc38c4c0ca4b587b531662/edit_video.py",
+          "sha256": "50aac2619bc4581808b86c41c0b45fc2e39700b9cde4906645b8a0ac2d43e81b",
           "lines": [
-            12,
-            80,
-            92
+            99,
+            127,
+            151
           ],
-          "highlight": 92
+          "highlight": 127
         },
         "comparison": {
-          "frame": 72,
-          "circles": false
+          "frame": 345,
+          "circles": false,
+          "start_frame": 180
         }
       }
     ]
