@@ -104,7 +104,7 @@ window.SITE = {
       { id: "world", title: ["Causal dynamics", "in world modeling"], short: "Causal dynamics in world modeling",
         lede: "Code as Causality delivers precise causal dynamics across fluids, microscopic systems, mechanics, waves, optics, fields, chemistry, counterfactuals, algorithms, and robotics, without external physics simulators or Blender. All reasoning is expressed directly in code.",
         parts: [
-          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "sim", "reasoning", "manipulation"] }
+          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "waves", "fields", "thermal", "sim", "reasoning", "manipulation"] }
         ] },
       // An interactive world model with action control: the worlds that take keys.
       { id: "action", title: ["Heuristic", "world model"],
@@ -314,7 +314,7 @@ window.SITE = {
       ]
     },
     {
-      id: "dynamics", title: "Dynamics",
+      id: "dynamics", title: "Mechanics",
       clips: [
         { id: "C13", chip: "Domino effect", ask: "Hit the first domino with the rotating stick",
           law: ["Push the first domino to the left.", "b.apply_force_at_world_point((-force,0.),point)"],
@@ -328,69 +328,19 @@ window.SITE = {
           law: ["Move the remaining ball along the table.", "x+=vx*h"],
           base: "A second orange ball appears just as the first one leaves the ramp.",
           ours: "Only the ball from the ramp crosses the table." },
-        { id: "L03", chip: "Free fall", ask: "Release two balls at the same height",
-          law: ["Use one height for both balls.", "y=vertical(float(t))"],
-          base: "The ball pushed off the table lags behind the one dropped straight down.",
-          ours: "Both balls reach the floor at nearly the same time." },
-        { id: "C02", edit: true, chip: "Bottle impact", ask: "Remove the falling red-capped bottle",
-          law: ["Restore the edges of the upright objects.", "draft[t][edge] = still[edge]"],
-          base: "The red-capped bottle still strikes the cup and knocks it over.",
-          ours: "The falling bottle is gone and the cup stays upright." }
-      ]
-    },
-    {
-      id: "solids", title: "Solid mechanics",
-      clips: [
         { id: "E12", chip: "Overhang stability", ask: "Release the blue block on the overhang",
           law: ["Apply gravity to the blocks.", "space.gravity=(0.,-24800.)"],
           base: "The stack stays upright even with the weight past the red support.",
           ours: "The yellow and blue blocks topple together. The red block stays upright." },
-        { id: "L08", edit: true, chip: "Static friction", ask: "Increase friction eightfold as the toy car climbs",
-          law: ["Multiply the friction coefficient by eight.", "mu = 8.0*mu0"],
-          base: "The view changes to a dark track. The car keeps moving toward the camera.",
-          ours: "The car slows near the top and stays on the original ramp." },
         { id: "L05", chip: "Springs in series", ask: "Connect two springs end to end",
           law: ["Split the available length between springs.", "length=(end-start-(n-1)*middle)/n"],
           base: "The two springs pull apart and a second weight appears on the right.",
-          ours: "The two springs stretch in a single chain with one weight at the bottom." },
-        { id: "C11", edit: true, chip: "Sliding friction", ask: "Make the towel slip off the cabinet door",
-          law: ["Reduce friction to one percent.", "mu = .48*.01"],
-          base: "The towel stays draped over the door as it closes.",
-          ours: "The towel slips free and folds into a pile on the floor." },
-        { id: "L07", chip: "Sand compaction", ask: "Lower one weight onto sand and drop another of equal mass",
-          law: ["Keep each plate at a fixed thickness.", "top = bottom-thickness"],
-          base: "Both plates sink into the sand until little of either is visible.",
-          ours: "Both plates remain intact. The impact compacts the sand more deeply in B." }
+          ours: "The two springs stretch in a single chain with one weight at the bottom." }
       ]
     },
     {
-      id: "fluids", title: "Fluid mechanics",
+      id: "thermal", title: "Heat and chemistry",
       clips: [
-        { id: "F12", chip: "Funnel flow", ask: "Open the water and sand funnels together",
-          law: ["Update both levels as the funnels drain.", "hw=float(wh(s)); vs=max(0.,V0-Qs*s)"],
-          base: "Water and sand pour out, yet both funnels stay nearly full.",
-          ours: "The water runs out first. The sand keeps flowing as the pile grows." },
-        { id: "F13", chip: "Communicating vessels", ask: "Let the oil settle in four connected tubes",
-          law: ["Average the four starting heights.", "equilibrium = float(initial.mean())"],
-          base: "Three levels rise while the first barely drops. All four end above 50 cm on the original scale.",
-          ours: "The high column feeds the lower ones. All four settle near 31.5 cm." },
-        { id: "F09", chip: "Overflow", ask: "Keep pouring into a full glass",
-          law: ["Grow the puddle as more liquid spills.", "target_area = total/8.5"],
-          base: "The drink rises above the rim, but the tray stays dry.",
-          ours: "The drink runs down the glass and spreads across the tray." },
-        { id: "D01", chip: "Capillary rise", ask: "Compare capillary rise in water and oil",
-          law: ["Advance the capillary front under Washburn’s law.", "h = np.sqrt(h*h+K*dt*max(0.,1.-h/limit))"],
-          base: "Both paper strips barely wick, then turn dry white again.",
-          ours: "Blue water climbs near the top while viscous oil rises more slowly." }
-      ]
-    },
-    {
-      id: "thermal", title: "Thermal physics",
-      clips: [
-        { id: "T01", chip: "Flame quenching", ask: "Lower a lit match into a glass of water",
-          law: ["Fade the flame on contact.", "extinguish=float(smooth((t-contact+1)/2.))"],
-          base: "The flame grows brighter as the match sinks deeper into the water.",
-          ours: "The flame goes out as the tip enters the water and stays out." },
         { id: "T18", chip: "Dissolving rate", ask: "Drop identical fizzing tablets into ice water and hot water",
           law: ["Shorten the lifetime in hot water.", "life = 10.0 if hot else 44."],
           base: "Both tablets rise back up and stay almost the same size.",
@@ -399,41 +349,31 @@ window.SITE = {
           law: ["Delay contact with the plate.", "contact=float(smooth((f-109.)/5.))"],
           base: "Both streams reach the plate in quick succession.",
           ours: "The warm honey spreads into a pool while the chilled honey still hangs from the spoon." },
-        { id: "D02", chip: "Film boiling", ask: "Drop water onto a 250 °C pan",
-          law: ["Drive the bead smoothly across the vapor film.", "ax = 42.-.55*(x-620.)-.24*vx+24.*math.sin(3.7*s+.3)"],
-          base: "The drop stays near the center of the pan.",
-          ours: "The drop beads up and glides across the hot surface." }
+        { id: "M07", chip: "Dye bleaching", ask: "Bubble gas through pink fuchsin solution",
+          law: ["Fade the dye as gas dissolves.", "dye*=np.exp(-.078*dissolved)"],
+          base: "The liquid bubbles but still looks pink at the end.",
+          ours: "The pink color fades until the liquid is nearly clear." },
+        { id: "D04", chip: "Iodine vapor", ask: "Add water to aluminum and iodine powder",
+          law: ["Advect and diffuse violet iodine gas upward.", "vapor=sat(blur(vapor,1.8)*.982+.19*emission)"],
+          base: "The powder stays dark. No visible vapor rises.",
+          ours: "A violet plume rises from the powder and spreads above the dish." },
+        { id: "M03", chip: "Redox indicator", ask: "Shake a yellow indicator solution",
+          law: ["Estimate oxygen uptake from shaking.", "oxygen += .19*(float(drive[t])-oxygen)"],
+          base: "The liquid sloshes up the glass and stays yellow.",
+          ours: "The liquid turns red as the flask is shaken." }
       ]
     },
     {
-      id: "waves", title: "Mechanical waves",
+      id: "waves", title: "Waves and optics",
       clips: [
         { id: "W09", chip: "Vibrating jet", ask: "Play a low tone through a speaker with a water tube attached",
           law: ["Carry the sideways motion downstream.", "oscillation = amplitude*shutter*(q+age*dq)"],
           base: "The stream keeps a smooth arc.",
           ours: "A series of bends travels down the stream." },
-        { id: "W11", edit: true, chip: "Boat wake", ask: "Replace the splashing waves beside the boat with calm water",
-          guidedNote: "Pixel-editing program",
-          law: ["Reduce the wave amplitude.", "wave *= 0.42"],
-          base: "The boat disappears. The scene changes to a lake at sunset.",
-          ours: "Small ripples replace the spray. The hull and the tree-lined shore stay in view." },
         { id: "W01", chip: "Standing waves", ask: "Hold two flame peaks in place",
           law: ["Set the wave at each gas jet.", "mode = np.sin(2*np.pi*coord/wavelength)"],
           base: "The wave slides along the tube, lifting the flames in the middle.",
           ours: "The middle flames stay short between two fixed peaks." },
-        { id: "W06", chip: "Rising pitch", ask: "Raise the pitch at a fixed amplitude",
-          law: ["Draw every peak at the same height.", "ys = cy-amplitude*np.cos(phase)"],
-          base: "The peaks grow so tall that they almost touch the top of the screen.",
-          ours: "The peaks move closer together and stay at their original height." }
-      ]
-    },
-    {
-      id: "optics", title: "Optics",
-      clips: [
-        { id: "W08", chip: "Critical angle", ask: "Trace four beams as they turn at the water surface",
-          law: ["Find the critical angle for water and air.", "critical=math.asin(na/nw)"],
-          base: "The pink beam swings beneath the surface and stays underwater.",
-          ours: "The pink beam first reflects inside the water, then emerges into the air." },
         { id: "B03", chip: "Thin-film interference", ask: "Illuminate a draining soap film with white light",
           law: ["Find optical phase delay across the soap film.", "phase = 4.*np.pi*n*cos_inside*thickness/wavelength"],
           base: "The film shows only faint bands of color.",
@@ -471,27 +411,6 @@ window.SITE = {
           law: ["Bend the stream toward the comb.", "target[t] = base+dx"],
           base: "As the comb approaches from the right, the water bends left, away from it.",
           ours: "The charged comb pulls the stream toward its teeth." }
-      ]
-    },
-    {
-      id: "chemistry", title: "Chemistry",
-      clips: [
-        { id: "M07", chip: "Dye bleaching", ask: "Bubble gas through pink fuchsin solution",
-          law: ["Fade the dye as gas dissolves.", "dye*=np.exp(-.078*dissolved)"],
-          base: "The liquid bubbles but still looks pink at the end.",
-          ours: "The pink color fades until the liquid is nearly clear." },
-        { id: "M08", chip: "Milk curdling", ask: "Stir vinegar into warm milk",
-          law: ["Form curds where the acid builds up.", "coag += (1.-coag)*smoothstep(.32,.93,acid)*.047"],
-          base: "The milk stays mostly smooth as the spoon moves through it.",
-          ours: "Small white curds appear in the pale yellow liquid." },
-        { id: "D04", chip: "Iodine vapor", ask: "Add water to aluminum and iodine powder",
-          law: ["Advect and diffuse violet iodine gas upward.", "vapor=sat(blur(vapor,1.8)*.982+.19*emission)"],
-          base: "The powder stays dark. No visible vapor rises.",
-          ours: "A violet plume rises from the powder and spreads above the dish." },
-        { id: "M03", chip: "Redox indicator", ask: "Shake a yellow indicator solution",
-          law: ["Estimate oxygen uptake from shaking.", "oxygen += .19*(float(drive[t])-oxygen)"],
-          base: "The liquid sloshes up the glass and stays yellow.",
-          ours: "The liquid turns red as the flask is shaken." }
       ]
     },
     {
@@ -604,29 +523,15 @@ window.SITE = {
     ["C13", "Hit the first domino with the rotating stick"],
     ["C14", "Fire three shots at the same speed from different angles"],
     ["C03", "Remove the ball resting on the table"],
-    ["L03", "Release two balls at the same height"],
-    ["C02", "Remove the falling red-capped bottle"],
     ["E12", "Release the blue block on the overhang"],
-    ["L08", "Increase friction eightfold as the toy car climbs"],
     ["L05", "Connect two springs end to end"],
-    ["C11", "Make the towel slip off the cabinet door"],
-    ["L07", "Lower one weight onto sand and drop another of equal mass"],
-    ["F12", "Open the water and sand funnels together"],
-    ["F13", "Let the oil settle in four connected tubes"],
-    ["F09", "Keep pouring into a full glass"],
-    ["D01", "Compare capillary rise in water and oil"],
     ["D03", "Pour oil and food coloring into water"],
-    ["T01", "Lower a lit match into a glass of water"],
     ["T18", "Drop identical fizzing tablets into ice water and hot water"],
     ["T17", "Pour warm and chilled honey side by side"],
-    ["D02", "Drop water onto a 250 °C pan"],
     ["S03", "Lift a warm hand from the desk"],
     ["W09", "Play a low tone through a speaker with a water tube attached"],
     ["W07", "Increase the vibration frequency of a plate covered in salt"],
-    ["W11", "Replace the splashing waves beside the boat with calm water"],
     ["W01", "Hold two flame peaks in place"],
-    ["W06", "Raise the pitch at a fixed amplitude"],
-    ["W08", "Trace four beams as they turn at the water surface"],
     ["W02", "Turn a polarizer over a white screen"],
     ["B03", "Illuminate a draining soap film with white light"],
     ["W04", "Dip a clear rod into oil"],
@@ -638,7 +543,6 @@ window.SITE = {
     ["L02", "Bring a charged comb near running water"],
     ["M07", "Bubble gas through pink fuchsin solution"],
     ["M09", "Add a pH indicator to three milk samples"],
-    ["M08", "Stir vinegar into warm milk"],
     ["D04", "Add water to aluminum and iodine powder"],
     ["M03", "Shake a yellow indicator solution"],
     ["M01", "Build a methane molecule"],

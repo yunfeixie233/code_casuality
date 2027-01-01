@@ -165,7 +165,7 @@
   },
   {
     "id": "C",
-    "title": "Dynamics",
+    "title": "Mechanics",
     "clips": [
       {
         "id": "C13",
@@ -189,26 +189,6 @@
         "fast": "06715128dea30afd"
       },
       {
-        "id": "L03",
-        "title": "Release two balls at the same height",
-        "mode": "t2v",
-        "rev": "e1364fb60d8486fe",
-        "fast": "5f783ad1d8093c28"
-      },
-      {
-        "id": "C02",
-        "title": "Remove the falling red-capped bottle",
-        "mode": "v2v",
-        "rev": "74d64c0dfdff014e",
-        "fast": "93da141a9e553173"
-      }
-    ]
-  },
-  {
-    "id": "L",
-    "title": "Solid mechanics",
-    "clips": [
-      {
         "id": "E12",
         "title": "Release the blue block on the overhang",
         "mode": "i2v",
@@ -216,80 +196,18 @@
         "fast": "3df2f1e96f9af50f"
       },
       {
-        "id": "L08",
-        "title": "Increase friction eightfold as the toy car climbs",
-        "mode": "v2v",
-        "rev": "afa26786c1be64f0",
-        "fast": "e6befed0bc8c5169"
-      },
-      {
         "id": "L05",
         "title": "Connect two springs end to end",
         "mode": "t2v",
         "rev": "ce47b34194935cb1",
         "fast": "5e6a7bef4fc9c2c2"
-      },
-      {
-        "id": "C11",
-        "title": "Make the towel slip off the cabinet door",
-        "mode": "v2v",
-        "rev": "6a9d55bed348e4a6",
-        "fast": "af6335b81ea03510"
-      },
-      {
-        "id": "L07",
-        "title": "Lower one weight onto sand and drop another of equal mass",
-        "mode": "t2v",
-        "rev": "faee951101e992a1",
-        "fast": "5ed35f12cb65eff7"
-      }
-    ]
-  },
-  {
-    "id": "F",
-    "title": "Fluid mechanics",
-    "clips": [
-      {
-        "id": "F12",
-        "title": "Open the water and sand funnels together",
-        "mode": "i2v",
-        "rev": "79558396c5968133",
-        "fast": "0d5a5137ce644a45"
-      },
-      {
-        "id": "F13",
-        "title": "Let the oil settle in four connected tubes",
-        "mode": "i2v",
-        "rev": "62a067c4fb273b0f",
-        "fast": "f55f4d64a9961fb8"
-      },
-      {
-        "id": "F09",
-        "title": "Keep pouring into a full glass",
-        "mode": "i2v",
-        "rev": "d9b98c31966f4917",
-        "fast": "23174c6b7148da12"
-      },
-      {
-        "id": "D01",
-        "title": "Compare capillary rise in water and oil",
-        "mode": "t2v",
-        "rev": "953498fb8a1f78d0",
-        "fast": "332153aa8f5b0964"
       }
     ]
   },
   {
     "id": "T",
-    "title": "Thermal physics",
+    "title": "Heat and chemistry",
     "clips": [
-      {
-        "id": "T01",
-        "title": "Lower a lit match into a glass of water",
-        "mode": "i2v",
-        "rev": "fa5c45dcae1b797d",
-        "fast": "f7655cac3df43412"
-      },
       {
         "id": "T18",
         "title": "Drop identical fizzing tablets into ice water and hot water",
@@ -305,17 +223,31 @@
         "fast": "299c495cd2d1586c"
       },
       {
-        "id": "D02",
-        "title": "Drop water onto a 250 \u00b0C pan",
+        "id": "M07",
+        "title": "Bubble gas through pink fuchsin solution",
         "mode": "t2v",
-        "rev": "870c65e46ded188d",
-        "fast": "2d90754dbda81ea2"
+        "rev": "cbdaa8f18cb08621",
+        "fast": "4906813c55ea86cf"
+      },
+      {
+        "id": "D04",
+        "title": "Add water to aluminum and iodine powder",
+        "mode": "t2v",
+        "rev": "9a81916b4a858fb7",
+        "fast": "559180c92395c5fe"
+      },
+      {
+        "id": "M03",
+        "title": "Shake a yellow indicator solution",
+        "mode": "t2v",
+        "rev": "40b251927d476f2c",
+        "fast": "5fbb153604efe936"
       }
     ]
   },
   {
     "id": "W",
-    "title": "Mechanical waves",
+    "title": "Waves and optics",
     "clips": [
       {
         "id": "W09",
@@ -325,38 +257,11 @@
         "fast": "e4dc1ff44caea8be"
       },
       {
-        "id": "W11",
-        "title": "Replace the splashing waves beside the boat with calm water",
-        "mode": "v2v",
-        "rev": "44d371e4aa331c11",
-        "fast": "b88ff44158a8d7fa"
-      },
-      {
         "id": "W01",
         "title": "Hold two flame peaks in place",
         "mode": "t2v",
         "rev": "e5ad9cd35c4885dd",
         "fast": "66acc3ee695298b1"
-      },
-      {
-        "id": "W06",
-        "title": "Raise the pitch at a fixed amplitude",
-        "mode": "t2v",
-        "rev": "91130bfe1ae7699c",
-        "fast": "0949826ea3faea33"
-      }
-    ]
-  },
-  {
-    "id": "O",
-    "title": "Optics",
-    "clips": [
-      {
-        "id": "W08",
-        "title": "Trace four beams as they turn at the water surface",
-        "mode": "i2v",
-        "rev": "70165adf876573dd",
-        "fast": "3829e7dfb4cd0f7f"
       },
       {
         "id": "B03",
@@ -423,40 +328,6 @@
     ]
   },
   {
-    "id": "M",
-    "title": "Chemistry",
-    "clips": [
-      {
-        "id": "M07",
-        "title": "Bubble gas through pink fuchsin solution",
-        "mode": "t2v",
-        "rev": "cbdaa8f18cb08621",
-        "fast": "4906813c55ea86cf"
-      },
-      {
-        "id": "M08",
-        "title": "Stir vinegar into warm milk",
-        "mode": "t2v",
-        "rev": "9ace8e58bf6d1bd4",
-        "fast": "69c6a90290b522d9"
-      },
-      {
-        "id": "D04",
-        "title": "Add water to aluminum and iodine powder",
-        "mode": "t2v",
-        "rev": "9a81916b4a858fb7",
-        "fast": "559180c92395c5fe"
-      },
-      {
-        "id": "M03",
-        "title": "Shake a yellow indicator solution",
-        "mode": "t2v",
-        "rev": "40b251927d476f2c",
-        "fast": "5fbb153604efe936"
-      }
-    ]
-  },
-  {
     "id": "S",
     "title": "Microscopic dynamics",
     "clips": [
@@ -483,7 +354,7 @@
       },
       {
         "id": "S05",
-        "title": "Show how a carbon\u2013carbon triple bond forms in acetylene",
+        "title": "Show how a carbon–carbon triple bond forms in acetylene",
         "mode": "i2v",
         "rev": "a4917d777aba43de",
         "fast": "f2c337759a63b1d0"
@@ -503,7 +374,7 @@
     "clips": [
       {
         "id": "E15",
-        "title": "Toss a bowl, turn it 180\u00b0, catch it and set it down",
+        "title": "Toss a bowl, turn it 180°, catch it and set it down",
         "mode": "i2v",
         "rev": "fe65ab5f73fc5d74",
         "fast": "7c8b752e42bcb025"

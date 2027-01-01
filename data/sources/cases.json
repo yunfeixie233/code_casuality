@@ -19,7 +19,7 @@
           "width": 640,
           "height": 352,
           "frames": 362,
-          "fps": 24.0,
+          "fps": 24,
           "comparison_raw": {
             "baseline": "video-cap-v1 work/runs/s80_640p_minimax_h3/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/minimax_h3_final.mp4",
             "guided": "video-cap-v1 work/runs/s80_640p_vcap_v2048/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/video_cap_final.mp4"
@@ -66,7 +66,7 @@
           "width": 1280,
           "height": 704,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vsb_physics_3/edit_video.py",
@@ -100,7 +100,7 @@
           "width": 1280,
           "height": 704,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vsb_physics_169/edit_video.py",
@@ -177,7 +177,7 @@
           "width": 1344,
           "height": 768,
           "frames": 362,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d6f/edit_video.py",
@@ -212,7 +212,7 @@
           "width": 1280,
           "height": 704,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vsb_physics_18/edit_video.py",
@@ -258,7 +258,7 @@
           "width": 832,
           "height": 480,
           "frames": 192,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "CoW-0076/edit_video.py",
@@ -450,7 +450,7 @@
           "width": 640,
           "height": 384,
           "frames": 130,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "cove_78/edit_video.py",
@@ -826,7 +826,7 @@
           "width": 704,
           "height": 1280,
           "frames": 89,
-          "fps": 30.0
+          "fps": 30
         },
         "program": {
           "path": "openve_0078/edit_video.py",
@@ -960,7 +960,7 @@
           "width": 1344,
           "height": 768,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "pwb_anti_325_1/edit_video.py",
@@ -1003,7 +1003,7 @@
           "width": 1344,
           "height": 768,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "pwb_anti_317_1/edit_video.py",
@@ -1091,7 +1091,7 @@
           "width": 1344,
           "height": 768,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "pwb_anti_344_1/edit_video.py",
@@ -1267,7 +1267,7 @@
           "width": 1344,
           "height": 768,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "pwb_anti_341_1/edit_video.py",
@@ -1400,7 +1400,7 @@
           "width": 1344,
           "height": 768,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "pwb_anti_332_1/edit_video.py",
@@ -1624,7 +1624,7 @@
           "width": 1024,
           "height": 1024,
           "frames": 90,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vbvr_G-250_color_triple_intersection_red_00004/edit_video.py",
@@ -1667,7 +1667,7 @@
           "width": 1344,
           "height": 768,
           "frames": 362,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "scivb_5a8a0eba5bec5fc610cf1ef79ddcb3ac1509ec50/edit_video.py",
@@ -1701,7 +1701,7 @@
           "width": 1024,
           "height": 1024,
           "frames": 107,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vbvr_O-39_maze_00002/edit_video.py",
@@ -1744,7 +1744,7 @@
           "width": 1024,
           "height": 1024,
           "frames": 73,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vbvr_G-25_seperate_object_spinning_00003/edit_video.py",
@@ -1787,7 +1787,7 @@
           "width": 1344,
           "height": 736,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "wrb_quantitative_math_3-a-01/edit_video.py",
@@ -1817,7 +1817,7 @@
   },
   {
     "id": "C",
-    "title": "Dynamics",
+    "title": "Mechanics",
     "clips": [
       {
         "id": "C13",
@@ -1836,7 +1836,7 @@
           "width": 1344,
           "height": 768,
           "frames": 120,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "piq_0035_perspective-center_take-1_trimmed-block-domino/edit_video.py",
@@ -1870,7 +1870,7 @@
           "width": 1344,
           "height": 640,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "wrb_spatial_geometry_3-b-25/edit_video.py",
@@ -1904,7 +1904,7 @@
           "width": 1280,
           "height": 704,
           "frames": 96,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "real__orange_ball_ramp_collision__edit_remove_stationary_ball/edit_video.py",
@@ -2209,425 +2209,6 @@
         }
       },
       {
-        "id": "L03",
-        "title": "Release two balls at the same height",
-        "mode": "t2v",
-        "rev": "e1364fb60d8486fe",
-        "fast": "5f783ad1d8093c28",
-        "case": "vsb_physics_147",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_147.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_147.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_147/edit_video.py",
-          "lines": [
-            80,
-            81,
-            82
-          ],
-          "highlight": 80
-        },
-        "comparison": {
-          "frame": 74,
-          "baseline": {
-            "cx": 0.509,
-            "cy": 0.695,
-            "radius_norm": 0.104
-          },
-          "guided": {
-            "cx": 0.5,
-            "cy": 0.816,
-            "radius_norm": 0.1
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.414,
-                  0.316
-                ],
-                [
-                  16,
-                  0.437,
-                  0.33
-                ],
-                [
-                  32,
-                  0.458,
-                  0.37
-                ],
-                [
-                  48,
-                  0.48,
-                  0.452
-                ],
-                [
-                  56,
-                  0.489,
-                  0.512
-                ],
-                [
-                  66,
-                  0.501,
-                  0.601
-                ],
-                [
-                  74,
-                  0.509,
-                  0.695
-                ],
-                [
-                  80,
-                  0.516,
-                  0.771
-                ],
-                [
-                  88,
-                  0.527,
-                  0.849
-                ],
-                [
-                  93,
-                  0.535,
-                  0.868
-                ],
-                [
-                  104,
-                  0.549,
-                  0.796
-                ],
-                [
-                  114,
-                  0.562,
-                  0.752
-                ],
-                [
-                  123,
-                  0.572,
-                  0.727
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.45,
-                  0.342
-                ],
-                [
-                  20,
-                  0.466,
-                  0.377
-                ],
-                [
-                  40,
-                  0.475,
-                  0.48
-                ],
-                [
-                  56,
-                  0.486,
-                  0.61
-                ],
-                [
-                  65,
-                  0.492,
-                  0.713
-                ],
-                [
-                  74,
-                  0.5,
-                  0.816
-                ],
-                [
-                  80,
-                  0.502,
-                  0.895
-                ],
-                [
-                  88,
-                  0.507,
-                  0.85
-                ],
-                [
-                  97,
-                  0.511,
-                  0.807
-                ],
-                [
-                  111,
-                  0.521,
-                  0.778
-                ],
-                [
-                  123,
-                  0.528,
-                  0.78
-                ]
-              ]
-            ]
-          },
-          "radii": {
-            "baseline": [
-              [
-                0,
-                0.183
-              ],
-              [
-                16,
-                0.16
-              ],
-              [
-                32,
-                0.145
-              ],
-              [
-                48,
-                0.128
-              ],
-              [
-                56,
-                0.119
-              ],
-              [
-                66,
-                0.109
-              ],
-              [
-                74,
-                0.104
-              ],
-              [
-                80,
-                0.101
-              ],
-              [
-                88,
-                0.088
-              ],
-              [
-                93,
-                0.079
-              ],
-              [
-                104,
-                0.073
-              ],
-              [
-                114,
-                0.074
-              ],
-              [
-                123,
-                0.071
-              ]
-            ],
-            "final": [
-              [
-                0,
-                0.152
-              ],
-              [
-                20,
-                0.14
-              ],
-              [
-                40,
-                0.126
-              ],
-              [
-                56,
-                0.118
-              ],
-              [
-                65,
-                0.112
-              ],
-              [
-                74,
-                0.1
-              ],
-              [
-                80,
-                0.095
-              ],
-              [
-                88,
-                0.092
-              ],
-              [
-                97,
-                0.09
-              ],
-              [
-                111,
-                0.083
-              ],
-              [
-                123,
-                0.076
-              ]
-            ]
-          },
-          "circles": true
-        }
-      },
-      {
-        "id": "C02",
-        "title": "Remove the falling red-capped bottle",
-        "mode": "v2v",
-        "rev": "74d64c0dfdff014e",
-        "fast": "93da141a9e553173",
-        "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
-        "benchmark": "phycove_real",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove_real/minimax_h3_768p/real__bottle_cup_knockdown__edit_remove_red_bottle.mp4",
-          "guided": "phycove_real/video_cap_v20_48_astra/real__bottle_cup_knockdown__edit_remove_red_bottle.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "real__bottle_cup_knockdown__edit_remove_red_bottle/edit_video.py",
-          "lines": [
-            34,
-            108,
-            122
-          ],
-          "highlight": 122
-        },
-        "comparison": {
-          "frame": 86,
-          "baseline": {
-            "cx": 0.632,
-            "cy": 0.546,
-            "radius_norm": 0.108
-          },
-          "guided": {
-            "cx": 0.532,
-            "cy": 0.483,
-            "radius_norm": 0.096
-          },
-          "inputFrame": 61,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.533,
-                  0.483
-                ],
-                [
-                  55,
-                  0.533,
-                  0.483
-                ],
-                [
-                  61,
-                  0.547,
-                  0.495
-                ],
-                [
-                  67,
-                  0.599,
-                  0.536
-                ],
-                [
-                  75,
-                  0.627,
-                  0.547
-                ],
-                [
-                  86,
-                  0.632,
-                  0.546
-                ],
-                [
-                  95,
-                  0.638,
-                  0.543
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  86,
-                  0.532,
-                  0.483
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.531,
-                  0.48
-                ],
-                [
-                  56,
-                  0.531,
-                  0.48
-                ],
-                [
-                  61,
-                  0.549,
-                  0.503
-                ],
-                [
-                  66,
-                  0.585,
-                  0.521
-                ],
-                [
-                  71,
-                  0.619,
-                  0.537
-                ],
-                [
-                  83,
-                  0.635,
-                  0.541
-                ],
-                [
-                  95,
-                  0.644,
-                  0.541
-                ]
-              ]
-            ]
-          },
-          "input": {
-            "cx": 0.549,
-            "cy": 0.503,
-            "radius_norm": 0.104
-          },
-          "circles": false
-        }
-      }
-    ]
-  },
-  {
-    "id": "L",
-    "title": "Solid mechanics",
-    "clips": [
-      {
         "id": "E12",
         "title": "Release the blue block on the overhang",
         "mode": "i2v",
@@ -2644,7 +2225,7 @@
           "width": 1344,
           "height": 768,
           "frames": 120,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "piq_0181_perspective-left_take-1_trimmed-unstable-block-stack/edit_video.py",
@@ -2736,53 +2317,6 @@
         }
       },
       {
-        "id": "L08",
-        "title": "Increase friction eightfold as the toy car climbs",
-        "mode": "v2v",
-        "rev": "afa26786c1be64f0",
-        "fast": "e6befed0bc8c5169",
-        "case": "car_ramp_climb__edit_grippy_wheels_mid_climb",
-        "benchmark": "pcve_rigidbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "pcve_rigidbench/minimax_h3_768p/car_ramp_climb__edit_grippy_wheels_mid_climb.mp4",
-          "guided": "pcve_rigidbench/video_cap_v20_40a_r6_astra/car_ramp_climb__edit_grippy_wheels_mid_climb.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/pcve_rigidbench_trajectories.tar.gz",
-          "input": {
-            "dataset": "ccmoony/PCVE-RigidBench",
-            "revision": "772f7b50c9be0648a5b5598861b70211d8b73907",
-            "path": "scenes/car_ramp_climb/cases/car_ramp_climb_baseline/video.mp4",
-            "sha256": "3edbdbd19bfccbebb9cc06b1bd94695a986594e6e3120507dc5e71336e31ca9a",
-            "scale": "1280:704"
-          },
-          "target": {
-            "dataset": "ccmoony/PCVE-RigidBench",
-            "revision": "772f7b50c9be0648a5b5598861b70211d8b73907",
-            "path": "scenes/car_ramp_climb/cases/edit_grippy_wheels_mid_climb/video.mp4",
-            "sha256": "68688036168998d08679f558ee3818012c3ea2fcad6a14caec5c5baf7eee6459"
-          },
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "car_ramp_climb__edit_grippy_wheels_mid_climb/edit_video.py",
-          "sha256": "97a3f04f6fa5ca5bd74d347a2027bc4b86761d05d266ff5e50fdb6ee0aa7b664",
-          "lines": [
-            58,
-            71,
-            72
-          ],
-          "highlight": 58
-        },
-        "comparison": {
-          "frame": 80,
-          "circles": false
-        }
-      },
-      {
         "id": "L05",
         "title": "Connect two springs end to end",
         "mode": "t2v",
@@ -2799,7 +2333,7 @@
           "width": 1280,
           "height": 704,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vsb_physics_167/edit_video.py",
@@ -2904,453 +2438,13 @@
           },
           "circles": true
         }
-      },
-      {
-        "id": "C11",
-        "title": "Make the towel slip off the cabinet door",
-        "mode": "v2v",
-        "rev": "6a9d55bed348e4a6",
-        "fast": "af6335b81ea03510",
-        "case": "sim__cabinet_towel_pinch__edit_friction_x0_01",
-        "benchmark": "phycove",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__cabinet_towel_pinch__edit_friction_x0_01.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__cabinet_towel_pinch__edit_friction_x0_01.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "sim__cabinet_towel_pinch__edit_friction_x0_01/edit_video.py",
-          "lines": [
-            171,
-            185,
-            320
-          ],
-          "highlight": 171
-        },
-        "comparison": {
-          "frame": 57,
-          "baseline": {
-            "cx": 0.52,
-            "cy": 0.396,
-            "radius_norm": 0.116
-          },
-          "guided": {
-            "cx": 0.49,
-            "cy": 0.843,
-            "radius_norm": 0.073
-          },
-          "inputFrame": 57,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.49,
-                  0.417
-                ],
-                [
-                  23,
-                  0.5,
-                  0.415
-                ],
-                [
-                  41,
-                  0.52,
-                  0.4
-                ],
-                [
-                  57,
-                  0.52,
-                  0.396
-                ],
-                [
-                  95,
-                  0.52,
-                  0.396
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.49,
-                  0.417
-                ],
-                [
-                  6,
-                  0.5,
-                  0.48
-                ],
-                [
-                  9,
-                  0.5,
-                  0.535
-                ],
-                [
-                  12,
-                  0.5,
-                  0.663
-                ],
-                [
-                  15,
-                  0.49,
-                  0.813
-                ],
-                [
-                  18,
-                  0.49,
-                  0.843
-                ],
-                [
-                  57,
-                  0.49,
-                  0.843
-                ],
-                [
-                  95,
-                  0.49,
-                  0.843
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.488,
-                  0.427
-                ],
-                [
-                  13,
-                  0.497,
-                  0.415
-                ],
-                [
-                  32,
-                  0.53,
-                  0.405
-                ],
-                [
-                  50,
-                  0.524,
-                  0.405
-                ],
-                [
-                  95,
-                  0.522,
-                  0.407
-                ]
-              ]
-            ]
-          },
-          "input": {
-            "cx": 0.52369,
-            "cy": 0.40531,
-            "radius_norm": 0.125
-          },
-          "circles": true
-        }
-      },
-      {
-        "id": "L07",
-        "title": "Lower one weight onto sand and drop another of equal mass",
-        "mode": "t2v",
-        "rev": "faee951101e992a1",
-        "fast": "5ed35f12cb65eff7",
-        "case": "scivb_244da2bf47de44eb69201368b430e0f94a3688e17",
-        "benchmark": "sci_vbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_244da2bf47de44eb69201368b430e0f94a3688e17.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_244da2bf47de44eb69201368b430e0f94a3688e17.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "scivb_244da2bf47de44eb69201368b430e0f94a3688e17/edit_video.py",
-          "sha256": "41f0e3f8a7bdb35defa78ab9098bde9b2433576c89c12aa6235b1c40fe70d8ba",
-          "lines": [
-            85,
-            96,
-            98
-          ],
-          "highlight": 98
-        },
-        "comparison": {
-          "frame": 351,
-          "circles": false
-        }
-      }
-    ]
-  },
-  {
-    "id": "F",
-    "title": "Fluid mechanics",
-    "clips": [
-      {
-        "id": "F12",
-        "title": "Open the water and sand funnels together",
-        "mode": "i2v",
-        "rev": "79558396c5968133",
-        "fast": "0d5a5137ce644a45",
-        "case": "ple_P36_seed42",
-        "benchmark": "phys_last_exam",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "phys_last_exam/minimax_h3_768p/ple_P36_seed42.mp4",
-          "guided": "phys_last_exam/video_cap_v20_49_astra/ple_P36_seed42/video_cap_final.mp4",
-          "summary": "phys_last_exam/video_cap_v20_49_astra/ple_P36_seed42/summary.json",
-          "width": 1344,
-          "height": 768,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "phys_last_exam/video_cap_v20_49_astra/ple_P36_seed42/summary.json#/post_render_critic/decision/code",
-          "sha256": "ba30bb95b550ee62b11230e7bf69c7998481f9f287431ec36248c58e780f9482",
-          "lines": [
-            141,
-            225,
-            240
-          ],
-          "highlight": 141
-        },
-        "comparison": {
-          "frame": 94,
-          "circles": false
-        }
-      },
-      {
-        "id": "F13",
-        "title": "Let the oil settle in four connected tubes",
-        "mode": "i2v",
-        "rev": "62a067c4fb273b0f",
-        "fast": "f55f4d64a9961fb8",
-        "case": "vbvr_O-75_communicating_vessels_00002",
-        "benchmark": "vbvr_pro",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-75_communicating_vessels_00002.mp4",
-          "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-75_communicating_vessels_00002.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
-          "width": 1024,
-          "height": 1024,
-          "frames": 73,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vbvr_O-75_communicating_vessels_00002/edit_video.py",
-          "sha256": "e56d8ef515094d8e234f3e73f47fc6bb21334d228e3f655d8a27a3b1e19f52b9",
-          "lines": [
-            14,
-            79,
-            80
-          ],
-          "highlight": 14
-        },
-        "comparison": {
-          "frame": 72,
-          "circles": false
-        }
-      },
-      {
-        "id": "F09",
-        "title": "Keep pouring into a full glass",
-        "mode": "i2v",
-        "rev": "d9b98c31966f4917",
-        "fast": "23174c6b7148da12",
-        "case": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill",
-        "benchmark": "physics_iq",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "physics_iq/minimax_h3_768p/piq_0089_perspective-center_take-1_trimmed-liquid-overfill.mp4",
-          "guided": "physics_iq/video_cap_v20_48_astra/piq_0089_perspective-center_take-1_trimmed-liquid-overfill.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/physics_iq_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 120,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill/edit_video.py",
-          "lines": [
-            61,
-            72,
-            158
-          ],
-          "highlight": 158
-        },
-        "comparison": {
-          "frame": 113,
-          "baseline": {
-            "cx": 0.599,
-            "cy": 0.633,
-            "radius_norm": 0.142
-          },
-          "guided": {
-            "cx": 0.60055,
-            "cy": 0.689,
-            "radius_norm": 0.18255
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.599,
-                  0.633
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.605,
-                  0.644
-                ],
-                [
-                  51,
-                  0.604,
-                  0.648
-                ],
-                [
-                  79,
-                  0.598,
-                  0.672
-                ],
-                [
-                  119,
-                  0.601,
-                  0.692
-                ]
-              ]
-            ]
-          },
-          "radii": {
-            "final": [
-              [
-                0,
-                0.151
-              ],
-              [
-                51,
-                0.151
-              ],
-              [
-                79,
-                0.163
-              ],
-              [
-                119,
-                0.186
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                45,
-                119
-              ]
-            ],
-            "final": [
-              [
-                45,
-                119
-              ]
-            ]
-          },
-          "circles": false
-        }
-      },
-      {
-        "id": "D01",
-        "title": "Compare capillary rise in water and oil",
-        "mode": "t2v",
-        "rev": "953498fb8a1f78d0",
-        "fast": "332153aa8f5b0964",
-        "case": "scivb_8fcf3b5a12e6b5a98f91264ddd30162197e1e7ce",
-        "benchmark": "sci_vbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_8fcf3b5a12e6b5a98f91264ddd30162197e1e7ce.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_8fcf3b5a12e6b5a98f91264ddd30162197e1e7ce.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "scivb_8fcf3b5a12e6b5a98f91264ddd30162197e1e7ce/edit_video.py",
-          "lines": [
-            64,
-            157,
-            167
-          ],
-          "highlight": 64
-        },
-        "comparison": {
-          "frame": 300,
-          "circles": false
-        }
       }
     ]
   },
   {
     "id": "T",
-    "title": "Thermal physics",
+    "title": "Heat and chemistry",
     "clips": [
-      {
-        "id": "T01",
-        "title": "Lower a lit match into a glass of water",
-        "mode": "i2v",
-        "rev": "fa5c45dcae1b797d",
-        "fast": "f7655cac3df43412",
-        "case": "piq_0110_perspective-center_take-1_trimmed-match",
-        "benchmark": "physics_iq",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "physics_iq/minimax_h3_768p/piq_0110_perspective-center_take-1_trimmed-match.mp4",
-          "guided": "physics_iq/video_cap_v20_48_astra/piq_0110_perspective-center_take-1_trimmed-match.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/physics_iq_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 120,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "piq_0110_perspective-center_take-1_trimmed-match/edit_video.py",
-          "sha256": "827967da6617616cb16bcdac9874ec7c9ff1e087a637785acd96f9bdd791400c",
-          "lines": [
-            72,
-            75,
-            158
-          ],
-          "highlight": 75
-        },
-        "comparison": {
-          "frame": 106,
-          "circles": false
-        }
-      },
       {
         "id": "T18",
         "title": "Drop identical fizzing tablets into ice water and hot water",
@@ -3368,7 +2462,7 @@
           "width": 1344,
           "height": 768,
           "frames": 362,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f/edit_video.py",
@@ -3403,7 +2497,7 @@
           "width": 1280,
           "height": 704,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vsb_chemistry_125/edit_video.py",
@@ -3427,944 +2521,6 @@
         }
       },
       {
-        "id": "D02",
-        "title": "Drop water onto a 250 \u00b0C pan",
-        "mode": "t2v",
-        "rev": "870c65e46ded188d",
-        "fast": "2d90754dbda81ea2",
-        "case": "vsb_physics_91",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_91.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_91.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_91/edit_video.py",
-          "lines": [
-            114,
-            121,
-            126
-          ],
-          "highlight": 114
-        },
-        "comparison": {
-          "frame": 101,
-          "circles": false
-        }
-      }
-    ]
-  },
-  {
-    "id": "W",
-    "title": "Mechanical waves",
-    "clips": [
-      {
-        "id": "W09",
-        "title": "Play a low tone through a speaker with a water tube attached",
-        "mode": "t2v",
-        "rev": "e2956c5b1e2d8ba7",
-        "fast": "e4dc1ff44caea8be",
-        "case": "vsb_physics_13",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_13.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_13.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_13/edit_video.py",
-          "sha256": "ed0b957230f89faa1af7bb92df40e59bb0e1e7f1e472e6fbc8c8eb315f9d8a9b",
-          "lines": [
-            113,
-            137,
-            140
-          ],
-          "highlight": 140
-        },
-        "comparison": {
-          "frame": 78,
-          "circles": false
-        }
-      },
-      {
-        "id": "W11",
-        "title": "Replace the splashing waves beside the boat with calm water",
-        "mode": "v2v",
-        "rev": "44d371e4aa331c11",
-        "fast": "b88ff44158a8d7fa",
-        "case": "ive_short_0043",
-        "benchmark": "ivebench_short",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "ivebench_short/minimax_h3_base/ive_short_0043.mp4",
-          "guided": "ivebench_short/video_cap_v1_sol/ive_short_0043.mp4",
-          "width": 640,
-          "height": 384,
-          "frames": 114,
-          "fps": 24.0,
-          "trajectory": "trajectories/video_cap_v1_sol/ivebench_short_trajectories.tar.gz",
-          "input": {
-            "dataset": "Coraxor/IVEBench",
-            "revision": "1e6cb655c0a537f6093edcf18e2607fb03e76734",
-            "path": "ivebenchdb_mp4_short/short_0043.mp4",
-            "sha256": "c3f79578a39f415d7b8c5dfb6545c20e3c68872ee7ff869674f5a58df05f9340",
-            "scale": "640:384",
-            "fit": "center crop",
-            "pre_crop": [
-              682,
-              384
-            ],
-            "crop_left": 21
-          }
-        },
-        "program": {
-          "path": "ive_short_0043/edit_video.py",
-          "sha256": "7005a8dca2e357d05bbae4e7b6a9bf8f7657ea1572789cf8f0a0b39e7b0e5f19",
-          "lines": [
-            5,
-            138,
-            152
-          ],
-          "highlight": 138
-        },
-        "comparison": {
-          "frame": 18,
-          "circles": false
-        }
-      },
-      {
-        "id": "W01",
-        "title": "Hold two flame peaks in place",
-        "mode": "t2v",
-        "rev": "e5ad9cd35c4885dd",
-        "fast": "66acc3ee695298b1",
-        "case": "vsb_physics_14",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_14.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_14.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_14/edit_video.py",
-          "lines": [
-            115,
-            129,
-            142
-          ],
-          "highlight": 115
-        },
-        "comparison": {
-          "frame": 55,
-          "baseline": {
-            "cx": 0.5,
-            "cy": 0.49718,
-            "radius_norm": 0.112
-          },
-          "guided": {
-            "cx": 0.496,
-            "cy": 0.67809,
-            "radius_norm": 0.097
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.5,
-                  0.535
-                ],
-                [
-                  53,
-                  0.5,
-                  0.505
-                ],
-                [
-                  64,
-                  0.5,
-                  0.462
-                ],
-                [
-                  72,
-                  0.5,
-                  0.54
-                ],
-                [
-                  82,
-                  0.5,
-                  0.655
-                ],
-                [
-                  89,
-                  0.5,
-                  0.675
-                ],
-                [
-                  98,
-                  0.5,
-                  0.65
-                ],
-                [
-                  104,
-                  0.5,
-                  0.616
-                ],
-                [
-                  113,
-                  0.5,
-                  0.52
-                ],
-                [
-                  123,
-                  0.5,
-                  0.49
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.496,
-                  0.528
-                ],
-                [
-                  7,
-                  0.496,
-                  0.623
-                ],
-                [
-                  16,
-                  0.496,
-                  0.677
-                ],
-                [
-                  123,
-                  0.496,
-                  0.68
-                ]
-              ]
-            ]
-          },
-          "circles": false
-        }
-      },
-      {
-        "id": "W06",
-        "title": "Raise the pitch at a fixed amplitude",
-        "mode": "t2v",
-        "rev": "91130bfe1ae7699c",
-        "fast": "0949826ea3faea33",
-        "case": "scivb_61e18b4103ce3119add20f5af338f0bce277a858",
-        "benchmark": "sci_vbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_61e18b4103ce3119add20f5af338f0bce277a858.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_61e18b4103ce3119add20f5af338f0bce277a858.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "scivb_61e18b4103ce3119add20f5af338f0bce277a858/edit_video.py",
-          "lines": [
-            15,
-            89,
-            92
-          ],
-          "highlight": 92
-        },
-        "comparison": {
-          "frame": 361,
-          "baseline": {
-            "cx": 0.326,
-            "cy": 0.207,
-            "radius_norm": 0.099
-          },
-          "guided": {
-            "cx": 0.326,
-            "cy": 0.346,
-            "radius_norm": 0.099
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.369,
-                  0.346
-                ],
-                [
-                  88,
-                  0.369,
-                  0.346
-                ],
-                [
-                  145,
-                  0.343,
-                  0.277
-                ],
-                [
-                  193,
-                  0.325,
-                  0.242
-                ],
-                [
-                  234,
-                  0.337,
-                  0.216
-                ],
-                [
-                  280,
-                  0.326,
-                  0.204
-                ],
-                [
-                  361,
-                  0.326,
-                  0.207
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.369,
-                  0.346
-                ],
-                [
-                  88,
-                  0.369,
-                  0.346
-                ],
-                [
-                  145,
-                  0.345,
-                  0.346
-                ],
-                [
-                  193,
-                  0.325,
-                  0.346
-                ],
-                [
-                  258,
-                  0.326,
-                  0.346
-                ],
-                [
-                  361,
-                  0.326,
-                  0.346
-                ]
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                18,
-                361
-              ]
-            ],
-            "final": [
-              [
-                18,
-                361
-              ]
-            ]
-          },
-          "circles": false
-        }
-      }
-    ]
-  },
-  {
-    "id": "O",
-    "title": "Optics",
-    "clips": [
-      {
-        "id": "W08",
-        "title": "Trace four beams as they turn at the water surface",
-        "mode": "i2v",
-        "rev": "70165adf876573dd",
-        "fast": "3829e7dfb4cd0f7f",
-        "case": "ple_P20_seed42",
-        "benchmark": "phys_last_exam",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "phys_last_exam/minimax_h3_768p/ple_P20_seed42.mp4",
-          "guided": "phys_last_exam/video_cap_v20_49_astra/ple_P20_seed42/video_cap_final.mp4",
-          "summary": "phys_last_exam/video_cap_v20_49_astra/ple_P20_seed42/summary.json",
-          "width": 1344,
-          "height": 768,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "phys_last_exam/video_cap_v20_49_astra/ple_P20_seed42/summary.json#/post_render_critic/decision/code",
-          "sha256": "ac600349b4363f9f8660d4329ad388732fadec308887a55a4f7ac0c13a6688a3",
-          "lines": [
-            20,
-            177,
-            180
-          ],
-          "highlight": 20
-        },
-        "comparison": {
-          "frame": 118,
-          "circles": false
-        }
-      },
-      {
-        "id": "B03",
-        "title": "Illuminate a draining soap film with white light",
-        "mode": "t2v",
-        "rev": "c2c10161bd61f806",
-        "fast": "1b231b2a3eaf6c02",
-        "case": "vsb_physics_179",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_179.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_179.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_179/edit_video.py",
-          "lines": [
-            38,
-            39,
-            40
-          ],
-          "highlight": 38
-        },
-        "comparison": {
-          "frame": 84,
-          "circles": false
-        }
-      },
-      {
-        "id": "W04",
-        "title": "Dip a clear rod into oil",
-        "mode": "t2v",
-        "rev": "e73e1e1bb97c3cce",
-        "fast": "c01725ff5a4c14f4",
-        "case": "vsb_physics_218",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_218.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_218.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_218/edit_video.py",
-          "lines": [
-            25,
-            75,
-            80
-          ],
-          "highlight": 80
-        },
-        "comparison": {
-          "frame": 74,
-          "baseline": {
-            "cx": 0.498,
-            "cy": 0.65672,
-            "radius_norm": 0.165
-          },
-          "guided": {
-            "cx": 0.5,
-            "cy": 0.65492,
-            "radius_norm": 0.165
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.498,
-                  0.404
-                ],
-                [
-                  26,
-                  0.498,
-                  0.407
-                ],
-                [
-                  42,
-                  0.498,
-                  0.525
-                ],
-                [
-                  62,
-                  0.498,
-                  0.652
-                ],
-                [
-                  123,
-                  0.498,
-                  0.676
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.5,
-                  0.402
-                ],
-                [
-                  26,
-                  0.5,
-                  0.405
-                ],
-                [
-                  42,
-                  0.5,
-                  0.526
-                ],
-                [
-                  62,
-                  0.5,
-                  0.65
-                ],
-                [
-                  123,
-                  0.5,
-                  0.675
-                ]
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                23,
-                123
-              ]
-            ],
-            "final": [
-              [
-                23,
-                123
-              ]
-            ]
-          },
-          "circles": false
-        }
-      },
-      {
-        "id": "W03",
-        "title": "Bend a beam in a negative-index slab",
-        "mode": "t2v",
-        "rev": "159dd608bdfb6771",
-        "fast": "94fa33c3f2844f75",
-        "case": "vsb_physics_182",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_182.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_182.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_182/edit_video.py",
-          "lines": [
-            62,
-            63,
-            167
-          ],
-          "highlight": 62
-        },
-        "comparison": {
-          "frame": 123,
-          "baseline": {
-            "cx": 0.559,
-            "cy": 0.613,
-            "radius_norm": 0.126
-          },
-          "guided": {
-            "cx": 0.558,
-            "cy": 0.349,
-            "radius_norm": 0.127
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.312,
-                  0.482
-                ],
-                [
-                  26,
-                  0.337,
-                  0.49
-                ],
-                [
-                  52,
-                  0.431,
-                  0.543
-                ],
-                [
-                  74,
-                  0.512,
-                  0.587
-                ],
-                [
-                  92,
-                  0.549,
-                  0.604
-                ],
-                [
-                  123,
-                  0.559,
-                  0.613
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.312,
-                  0.48
-                ],
-                [
-                  26,
-                  0.34,
-                  0.464
-                ],
-                [
-                  52,
-                  0.441,
-                  0.412
-                ],
-                [
-                  74,
-                  0.519,
-                  0.374
-                ],
-                [
-                  92,
-                  0.555,
-                  0.349
-                ],
-                [
-                  123,
-                  0.558,
-                  0.349
-                ]
-              ]
-            ]
-          },
-          "circles": false
-        }
-      }
-    ]
-  },
-  {
-    "id": "B",
-    "title": "Electricity and magnetism",
-    "clips": [
-      {
-        "id": "L06",
-        "title": "Compare pure water and salt water",
-        "mode": "t2v",
-        "rev": "49fb47eabd9718e7",
-        "fast": "4a32fbde57b9cc73",
-        "case": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08",
-        "benchmark": "sci_vbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_480345c61c54db1bef58a2fa481acf509f4d9c08.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_480345c61c54db1bef58a2fa481acf509f4d9c08.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08/edit_video.py",
-          "lines": [
-            60,
-            88,
-            158
-          ],
-          "highlight": 158
-        },
-        "comparison": {
-          "frame": 241,
-          "baseline": {
-            "cx": 0.119,
-            "cy": 0.433,
-            "radius_norm": 0.086
-          },
-          "guided": {
-            "cx": 0.119,
-            "cy": 0.433,
-            "radius_norm": 0.086
-          },
-          "circles": true
-        }
-      },
-      {
-        "id": "B06",
-        "title": "Release a magnet and a plain puck on a copper ramp",
-        "mode": "i2v",
-        "rev": "4eb7ba14a51e291d",
-        "fast": "f419c209b4e33d94",
-        "case": "ple_P29_seed45",
-        "benchmark": "phys_last_exam",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "phys_last_exam/minimax_h3_768p/ple_P29_seed45.mp4",
-          "guided": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/video_cap_final.mp4",
-          "summary": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json",
-          "width": 1216,
-          "height": 800,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json#/post_render_critic/decision/code",
-          "sha256": "aa56b5acf1094166c1d63639dbba9c37c5763f97b66664034808e8afbe28f114",
-          "lines": [
-            99,
-            100,
-            144
-          ],
-          "highlight": 144
-        },
-        "comparison": {
-          "frame": 121,
-          "circles": false
-        }
-      },
-      {
-        "id": "B07",
-        "title": "Rub a balloon on hair and release it against a wall",
-        "mode": "t2v",
-        "rev": "1de2bdc39508309f",
-        "fast": "7c810a46130f74f7",
-        "case": "vsb_physics_47",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_47.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_47.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_47/edit_video.py",
-          "sha256": "7ad000567578c16d7810597928c5600c170a5b2f9102c54494f9d293723e05dd",
-          "lines": [
-            207,
-            217,
-            198
-          ],
-          "highlight": 207
-        },
-        "comparison": {
-          "frame": 116,
-          "circles": false
-        }
-      },
-      {
-        "id": "B10",
-        "title": "Bring two magnets near iron filings suspended in water",
-        "mode": "t2v",
-        "rev": "972ed12c5c9ede6b",
-        "fast": "16ef553ec28e125a",
-        "case": "cat2_em_vsb_228",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "collection": "Video CaP Studio",
-          "revision": "showcase640-v1",
-          "baseline": "showcase640_v1_minimax_h3/results/cat2_em_vsb_228/video_cap_final.mp4",
-          "guided": "showcase640_v1_vcap/results/cat2_em_vsb_228/video_cap_final.mp4",
-          "baseline_sha256": "96c64db3538a153105534ede2ccfdcc8796da6882269ed134fe5787df5809f28",
-          "guided_sha256": "394ed89c5c10e00d3c41a019cb51eb3499e2dc91e451aff77103297ef52a1b7f",
-          "draft": "showcase640_v1_vcap/results/cat2_em_vsb_228/draft.mp4",
-          "draft_sha256": "24e8acf1a42088d5dc258b52798d5f5c8db2c6428f132f511d0d92541cc93695",
-          "seed": 7591,
-          "stage1_prompt_sha256": "4183b7223874555f553c338c8cd6f91f5e29fbee9bfbd5ca8d28295f2aa29e52",
-          "width": 640,
-          "height": 352,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "showcase640_v1_vcap/results/cat2_em_vsb_228/edit_video.py",
-          "sha256": "08ea0d6ae98d36125af5c2e2f4090ff83526d99ad2826fd3f6600857dc95acad",
-          "lines": [
-            183,
-            187,
-            208
-          ],
-          "highlight": 187
-        },
-        "comparison": {
-          "frame": 110,
-          "circles": false
-        }
-      },
-      {
-        "id": "L02",
-        "title": "Bring a charged comb near running water",
-        "mode": "t2v",
-        "rev": "a9e7d439f5d7f116",
-        "fast": "c57d10b7fbf91ccb",
-        "case": "vsb_physics_117",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_117.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_117.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_117/edit_video.py",
-          "lines": [
-            133,
-            137,
-            153
-          ],
-          "highlight": 153
-        },
-        "comparison": {
-          "frame": 123,
-          "baseline": {
-            "cx": 0.448,
-            "cy": 0.68,
-            "radius_norm": 0.116
-          },
-          "guided": {
-            "cx": 0.51,
-            "cy": 0.672,
-            "radius_norm": 0.119
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.483,
-                  0.678
-                ],
-                [
-                  32,
-                  0.481,
-                  0.669
-                ],
-                [
-                  62,
-                  0.474,
-                  0.676
-                ],
-                [
-                  97,
-                  0.465,
-                  0.676
-                ],
-                [
-                  123,
-                  0.448,
-                  0.68
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.484,
-                  0.677
-                ],
-                [
-                  40,
-                  0.487,
-                  0.677
-                ],
-                [
-                  80,
-                  0.501,
-                  0.671
-                ],
-                [
-                  123,
-                  0.51,
-                  0.672
-                ]
-              ]
-            ]
-          },
-          "circles": true
-        }
-      }
-    ]
-  },
-  {
-    "id": "M",
-    "title": "Chemistry",
-    "clips": [
-      {
         "id": "M07",
         "title": "Bubble gas through pink fuchsin solution",
         "mode": "t2v",
@@ -4381,7 +2537,7 @@
           "width": 1344,
           "height": 768,
           "frames": 362,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "scivb_6a0e14b2655faeee7128c706760e2b3997722d71/edit_video.py",
@@ -4396,40 +2552,6 @@
         "comparison": {
           "start_frame": 134,
           "frame": 355,
-          "circles": false
-        }
-      },
-      {
-        "id": "M08",
-        "title": "Stir vinegar into warm milk",
-        "mode": "t2v",
-        "rev": "9ace8e58bf6d1bd4",
-        "fast": "69c6a90290b522d9",
-        "case": "scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b",
-        "benchmark": "sci_vbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b/edit_video.py",
-          "sha256": "a963d5968100010d3bcfcd8f6b109f5b1d69080a6e06110f135a7f575cd236db",
-          "lines": [
-            178,
-            191,
-            289
-          ],
-          "highlight": 191
-        },
-        "comparison": {
-          "frame": 351,
           "circles": false
         }
       },
@@ -4450,7 +2572,7 @@
           "width": 1280,
           "height": 704,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vsb_chemistry_113/edit_video.py",
@@ -4483,7 +2605,7 @@
           "width": 1280,
           "height": 704,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "vsb_chemistry_124/edit_video.py",
@@ -4677,6 +2799,686 @@
     ]
   },
   {
+    "id": "W",
+    "title": "Waves and optics",
+    "clips": [
+      {
+        "id": "W09",
+        "title": "Play a low tone through a speaker with a water tube attached",
+        "mode": "t2v",
+        "rev": "e2956c5b1e2d8ba7",
+        "fast": "e4dc1ff44caea8be",
+        "case": "vsb_physics_13",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_13.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_13.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_physics_13/edit_video.py",
+          "sha256": "ed0b957230f89faa1af7bb92df40e59bb0e1e7f1e472e6fbc8c8eb315f9d8a9b",
+          "lines": [
+            113,
+            137,
+            140
+          ],
+          "highlight": 140
+        },
+        "comparison": {
+          "frame": 78,
+          "circles": false
+        }
+      },
+      {
+        "id": "W01",
+        "title": "Hold two flame peaks in place",
+        "mode": "t2v",
+        "rev": "e5ad9cd35c4885dd",
+        "fast": "66acc3ee695298b1",
+        "case": "vsb_physics_14",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_14.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_14.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_physics_14/edit_video.py",
+          "lines": [
+            115,
+            129,
+            142
+          ],
+          "highlight": 115
+        },
+        "comparison": {
+          "frame": 55,
+          "baseline": {
+            "cx": 0.5,
+            "cy": 0.49718,
+            "radius_norm": 0.112
+          },
+          "guided": {
+            "cx": 0.496,
+            "cy": 0.67809,
+            "radius_norm": 0.097
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.5,
+                  0.535
+                ],
+                [
+                  53,
+                  0.5,
+                  0.505
+                ],
+                [
+                  64,
+                  0.5,
+                  0.462
+                ],
+                [
+                  72,
+                  0.5,
+                  0.54
+                ],
+                [
+                  82,
+                  0.5,
+                  0.655
+                ],
+                [
+                  89,
+                  0.5,
+                  0.675
+                ],
+                [
+                  98,
+                  0.5,
+                  0.65
+                ],
+                [
+                  104,
+                  0.5,
+                  0.616
+                ],
+                [
+                  113,
+                  0.5,
+                  0.52
+                ],
+                [
+                  123,
+                  0.5,
+                  0.49
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.496,
+                  0.528
+                ],
+                [
+                  7,
+                  0.496,
+                  0.623
+                ],
+                [
+                  16,
+                  0.496,
+                  0.677
+                ],
+                [
+                  123,
+                  0.496,
+                  0.68
+                ]
+              ]
+            ]
+          },
+          "circles": false
+        }
+      },
+      {
+        "id": "B03",
+        "title": "Illuminate a draining soap film with white light",
+        "mode": "t2v",
+        "rev": "c2c10161bd61f806",
+        "fast": "1b231b2a3eaf6c02",
+        "case": "vsb_physics_179",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_179.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_179.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_physics_179/edit_video.py",
+          "lines": [
+            38,
+            39,
+            40
+          ],
+          "highlight": 38
+        },
+        "comparison": {
+          "frame": 84,
+          "circles": false
+        }
+      },
+      {
+        "id": "W04",
+        "title": "Dip a clear rod into oil",
+        "mode": "t2v",
+        "rev": "e73e1e1bb97c3cce",
+        "fast": "c01725ff5a4c14f4",
+        "case": "vsb_physics_218",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_218.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_218.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_physics_218/edit_video.py",
+          "lines": [
+            25,
+            75,
+            80
+          ],
+          "highlight": 80
+        },
+        "comparison": {
+          "frame": 74,
+          "baseline": {
+            "cx": 0.498,
+            "cy": 0.65672,
+            "radius_norm": 0.165
+          },
+          "guided": {
+            "cx": 0.5,
+            "cy": 0.65492,
+            "radius_norm": 0.165
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.498,
+                  0.404
+                ],
+                [
+                  26,
+                  0.498,
+                  0.407
+                ],
+                [
+                  42,
+                  0.498,
+                  0.525
+                ],
+                [
+                  62,
+                  0.498,
+                  0.652
+                ],
+                [
+                  123,
+                  0.498,
+                  0.676
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.5,
+                  0.402
+                ],
+                [
+                  26,
+                  0.5,
+                  0.405
+                ],
+                [
+                  42,
+                  0.5,
+                  0.526
+                ],
+                [
+                  62,
+                  0.5,
+                  0.65
+                ],
+                [
+                  123,
+                  0.5,
+                  0.675
+                ]
+              ]
+            ]
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                23,
+                123
+              ]
+            ],
+            "final": [
+              [
+                23,
+                123
+              ]
+            ]
+          },
+          "circles": false
+        }
+      },
+      {
+        "id": "W03",
+        "title": "Bend a beam in a negative-index slab",
+        "mode": "t2v",
+        "rev": "159dd608bdfb6771",
+        "fast": "94fa33c3f2844f75",
+        "case": "vsb_physics_182",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_182.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_182.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_physics_182/edit_video.py",
+          "lines": [
+            62,
+            63,
+            167
+          ],
+          "highlight": 62
+        },
+        "comparison": {
+          "frame": 123,
+          "baseline": {
+            "cx": 0.559,
+            "cy": 0.613,
+            "radius_norm": 0.126
+          },
+          "guided": {
+            "cx": 0.558,
+            "cy": 0.349,
+            "radius_norm": 0.127
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.312,
+                  0.482
+                ],
+                [
+                  26,
+                  0.337,
+                  0.49
+                ],
+                [
+                  52,
+                  0.431,
+                  0.543
+                ],
+                [
+                  74,
+                  0.512,
+                  0.587
+                ],
+                [
+                  92,
+                  0.549,
+                  0.604
+                ],
+                [
+                  123,
+                  0.559,
+                  0.613
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.312,
+                  0.48
+                ],
+                [
+                  26,
+                  0.34,
+                  0.464
+                ],
+                [
+                  52,
+                  0.441,
+                  0.412
+                ],
+                [
+                  74,
+                  0.519,
+                  0.374
+                ],
+                [
+                  92,
+                  0.555,
+                  0.349
+                ],
+                [
+                  123,
+                  0.558,
+                  0.349
+                ]
+              ]
+            ]
+          },
+          "circles": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "title": "Electricity and magnetism",
+    "clips": [
+      {
+        "id": "L06",
+        "title": "Compare pure water and salt water",
+        "mode": "t2v",
+        "rev": "49fb47eabd9718e7",
+        "fast": "4a32fbde57b9cc73",
+        "case": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_480345c61c54db1bef58a2fa481acf509f4d9c08.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_480345c61c54db1bef58a2fa481acf509f4d9c08.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24
+        },
+        "program": {
+          "path": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08/edit_video.py",
+          "lines": [
+            60,
+            88,
+            158
+          ],
+          "highlight": 158
+        },
+        "comparison": {
+          "frame": 241,
+          "baseline": {
+            "cx": 0.119,
+            "cy": 0.433,
+            "radius_norm": 0.086
+          },
+          "guided": {
+            "cx": 0.119,
+            "cy": 0.433,
+            "radius_norm": 0.086
+          },
+          "circles": true
+        }
+      },
+      {
+        "id": "B06",
+        "title": "Release a magnet and a plain puck on a copper ramp",
+        "mode": "i2v",
+        "rev": "4eb7ba14a51e291d",
+        "fast": "f419c209b4e33d94",
+        "case": "ple_P29_seed45",
+        "benchmark": "phys_last_exam",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "phys_last_exam/minimax_h3_768p/ple_P29_seed45.mp4",
+          "guided": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/video_cap_final.mp4",
+          "summary": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json",
+          "width": 1216,
+          "height": 800,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json#/post_render_critic/decision/code",
+          "sha256": "aa56b5acf1094166c1d63639dbba9c37c5763f97b66664034808e8afbe28f114",
+          "lines": [
+            99,
+            100,
+            144
+          ],
+          "highlight": 144
+        },
+        "comparison": {
+          "frame": 121,
+          "circles": false
+        }
+      },
+      {
+        "id": "B07",
+        "title": "Rub a balloon on hair and release it against a wall",
+        "mode": "t2v",
+        "rev": "1de2bdc39508309f",
+        "fast": "7c810a46130f74f7",
+        "case": "vsb_physics_47",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_47.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_47.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_physics_47/edit_video.py",
+          "sha256": "7ad000567578c16d7810597928c5600c170a5b2f9102c54494f9d293723e05dd",
+          "lines": [
+            207,
+            217,
+            198
+          ],
+          "highlight": 207
+        },
+        "comparison": {
+          "frame": 116,
+          "circles": false
+        }
+      },
+      {
+        "id": "B10",
+        "title": "Bring two magnets near iron filings suspended in water",
+        "mode": "t2v",
+        "rev": "972ed12c5c9ede6b",
+        "fast": "16ef553ec28e125a",
+        "case": "cat2_em_vsb_228",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "baseline": "showcase640_v1_minimax_h3/results/cat2_em_vsb_228/video_cap_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat2_em_vsb_228/video_cap_final.mp4",
+          "baseline_sha256": "96c64db3538a153105534ede2ccfdcc8796da6882269ed134fe5787df5809f28",
+          "guided_sha256": "394ed89c5c10e00d3c41a019cb51eb3499e2dc91e451aff77103297ef52a1b7f",
+          "draft": "showcase640_v1_vcap/results/cat2_em_vsb_228/draft.mp4",
+          "draft_sha256": "24e8acf1a42088d5dc258b52798d5f5c8db2c6428f132f511d0d92541cc93695",
+          "seed": 7591,
+          "stage1_prompt_sha256": "4183b7223874555f553c338c8cd6f91f5e29fbee9bfbd5ca8d28295f2aa29e52",
+          "width": 640,
+          "height": 352,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "showcase640_v1_vcap/results/cat2_em_vsb_228/edit_video.py",
+          "sha256": "08ea0d6ae98d36125af5c2e2f4090ff83526d99ad2826fd3f6600857dc95acad",
+          "lines": [
+            183,
+            187,
+            208
+          ],
+          "highlight": 187
+        },
+        "comparison": {
+          "frame": 110,
+          "circles": false
+        }
+      },
+      {
+        "id": "L02",
+        "title": "Bring a charged comb near running water",
+        "mode": "t2v",
+        "rev": "a9e7d439f5d7f116",
+        "fast": "c57d10b7fbf91ccb",
+        "case": "vsb_physics_117",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_117.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_117.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_physics_117/edit_video.py",
+          "lines": [
+            133,
+            137,
+            153
+          ],
+          "highlight": 153
+        },
+        "comparison": {
+          "frame": 123,
+          "baseline": {
+            "cx": 0.448,
+            "cy": 0.68,
+            "radius_norm": 0.116
+          },
+          "guided": {
+            "cx": 0.51,
+            "cy": 0.672,
+            "radius_norm": 0.119
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.483,
+                  0.678
+                ],
+                [
+                  32,
+                  0.481,
+                  0.669
+                ],
+                [
+                  62,
+                  0.474,
+                  0.676
+                ],
+                [
+                  97,
+                  0.465,
+                  0.676
+                ],
+                [
+                  123,
+                  0.448,
+                  0.68
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.484,
+                  0.677
+                ],
+                [
+                  40,
+                  0.487,
+                  0.677
+                ],
+                [
+                  80,
+                  0.501,
+                  0.671
+                ],
+                [
+                  123,
+                  0.51,
+                  0.672
+                ]
+              ]
+            ]
+          },
+          "circles": true
+        }
+      }
+    ]
+  },
+  {
     "id": "S",
     "title": "Microscopic dynamics",
     "clips": [
@@ -4697,7 +3499,7 @@
           "width": 1216,
           "height": 800,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "wrb_spatial_geometry_3-b-22/edit_video.py",
@@ -4859,7 +3661,7 @@
           "width": 1216,
           "height": 640,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "wrb_spatial_geometry_3-b-23/edit_video.py",
@@ -4893,7 +3695,7 @@
           "width": 1344,
           "height": 768,
           "frames": 362,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac/edit_video.py",
@@ -4912,7 +3714,7 @@
       },
       {
         "id": "S05",
-        "title": "Show how a carbon\u2013carbon triple bond forms in acetylene",
+        "title": "Show how a carbon–carbon triple bond forms in acetylene",
         "mode": "i2v",
         "rev": "a4917d777aba43de",
         "fast": "f2c337759a63b1d0",
@@ -4935,7 +3737,7 @@
           "width": 1344,
           "height": 736,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "wrb_spatial_geometry_3-b-24/edit_video.py",
@@ -4969,7 +3771,7 @@
           "width": 1312,
           "height": 640,
           "frames": 124,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "wrb_spatial_geometry_3-b-28/edit_video.py",
@@ -4994,7 +3796,7 @@
     "clips": [
       {
         "id": "E15",
-        "title": "Toss a bowl, turn it 180\u00b0, catch it and set it down",
+        "title": "Toss a bowl, turn it 180°, catch it and set it down",
         "mode": "i2v",
         "rev": "fe65ab5f73fc5d74",
         "fast": "7c8b752e42bcb025",
@@ -5009,7 +3811,7 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "rbench__common_manipulation_0027/edit_video.py",
@@ -5056,7 +3858,7 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "hard10-640p-v20.48/results/rbench__common_manipulation_0048/edit_video.py",
@@ -5090,7 +3892,7 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "rbench__common_manipulation_0046/edit_video.py",
@@ -5253,7 +4055,7 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "rbench__common_manipulation_0025/edit_video.py",
@@ -5356,7 +4158,7 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24.0
+          "fps": 24
         },
         "program": {
           "path": "rbench__common_manipulation_0016/edit_video.py",

@@ -162,17 +162,22 @@ to rebuild the comparison from these runs.
 
 The sections describe the task. For a world modeling example, use the physical or chemical
 phenomenon that decides whether the result is correct. An edit that removes a collision belongs
-in dynamics. Changing a dress color belongs in general editing. Use one home per comparison.
-For example, classify a draining soap film by its interference colors under optics, and a
-vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
+in mechanics. Changing a dress color belongs in general editing. Use one home per comparison.
+For example, classify a draining soap film by its interference colors under waves and optics.
+The input format is a separate field.
 The Video generation row is the exception. It opens the first group with five prompt-only cases
-picked from those rows (S03 handprint, W07 vibrating plate, W02 polarizer, M09 milk acidity, D03 dye
-mixing), so each of those rows keeps four. Counterfactual is a row of world modeling.
+(S03 handprint, W07 vibrating plate, W02 polarizer, M09 milk acidity, D03 dye mixing).
+
+World modeling has ten rows of five cases: the two simulator rows, Microscopic dynamics, Mechanics
+(dynamics and solid mechanics together), Waves and optics, Electricity and magnetism, Heat and chemistry,
+Counterfactual, Mathematics and algorithms, and Robotics. There is no fluid row, because the simulator row
+Water and air already shows fluids. A merged row keeps the id of its first half, so `#world-dynamics`,
+`#world-waves` and `#world-thermal` still open.
 
 Keep five Robotics comparisons in order (E15 bowl, E19 dustpan, E07 dough, E02 chair, E13 flowers).
 Keep five examples in Scientific animations and separate the two molecule diagrams with other topics.
 This row still uses the original `#world-simulation` link. The S03 handprint is in Video generation.
-Give each other comparison row four to six
+Give each other comparison row five
 distinct cases whose differences are easy to see at playback speed. Check both results against the prompt,
 the original input for an edit, and the benchmark reference or scores when available.
 The playable worlds in `acts` have their own controls and are counted separately.
