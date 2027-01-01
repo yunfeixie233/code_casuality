@@ -1688,16 +1688,16 @@
       fit();
     }
 
-    // On wide screens the keys, the rules and the draft are one column, as tall as the film beside it with its
-    // name: the draft takes the height the keys and the rules of this case leave, and is as wide as that allows.
+    // On wide screens the keys, the rules and the draft are one column, aligned top-to-bottom with the painted
+    // film beside it: the draft takes the height the keys and the rules of this case leave, and is as wide as that allows.
     function fit() {
       if (!fixed) return;
       const px = (node, side) => parseFloat(getComputedStyle(node)[side]);
       const card = px(law, "paddingTop") + lawTitle.offsetHeight + px(lawCode, "marginTop") + lawCode.offsetHeight + px(law, "paddingBottom");
-      const above = keys.offsetHeight + px(keys, "marginBottom") + rules.offsetHeight + px(flow, "marginTop") + card +
+      const above = px(keys, "marginTop") + keys.offsetHeight + px(keys, "marginBottom") + rules.offsetHeight + px(flow, "marginTop") + card +
         px(label, "marginTop") + label.offsetHeight + px(tile, "marginTop");
       const room = px(painted, "marginTop") + painted.offsetHeight - above;
-      duo.style.setProperty("--draft", `${Math.floor(Math.max(160, Math.min(draft.node.clientWidth, room * 1280 / 768)))}px`);
+      duo.style.setProperty("--draft", `${Math.floor(Math.max(120, Math.min(draft.node.clientWidth, room * 1280 / 768)))}px`);
     }
     // The stage keeps the height of its tallest case, so changing case does not move the page under it.
     function reserve() {

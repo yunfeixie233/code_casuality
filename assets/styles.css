@@ -754,13 +754,14 @@ a.map-part::after{content:"";position:absolute;inset:-7px -8px -4px}
      right the film under its name. Rows: the keys, the rules' name, the rules, the draft's name, the draft, the captions.
      The film runs from under its name to the foot of the draft (app.js gives the draft the width that fits, --draft). */
   .duo.acts .duo-trio{grid-template-columns:max(300px,36cqw) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto}
-  .duo.acts .duo-top{grid-column:1;grid-row:1;margin-bottom:16px}
+  .duo.acts .duo-top{grid-column:1;grid-row:1;margin-top:calc(var(--fs-3) * 1.25 + 10px);margin-bottom:12px}
   .duo.acts .duo-prompt{flex:1}
-  .duo.acts .ask-text{font-size:var(--fs-3)}
+  .duo.acts .ask.bubble{padding:10px 14px 12px}
+  .duo.acts .ask-text{margin-top:2px;font-size:var(--fs-2)}
   .duo.acts .agent{grid-column:1;grid-row:2/4}
   .duo.acts .agent-flow{display:grid;grid-row:2}
   .duo.acts .draft{grid-column:1;grid-row:4/7}
-  .duo.acts .draft .duo-name{margin-top:16px}
+  .duo.acts .draft .duo-name{margin-top:12px}
   .duo.acts .draft .tile{width:var(--draft,100%);justify-self:center}
   .duo.acts .ours{grid-column:2;grid-row:1/7}
   .duo.acts .ours>*{grid-column:1}
@@ -781,7 +782,7 @@ a.map-part::after{content:"";position:absolute;inset:-7px -8px -4px}
 .duo.acts .duo-side video,.acts-cases .case-pic video{object-position:50% 50%}
 .duo-side.draft .duo-name b{color:inherit}
 a.btn{text-decoration:none}
-.acts-cases .case-list{grid-template-columns:repeat(6,minmax(0,200px))}
+.acts-cases .case-list{grid-template-columns:repeat(5,minmax(0,232px))}
 .acts-cases .case-text b{font-size:var(--fs-2)}
 
 /* the six teaser videos: one selector for the teaser, shaped like a switch. Each of the three tasks is a
