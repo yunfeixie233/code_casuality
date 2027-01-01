@@ -6,9 +6,13 @@ served.
 It is worked on in the `gh-pages` branch of `yunfeixie233/code_as_casuality`, which GitHub also serves at
 https://yunfeixie233.github.io/code_as_casuality/. The address above is served from the `main` branch of
 `code-as-causality/code-as-causality.github.io`, which holds the same files without this repository's history.
-After pushing `gh-pages`, run `sh tools/publish.sh` to bring that address up to date. Every path in the page is
-relative, so the same files serve both addresses; the page's canonical address and its share picture name the
-first one.
+Every path in the page is relative, so the same files serve both addresses. A script at the top of `index.html`
+and of `pusht2/index.html` sends a visit at the old address on to the same place at the new one, and drops the
+service worker and the saved walkthroughs the old address kept in that browser.
+
+A push to `gh-pages` reaches the new address by itself: a service on the project's machine (`site-sync` under
+supervisor, log in `/var/log/portal/site-sync.log`) looks at `gh-pages` once a minute and publishes it when it
+has moved. `sh tools/publish.sh` does the same by hand, for when that machine is off.
 
 ## Layout
 

@@ -2,6 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* The site moved to code-as-causality.github.io. A visit to the old address goes to the same place there, and
+   what the old address kept in this browser (its service worker and the walkthroughs it saved) is dropped. */
+if (location.hostname === "yunfeixie233.github.io") {
+  window.MOVED = true;
+  document.documentElement.style.visibility = "hidden";
+  var moved = "https://code-as-causality.github.io" + location.pathname.replace(/^\/code_as_casuality/, "") + location.search + location.hash;
+  var leave = function () { location.replace(moved); };
+  try {
+    Promise.all([
+      caches.keys().then(function (keys) { return Promise.all(keys.filter(function (key) { return key.indexOf("causality-/code_as_casuality/") === 0; }).map(function (key) { return caches.delete(key); })); }),
+      navigator.serviceWorker.getRegistrations().then(function (all) { return Promise.all(all.filter(function (one) { return one.scope.indexOf("/code_as_casuality/") > 0; }).map(function (one) { return one.unregister(); })); })
+    ]).then(leave, leave);
+  } catch (error) { leave(); }
+  setTimeout(leave, 700);
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code as Causality: Language Model Programs for Better Video Diffusion and World Modeling</title>
 <meta name="description" content="A coding agent writes a program for what happens in the scene. A video model turns it into realistic video.">
@@ -13,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=165">
+<link rel="stylesheet" href="assets/styles.css?v=166">
 </head>
 <body>
 
@@ -107,7 +124,7 @@
   <button id="filmClose" class="film-btn film-x" type="button" aria-label="Close" autofocus><svg viewBox="0 0 16 16"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
 </dialog>
 
-<script src="data/site.js?v=165"></script>
-<script src="assets/app.js?v=165" defer></script>
+<script src="data/site.js?v=166"></script>
+<script src="assets/app.js?v=166" defer></script>
 </body>
 </html>

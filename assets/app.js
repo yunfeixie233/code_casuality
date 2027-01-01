@@ -52,7 +52,8 @@
     return out;
   }
 
-  if ("serviceWorker" in navigator && window.caches) {
+  // At the old address the page is on its way to the new one (index.html), and keeps nothing there.
+  if ("serviceWorker" in navigator && window.caches && !window.MOVED) {
     navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(() => {});
   }
 
