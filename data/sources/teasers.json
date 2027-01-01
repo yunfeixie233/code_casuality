@@ -42,7 +42,7 @@
   },
   {
     "id": "N",
-    "title": "Impossible events",
+    "title": "Counterfactual",
     "clips": [
       {
         "id": "N01",
@@ -452,7 +452,7 @@
   },
   {
     "id": "S",
-    "title": "Molecules and heat flow",
+    "title": "Scientific animations",
     "clips": [
       {
         "id": "M01",
@@ -462,11 +462,32 @@
         "fast": "ce15aa86c3b08c74"
       },
       {
+        "id": "S04",
+        "title": "Make the second domino ten times as heavy",
+        "mode": "v2v",
+        "rev": "614410139a0ccc60",
+        "fast": "0aff2551b5d2e44f"
+      },
+      {
         "id": "T15",
         "title": "Compare heat flow through rock wool, steel and wood",
         "mode": "t2v",
         "rev": "39079f876d6c2ec3",
         "fast": "172e9c8705058e98"
+      },
+      {
+        "id": "S05",
+        "title": "Show how a carbon\u2013carbon triple bond forms in acetylene",
+        "mode": "i2v",
+        "rev": "a4917d777aba43de",
+        "fast": "f2c337759a63b1d0"
+      },
+      {
+        "id": "S06",
+        "title": "Drop a ball that keeps 70% of its impact speed after each bounce",
+        "mode": "i2v",
+        "rev": "d8ccdef4a853b6c6",
+        "fast": "b505feb8402fcaff"
       }
     ]
   },
@@ -475,11 +496,25 @@
     "title": "Robotics",
     "clips": [
       {
-        "id": "E13",
-        "title": "Put the pink flowers in the vase",
+        "id": "E15",
+        "title": "Toss a bowl, turn it 180\u00b0, catch it and set it down",
         "mode": "i2v",
-        "rev": "5217daefa22d903d",
-        "fast": "09c5c8154dc335e4"
+        "rev": "fe65ab5f73fc5d74",
+        "fast": "7c8b752e42bcb025"
+      },
+      {
+        "id": "E14",
+        "title": "Open the upper door of the storage box",
+        "mode": "i2v",
+        "rev": "5de65a222be223a9",
+        "fast": "4140956234abc48a"
+      },
+      {
+        "id": "E07",
+        "title": "Roll dough with two grippers",
+        "mode": "i2v",
+        "rev": "fd1d1e3bd2b908e6",
+        "fast": "20e35790db59cde4"
       },
       {
         "id": "E02",
@@ -489,11 +524,11 @@
         "fast": "9e1f5a97d2e5ff00"
       },
       {
-        "id": "E07",
-        "title": "Roll dough with two grippers",
+        "id": "E13",
+        "title": "Put the pink flowers in the vase",
         "mode": "i2v",
-        "rev": "fd1d1e3bd2b908e6",
-        "fast": "20e35790db59cde4"
+        "rev": "5217daefa22d903d",
+        "fast": "09c5c8154dc335e4"
       }
     ]
   }

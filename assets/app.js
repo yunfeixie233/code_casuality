@@ -716,6 +716,14 @@
         fade(S("circle", { cx: x1, cy: y, r: 5, class: `pf-node ${role}` }), delay + .75),
         cross(x1, y + 5, to.y, role, delay + .8), word(x1, way, say.decode, role, delay + .95)];
     };
+    // The prompt a denoising runs under goes into that run: a plate on the run's own side of the latent line,
+    // and a short arrow from it into the line, ahead of the first step. `up` is the side: over the line or under it.
+    const prompted = (x, y, up, [kind, words], delay = 0) => {
+      const h = 38, top = up ? y - 30 - h : y + 30, stem = x + 22;
+      return [fade(plate(x, top, h, 10, "pf-said", [[kind, 15, "kind"], [words, 30, "said"]]), delay),
+        draw(line(`M${stem} ${up ? top + h : top}V${up ? y - 11 : y + 11}`, "keep"), delay + .2, .25),
+        fade(head(stem, up ? y - 3 : y + 3, up ? "down" : "up", "keep"), delay + .4)];
+    };
     const steps = M.steps.map(() => S("g", { class: "pf-s" }));
     const put = (i, ...marks) => steps[i].append(...marks.flat(Infinity).filter(Boolean));
     let H, way;
@@ -796,19 +804,22 @@
         along(code.x + code.w, draft.x, pix, "code", .5),
         fade(tile(draft, [[last(2)]], "code"), .7), fade(name(draft.x, under, 2), .8));
       // 4. Latent: the draft is encoded, noise is added all over it, and the frozen model denoises it under a prompt.
+      // The prompt is where it acts: it goes into the denoising, and the picture that comes out carries no label.
       put(3, cross(cx(draft), draft.y, noised.y + noised.h, "code"), word(cx(draft), way, say.encode, "code", .3),
         fade(tile(noised, [[last(2)], ["cut/noise.png", .8]]), .5),
         say.noise.map((words, i) => fade(text(noised.x - 12, lat - 4 + i * 17, words, "pf-role code halo", "end"), .7)),
-        paint(from, one, "flow", .9, apart), fade(text(W, lat - apart - 14, say.again, "pf-role flow", "end"), 1.2),
-        fade(tile(one, [[last(3)]], "flow"), 1.9), fade(chip(one, M.steps[3].say[1], "said"), 2), fade(name(one.x, under, 3), 1.9));
+        prompted(from + 6, lat + apart, false, M.steps[3].say, .8),
+        paint(from, one, "flow", 1.1, apart), fade(text(W, lat - apart - 14, say.again, "pf-role flow", "end"), 1.4),
+        fade(tile(one, [[last(3)]], "flow"), 2.1), fade(name(one.x, under, 3), 2.1));
       // 5. Pixel: SAM 3's track of the object in the painting, which is held against the rules' state. Its name
       // goes to the right end of the picture it is drawn on, beside the name of the painting.
       const tracked = fade(S("g", { transform: `translate(${one.x + 92} 0)` }, name(0, under, 4, M.steps[4].by)), .2);
       fits.push(() => tracked.setAttribute("transform", `translate(${Math.round(one.x + one.w - tracked.getBBox().width)} 0)`));
       put(4, draw(S("path", { d: trace(one), class: "pf-seen", pathLength: 1 }), .1, .9), tracked);
-      // 6. Another prompt: the same noised draft is denoised again, a run of its own, and decoded again.
-      put(5, paint(from, two, "flow", 0, -apart), fade(tile(two, [[last(5)]], "flow"), 1.1),
-        fade(chip(two, M.steps[5].say[1], "said"), 1.1), fade(name(two.x, under, 5), 1));
+      // 6. Another prompt: the same noised draft is denoised again, a run of its own, and decoded again. The new
+      // prompt goes into that run from the other side of the line.
+      put(5, prompted(from + 6, lat - apart, true, M.steps[5].say), paint(from, two, "flow", .3, -apart),
+        fade(tile(two, [[last(5)]], "flow"), 1.4), fade(name(two.x, under, 5), 1.3));
     }
     const svg = S("svg", { class: "pf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": M.lede },
       S("path", { d: `M52 ${lat}H${W}M52 ${pix}H${W}`, class: "pf-guide" }),
@@ -859,11 +870,9 @@
     const flow = el("ol", { class: M.steps[0].view === "draft" ? "mf-flow lead" : "mf-flow" }, ...steps, ...loop);
     const again = el("button", { class: "btn mf-again", type: "button", text: "Play again", hidden: "" });
     fig.style.setProperty("--ar", `${size.w}/${size.h}`);
-    // Where the page is wide the round is a diagram with a caption under it, and the list above is put away.
+    // Where the page is wide the round is a diagram, and the list above is put away.
     const art = diagram(M, size, outlines[M.id]);
-    const notes = M.steps.map((step, i) => el("li", {}, el("i", { "aria-hidden": "true", text: String(i + 1) }), el("span", { text: step.note })));
-    fig.append(el("p", { class: "mf-lede", text: M.lede }), el("div", { class: "mf-top" }, ask, again), flow, art.svg,
-      el("ol", { class: "pf-cap" }, ...notes));
+    fig.append(...(M.lede ? [el("p", { class: "mf-lede", text: M.lede })] : []), el("div", { class: "mf-top" }, ask, again), flow, art.svg);
     // The diagram's pictures load when the figure is near the screen, and only if the diagram is what shows.
     let near = false;
     const wake = () => {
@@ -878,7 +887,7 @@
     // One step at a time, each when the one before it has had its say.
     const WAIT = [1700, 1500, 2400, 2500, 1900];
     let timers = [];
-    const parts = [...steps, ...loop, ...art.steps, ...notes];
+    const parts = [...steps, ...loop, ...art.steps];
     const all = () => { parts.forEach(node => node.classList.add("on")); steps.forEach(node => node.classList.add("past")); };
     function play() {
       timers.forEach(clearTimeout);
@@ -888,7 +897,7 @@
       void fig.offsetWidth;
       let t = 120;
       steps.forEach((node, i) => {
-        timers.push(setTimeout(() => { [node, art.steps[i], notes[i]].forEach(part => part.classList.add("on")); if (i) steps[i - 1].classList.add("past"); }, t));
+        timers.push(setTimeout(() => { [node, art.steps[i]].forEach(part => part.classList.add("on")); if (i) steps[i - 1].classList.add("past"); }, t));
         t += WAIT[i % WAIT.length];
       });
       loop.forEach(node => timers.push(setTimeout(() => node.classList.add("on"), t - 700)));
@@ -1784,7 +1793,7 @@
   const reveals = new WeakMap();
   const groupName = group => group.short || group.title.join(" ");
   const lines = texts => texts.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })]);
-  function apps(cuts, records) {
+  function apps(cuts, records, outlines) {
     const A = SITE.apps;
     const isSim = row => SITE.simulations.includes(row);
     function build(row, host) {
@@ -1851,10 +1860,17 @@
         ...(lede ? [el("p", { class: "lede", text: lede })] : []),
         list);
     }
-    const sections = A.groups.map(group => el("section", { class: "world wrap", id: group.id },
-      el("h2", { class: "group-head" }, ...lines(group.title)),
-      ...(group.lede ? [el("p", { class: "lede", text: group.lede })] : []),
-      ...group.parts.map(item => part(item, item.title || groupName(group)))));
+    // A group that names a pipeline has that figure between its lede and its examples.
+    const figures = [];
+    const sections = A.groups.map(group => {
+      const fig = group.pipeline && el("div", { class: "mf-fig", id: group.pipeline });
+      if (fig) figures.push([fig, SITE[group.pipeline]]);
+      return el("section", { class: "world wrap", id: group.id },
+        el("h2", { class: "group-head" }, ...lines(group.title)),
+        ...(group.lede ? [el("p", { class: "lede" }, ...lines([group.lede].flat()))] : []),
+        ...(fig ? [fig] : []),
+        ...group.parts.map(item => part(item, item.title || groupName(group))));
+    });
 
     // The overview: the three groups side by side, so the whole range is in sight before the examples begin.
     // A part with several rows has a tile for each row, which goes through the cases of that row. A part with
@@ -1905,6 +1921,8 @@
     const lede = A.lede.replace("{cases}", count(tiles));
     $("#parts").append(el("section", { class: "apps wrap", id: "apps" },
       el("h2", { class: "hl-head", text: A.title }), el("p", { class: "lede", text: lede }), map), ...sections);
+    // A figure is drawn once it is on the page.
+    figures.forEach(([fig, M]) => pipeline(fig, M, outlines, cuts));
 
     // One tile at a time plays the result of its case, and the light moves on to another tile. The tile under
     // the pointer keeps it. Where motion is not wanted, the tiles stay as they are.
@@ -2229,7 +2247,7 @@
   // floating button that names the section in view and opens the same list.
   function sidebar() {
     // A part of the page, then its rows. A row's third entry names the part it belongs to.
-    const items = [["how", "Pipeline"], ["why", "Method"], ["rules", "Heuristic pipeline"], ["benchmarks", "Benchmarks"], ["apps", "Applications"],
+    const items = [["how", "Pipeline"], ["why", "Method"], ["benchmarks", "Benchmarks"], ["apps", "Applications"],
       ...SITE.apps.groups.flatMap(group => [[group.id, groupName(group)], ...group.parts.flatMap(part => [
         ...(part.title ? [[part.id, part.title]] : []),
         // A part with one row is that row.
@@ -2358,10 +2376,8 @@
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
       pipeline($("#method"), SITE.method, outlines, cuts);
-      pipeline($("#rulesFig"), SITE.rules, outlines, cuts);
-      $("#rulesTitle").replaceChildren(...lines(SITE.rules.title));
       bench();
-      apps(cuts, records);
+      apps(cuts, records, outlines);
       wall(cuts, records);
       sidebar();
       follow();

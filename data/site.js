@@ -4,7 +4,7 @@ window.SITE = {
   // the frozen model's score, the score with the method, the top of the scale, and an optional unit suffix.
   // The key under the radar takes the two names from NAMES, NOTES and AUTHOR in assets/app.js.
   bench: {
-    title: "Consistent gains across eight benchmarks",
+    title: "Consistent gains across nine benchmarks",
     rows: [
       ["World Models’ Last Exam", 58.37, 70.54, 100],
       ["VBVR-Pro", 73.68, 85.77, 100],
@@ -14,6 +14,7 @@ window.SITE = {
       ["Sci-VBench (SCC)", 2.702, 3.156, 5],
       ["RBench (Task Comp.)", 41.5, 51.5, 100],
       ["CoW-Bench", 81.43, 87.14, 100],
+      ["Physics-IQ Verified", 49.81, 53.52, 100],
     ],
   },
   // The teaser: three tasks, up to three cases each, and the same four steps for all of them. A case names what its
@@ -57,7 +58,7 @@ window.SITE = {
           steps: [["Fill in the tabletop behind the ball.", "plate=p1*(1.-mix[...,None])+p0*mix[...,None]"], ["Move the remaining ball along the table.", "x+=vx*h"], ["Set its height above the surface.", "y=ground-height"]] },
         // A simulation task (`simulations` below), under its id there. Its run is two tanks, one above the other,
         // so its clips sit between two bands of their own background to fill the stage.
-        { id: "F01", chip: "Flushing", name: "Flush two tanks with the outlet on opposite sides",
+        { id: "F01", chip: "Fluid", name: "Flush two tanks with the outlet on opposite sides",
           ask: "Move the outlet and compare how fast fresh water replaces old water.",
           input: "the model’s first take",
           tags: ["Fresh water enters at the outlets", "SAM 3 tracks the water and the arrows", "The program’s draft", "Rendered by the same model"],
@@ -100,13 +101,12 @@ window.SITE = {
       ] },
       { id: "world", title: ["World", "modeling"], parts: [
         { id: "simulation", title: "Simulation", rows: ["water-air", "particles-mechanics-heat", "simulation"],
-          lede: "Where a numerical solver can compute what should happen, its result comes first and MiniMax-H3 starts from its first frame. Code as Causality edits the video MiniMax-H3 generates." },
-        { id: "phenomena", title: "Physical phenomena", rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning"] },
-        { id: "robotics", title: "Robotics", rows: ["manipulation"] }
+          lede: "In the first two rows, MiniMax-H3 starts from the first frame of a numerical simulation. Code as Causality edits the generated video. The last row compares scientific animations, with reference replays in the domino and ball walkthroughs." },
+        { id: "phenomena", title: "Physical phenomena", rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning", "manipulation"] }
       ] },
       // An interactive world model with action control: the worlds that take keys.
       { id: "action", title: ["Heuristic", "world model"],
-        lede: "Worlds you steer with keys. Rules written in code answer each key, and the video model paints what they draw.",
+        lede: ["Rules keep the world consistent.", "The video model makes it look real."], pipeline: "rules",
         parts: [
           { id: "action-rows", rows: ["actions"] }
         ] }
@@ -162,19 +162,14 @@ window.SITE = {
     code: "final=render(math.pi)",
     steps: [
       { view: "first", name: "Initial video", by: "video model",
-        note: "The frozen video model denoises random noise in latent space and decodes the result: its first take. Or start from your own video.",
         text: "We start with a clip from the video model, or your own video for editing. Here, the room looks real, but the chair stops turning halfway." },
       { view: "track", name: "Track objects", by: "SAM 3",
-        note: "SAM 3 tracks the objects the agent names.",
         text: "The agent spots the key objects in the scene, and SAM 3 outlines and tracks each one across every frame so code can control them." },
       { view: "draft", name: "Write code", by: "coding agent",
-        note: "The agent writes a short Python program that moves the tracked pixels into a rough draft.",
         text: "The agent writes a short Python program to move the tracked pixels, turning the chair a full 180° and creating a rough draft video." },
       { view: "noise", name: "Redraw", by: "video model",
-        note: "The draft is encoded and noise is added only where it changed. The frozen video model denoises that area, and the result is decoded into the final video.",
         text: "We add noise only where the draft changed. The video model redraws that area for natural lighting and leaves the rest of the room untouched." },
       { view: "check", name: "Review", by: "coding agent",
-        note: "The agent compares the three clips, then accepts the result or runs one more round.",
         text: "The agent compares the initial, draft, and final clips. It either accepts the result or tries one more round to adjust the code or rendering." }
     ],
     triplet: ["initial", "draft", "final"],
@@ -187,32 +182,26 @@ window.SITE = {
   // The same figure for a world that takes keys. The program is the world's rules, written once; the keys go to
   // the rules, the rules draw a draft, and the video model paints it under a prompt. `shots` are the pictures of
   // a step, the second fading in over the first: a cut of the case (media/cut/<id>-...), or a file under media/.
-  // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt. `note` and
-  // `marks` are for the diagram, as in the method: `axis` names its two lanes, `encode` and `decode` the
-  // arrows that go from one lane to the other, and `denoise` what the frozen model does along the latent lane.
+  // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt. In the
+  // diagram a step's `say` is not on the picture: it is a plate beside the latent line, with an arrow into the
+  // denoising that runs under it. `marks` are for the diagram, as in the method: `axis` names its two lanes,
+  // `encode` and `decode` the arrows that go from one lane to the other, and `denoise` what the frozen model
+  // does along the latent lane.
   rules: {
     id: "drive", kind: "Scripted keys", ask: "Gas, right turn, brake for the red light, left turn",
-    title: ["Rules keep the world consistent.", "The video model makes it look real."],
-    lede: "How the same workflow becomes a heuristic world model you steer with keys.",
     sig: "function step(s, act) {", code: "car.v = Math.max(0, car.v + pull * DT);",
     steps: [
       { view: "draft", name: "Write the rules", by: "coding agent", shots: ["draft.jpg"],
-        note: "A coding agent writes the rules once: how the car moves, when the light changes.",
         text: "A coding agent writes the rules once, in code: how the car moves, when the light changes." },
       { view: "keys", name: "Press a key", by: "you", shots: ["draft.jpg"], chip: "W: gas",
-        note: "Each key goes straight to the code, with no language model in between.",
         text: "Each key goes straight to the code, so the world answers at once." },
       { view: "shot", name: "Draw the draft", by: "rules", shots: ["draft.jpg"],
-        note: "The rules keep the state, draw every frame as a simple draft, and mark each object in it.",
         text: "The code tracks the car and the light, draws each frame as a simple draft, and marks where each object is." },
       { view: "shot", name: "Paint", by: "video model", shots: ["draft.jpg", "final.jpg"], say: ["Prompt", "A quiet town in late sun"],
-        note: "The draft is encoded and noised, with less noise on the marked objects so they stay in place. The frozen video model denoises it under a prompt, and the result is decoded.",
         text: "The video model turns the draft into a street that looks real. The marked objects get less noise, so they stay where the rules put them." },
       { view: "track", name: "Track", by: "SAM 3", shots: ["final.jpg"],
-        note: "SAM 3 tracks the car in the painted video, to check it against the rules’ state.",
         text: "SAM 3 tracks the car in the painted video. Its overlap with the rules’ mark says how much of the state the painting kept." },
       { view: "shot", name: "Change the prompt", by: "video model", shots: ["final.jpg", "world/drive-town/swept.jpg"], say: ["New prompt", "A neon boulevard at midnight"],
-        note: "A new prompt gives a new look, with the same rules and the same keys.",
         text: "A new prompt, a new look. The rules and the keys stay the same." }
     ],
     marks: { axis: ["latent", "pixel"], encode: "encode", denoise: "denoise", decode: "decode", state: "state, every frame", act: "act", noise: ["add noise over", "the whole draft"], again: "frozen video model paints" }
@@ -248,7 +237,7 @@ window.SITE = {
       ]
     },
     {
-      id: "sim", title: "Impossible events",
+      id: "sim", title: "Counterfactual",
       clips: [
         { id: "N01", chip: "Bicycle", ask: "Make a bicycle pedal itself",
           law: ["Keep the two pedals half a turn apart.", "near,far=O+vec,O-vec"],
@@ -499,33 +488,56 @@ window.SITE = {
       ]
     },
     {
-      id: "simulation", title: "Molecules and heat flow",
+      id: "simulation", title: "Scientific animations",
       clips: [
         { id: "M01", chip: "Methane", ask: "Build a methane molecule",
+          baselineNote: "Original image-to-video prompt",
           law: ["Fold the flat bonds into a tetrahedron.", "dirs = planar*(1.0-fold)+tetra*fold"],
           base: "The outer atoms turn into nitrogen, labeled N, and acquire extra bonds.",
           ours: "Four hydrogens, labeled H, each bond to the same carbon." },
+        { id: "S04", edit: true, chip: "Heavy domino", ask: "Make the second domino ten times as heavy",
+          baselineNote: "Original editing prompt",
+          law: ["Give the second domino ten times the mass.", "mass=np.array([1.,10.])"],
+          base: "Only three dominoes appear, and all three topple.",
+          ours: "The first domino leans against the second. The last three stay upright." },
         { id: "T15", chip: "Heat flow", ask: "Compare heat flow through rock wool, steel and wood",
           law: ["Advance each column at its own speed.", "origin = first_tip - speeds[p]*t"],
           base: "All three sets of arrows rise at nearly the same speed.",
-          ours: "The arrows rise fastest over steel, slower over wood and slowest over rock wool." }
+          ours: "The arrows rise fastest over steel, slower over wood and slowest over rock wool." },
+        { id: "S05", chip: "Acetylene", ask: "Show how a carbon–carbon triple bond forms in acetylene",
+          baselineNote: "Original image-to-video prompt",
+          law: ["Form the second π bond between the carbons.", "pi2=ease(t,91,108)"],
+          base: "The orbitals rotate, but the two carbons never join.",
+          ours: "Two carbons join in a straight line with a hydrogen at each end." },
+        { id: "S06", chip: "Ball rebounds", ask: "Drop a ball that keeps 70% of its impact speed after each bounce",
+          law: ["Keep 70% of the impact speed at each bounce.", "launch *= e"],
+          base: "The first bounce sends the ball above its starting height.",
+          ours: "The ball rebounds to about half its starting height, then bounces lower each time." }
       ]
     },
     {
       id: "manipulation", title: "Robotics",
       clips: [
-        { id: "E13", chip: "Grasp and release", ask: "Put the pink flowers in the vase",
-          law: ["Release the stems in the vase.", "release=ease(96,104,t)"],
-          base: "The robot still grips the stems when the clip ends.",
-          ours: "The fingers open and the hand moves away. The flowers stay in the vase." },
+        { id: "E15", chip: "Toss and catch", ask: "Toss a bowl, turn it 180°, catch it and set it down",
+          law: ["Turn halfway before the catch.", "theta=math.pi*u"],
+          base: "The bowl tips nearly vertical and most of it leaves the frame.",
+          ours: "The bowl stays level as the orange tab turns from right to left." },
+        { id: "E14", chip: "Hinged door", ask: "Open the upper door of the storage box",
+          law: ["Swing the door open.", "angle=math.radians(96.)*p"],
+          base: "The whole door comes off in the gripper.",
+          ours: "The door pivots on its right hinge and stays open when the gripper lets go." },
+        { id: "E07", chip: "Dual grippers", ask: "Roll dough with two grippers",
+          law: ["Measure the span of the rolling pin.", "length=np.hypot(r-l,d-b)"],
+          base: "A T-shaped roller turns into a straight pin during the handoff.",
+          ours: "The straight pin keeps its shape as both grippers roll the dough." },
         { id: "E02", chip: "Half turn", ask: "Turn the chair 180 degrees",
           law: ["Finish the turn at 180 degrees.", "final=render(math.pi)"],
           base: "The robot stops partway through the turn, with the seat facing the camera.",
           ours: "The chair turns through 180 degrees and faces the robot." },
-        { id: "E07", chip: "Dual grippers", ask: "Roll dough with two grippers",
-          law: ["Measure the span of the rolling pin.", "length=np.hypot(r-l,d-b)"],
-          base: "A T-shaped roller turns into a straight pin during the handoff.",
-          ours: "The straight pin keeps its shape as both grippers roll the dough." }
+        { id: "E13", chip: "Grasp and release", ask: "Put the pink flowers in the vase",
+          law: ["Release the stems in the vase.", "release=ease(96,104,t)"],
+          base: "The robot still grips the stems when the clip ends.",
+          ours: "The fingers open and the hand moves away. The flowers stay in the vase." }
       ]
     }
   ],
@@ -619,9 +631,14 @@ window.SITE = {
     ["D04", "Add water to aluminum and iodine powder"],
     ["M03", "Shake a yellow indicator solution"],
     ["M01", "Build a methane molecule"],
+    ["S04", "Make the second domino ten times as heavy"],
     ["T15", "Compare heat flow through rock wool, steel and wood"],
-    ["E13", "Put the pink flowers in the vase"],
+    ["S05", "Show how a carbon–carbon triple bond forms in acetylene"],
+    ["S06", "Drop a ball that keeps 70% of its impact speed after each bounce"],
+    ["E15", "Toss a bowl, turn it 180\u00b0, catch it and set it down"],
+    ["E14", "Open the upper door of the storage box"],
+    ["E07", "Roll dough with two grippers"],
     ["E02", "Turn the chair 180 degrees"],
-    ["E07", "Roll dough with two grippers"]
+    ["E13", "Put the pink flowers in the vase"]
   ]
 };

@@ -331,7 +331,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 /* From there up it is a diagram, drawn 1200 wide and scaled to the column. Its two dashed lines are lanes: latent
    above, pixel below, and a box is centred on the line of the space it is in. Grey is the model's first pass,
    green what the code made, blue the model painting again. */
-.pf,.pf-cap{display:none}
+.pf{display:none}
 .pf{--keep:#8d95a3;--code:#0a8049;--flow:var(--blue);width:100%;height:auto;margin-top:22px;overflow:visible}
 /* Its type is the page's: the names of the two lanes and the prompt in --fs-3, every other word in --fs-2 (a name
    or a role in bold), code in --fs-code, and --fs-1 only on the pictures and in the numbered dots. */
@@ -372,9 +372,11 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-ask rect{fill:var(--fill)}
 .pf-ask .kind{font-weight:600}
 .pf-ask .ask{font:italic 600 var(--fs-3) var(--display);letter-spacing:-.012em}
+.pf-said rect{fill:var(--fill)}
+.pf .pf-said .kind{font:600 var(--fs-1) var(--text);fill:var(--ink2)}
+.pf .pf-said .said{font:italic 600 var(--fs-2) var(--text);letter-spacing:-.01em}
 .pf-chip rect{fill:rgba(255,255,255,.94)}
 .pf-chip .mono{font:500 var(--fs-1) var(--mono)}
-.pf-chip .said{font:italic 600 var(--fs-1) var(--text);letter-spacing:-.01em}
 .pf-card>rect{fill:var(--band);stroke:#e2e2e7}
 .pf-card text{font:500 var(--fs-code) var(--mono)}
 .pf-card .sig{fill:var(--ink2)}
@@ -399,15 +401,9 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-s.on .pf-seen{fill-opacity:.08;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s),fill-opacity .4s var(--ease) 1s}
 .pf-s.on .pf-type{transform:scaleX(0);transition:transform calc(var(--n) * 22ms) steps(var(--n),end) var(--d,0s)}
 /* Under the diagram, what each step does: a list in one column, numbered like the steps, in the page's text size. */
-.pf-cap{margin:28px auto 0;padding:0;max-width:50em;list-style:none;font:400 var(--fs-3)/1.47 var(--text);color:var(--ink2)}
-.pf-cap li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;transition:color .5s var(--ease)}
-.pf-cap li+li{margin-top:8px}
-.pf-cap li.on{color:var(--ink)}
-.pf-cap i{display:grid;place-items:center;width:22px;height:22px;margin-top:1.5px;border-radius:50%;background:#b9b9bf;color:#fff;font:600 var(--fs-1)/1 var(--text);font-style:normal;font-variant-numeric:tabular-nums;transition:background-color .5s var(--ease)}
-.pf-cap li.on i{background:var(--blue)}
 @container mf (min-width:1060px){
   .mf-flow,.mf-ask{display:none}
-  .pf,.pf-cap{display:block}
+  .pf{display:block}
   .mf-top{position:absolute;right:0;z-index:1;margin-top:18px;min-height:0}
 }
 @media (prefers-reduced-motion:reduce){.mf-fig *,.mf-fig ::before,.mf-fig ::after{transition:none!important}}
@@ -499,6 +495,9 @@ span.map-part{font-weight:500}
    the row, then a button for each of its cases, in columns the lines share. One row has its stage open, under
    its line. A part of one row has no name to give: its buttons are in the middle, over its stage. */
 .world>.lede{margin-top:14px}
+/* A group's pipeline figure: under the lede, and a wider space before the examples begin. */
+.world>.mf-fig{margin-top:28px}
+.world>.mf-fig+.part{margin-top:72px}
 .rows{margin-top:30px}
 .wm{text-align:left}
 .wm .wm-line .cases{margin-top:0}
