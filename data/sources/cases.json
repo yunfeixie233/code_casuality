@@ -4844,37 +4844,36 @@
       },
       {
         "id": "S04",
-        "title": "Propagate sound waves through sponge and glass",
-        "mode": "t2v",
-        "rev": "cb06ceac0cfc89ae",
-        "fast": "1e1d6e6d29c7d395",
-        "case": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb11ac",
-        "benchmark": "sci_vbench",
+        "title": "Identify valid hydrogen bonds between ammonia and water",
+        "mode": "i2v",
+        "rev": "023e8293f8884387",
+        "fast": "fcabac13927aa871",
+        "case": "wrb_spatial_geometry_3-b-23",
+        "benchmark": "worldreasonbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb11ac.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb11ac.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
+          "revision": "60ebb934c4109e1c3a3f5082267b502d32131d25",
+          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-23.mp4",
+          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-23.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
+          "width": 1216,
+          "height": 640,
+          "frames": 124,
           "fps": 24.0
         },
         "program": {
-          "path": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb11ac/edit_video.py",
-          "sha256": "e392f4dadbdbfdaa87583f6ff1138393004f180983741ee0be7115fedc46d729",
+          "path": "wrb_spatial_geometry_3-b-23/edit_video.py",
+          "sha256": "0a4477aa4470eea8a37442caf8d9a67aba41c2c020b7aac8a33b9da597ffd36e",
           "lines": [
-            79,
-            104,
+            113,
+            118,
             132
           ],
-          "highlight": 79
+          "highlight": 118
         },
         "comparison": {
-          "frame": 340,
-          "circles": false,
-          "start_frame": 144
+          "frame": 118,
+          "circles": false
         }
       },
       {
@@ -4955,17 +4954,51 @@
       },
       {
         "id": "S06",
-        "title": "Observe Elodea leaf cells under a microscope",
+        "title": "Enumerate the benzene-ring isomers of benzyl alcohol",
+        "mode": "i2v",
+        "rev": "2cc6eb21b03bcf21",
+        "fast": "d3dd33fe7ae93c06",
+        "case": "wrb_spatial_geometry_3-b-28",
+        "benchmark": "worldreasonbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "60ebb934c4109e1c3a3f5082267b502d32131d25",
+          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-28.mp4",
+          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-28.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
+          "width": 1312,
+          "height": 640,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "wrb_spatial_geometry_3-b-28/edit_video.py",
+          "sha256": "f7d23b79fbfbdaa217e3f4dbf32f5fedc122a5035c93790a82b4a8fa1227dba8",
+          "lines": [
+            115,
+            130,
+            149
+          ],
+          "highlight": 130
+        },
+        "comparison": {
+          "frame": 118,
+          "circles": false
+        }
+      },
+      {
+        "id": "S07",
+        "title": "Reveal scattered vascular bundles in a maize stem",
         "mode": "t2v",
-        "rev": "e8c3d8a3ea4153cb",
-        "fast": "b2252a9e9672db32",
-        "case": "scivb_3283039785a794254fdc38c4c0ca4b587b531662",
+        "rev": "0bd220fc540ac2c5",
+        "fast": "583709d1eb575bb4",
+        "case": "scivb_733d0061a45c022ad410ff6af7356d443484383e",
         "benchmark": "sci_vbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_3283039785a794254fdc38c4c0ca4b587b531662.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_3283039785a794254fdc38c4c0ca4b587b531662.mp4",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_733d0061a45c022ad410ff6af7356d443484383e.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_733d0061a45c022ad410ff6af7356d443484383e.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
           "width": 1344,
           "height": 768,
@@ -4973,14 +5006,14 @@
           "fps": 24.0
         },
         "program": {
-          "path": "scivb_3283039785a794254fdc38c4c0ca4b587b531662/edit_video.py",
-          "sha256": "50aac2619bc4581808b86c41c0b45fc2e39700b9cde4906645b8a0ac2d43e81b",
+          "path": "scivb_733d0061a45c022ad410ff6af7356d443484383e/edit_video.py",
+          "sha256": "6ec852259a1401f6cf20777b562c17f39d3054ac3f41fb3096749ee0449e99d6",
           "lines": [
-            99,
-            127,
-            151
+            202,
+            233,
+            237
           ],
-          "highlight": 127
+          "highlight": 202
         },
         "comparison": {
           "frame": 345,

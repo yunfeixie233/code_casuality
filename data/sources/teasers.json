@@ -469,10 +469,10 @@
       },
       {
         "id": "S04",
-        "title": "Propagate sound waves through sponge and glass",
-        "mode": "t2v",
-        "rev": "cb06ceac0cfc89ae",
-        "fast": "1e1d6e6d29c7d395"
+        "title": "Identify valid hydrogen bonds between ammonia and water",
+        "mode": "i2v",
+        "rev": "023e8293f8884387",
+        "fast": "fcabac13927aa871"
       },
       {
         "id": "T15",
@@ -490,10 +490,17 @@
       },
       {
         "id": "S06",
-        "title": "Observe Elodea leaf cells under a microscope",
+        "title": "Enumerate the benzene-ring isomers of benzyl alcohol",
+        "mode": "i2v",
+        "rev": "2cc6eb21b03bcf21",
+        "fast": "d3dd33fe7ae93c06"
+      },
+      {
+        "id": "S07",
+        "title": "Reveal scattered vascular bundles in a maize stem",
         "mode": "t2v",
-        "rev": "e8c3d8a3ea4153cb",
-        "fast": "b2252a9e9672db32"
+        "rev": "0bd220fc540ac2c5",
+        "fast": "583709d1eb575bb4"
       }
     ]
   },

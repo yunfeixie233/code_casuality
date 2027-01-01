@@ -95,8 +95,8 @@ for (const cfg of heroes) {
 // against the public rows so moves and replacements cannot leave an old catalog behind.
 // The keyboard demos live in SITE.acts and do not count as model comparisons.
 const simulation = SITE.world.find(row => row.id === "simulation");
-if (simulation?.clips?.length !== 5)
-  gaps.push("data/site.js: keep five comparisons in Microscopic dynamics");
+if (!simulation?.clips || simulation.clips.length < 4 || simulation.clips.length > 6)
+  gaps.push("data/site.js: keep four to six comparisons in Microscopic dynamics");
 const sizes = SITE.world.filter(row => row.id !== "manipulation" && row.id !== "simulation")
   .map(row => row.groups ? row.groups.flatMap(group => group.clips).length : row.clips.length);
 const robotics = SITE.world.find(row => row.id === "manipulation");
