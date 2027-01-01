@@ -72,50 +72,74 @@
   }
  },
  "W07": {
-  "case": "vsb_physics_3",
-  "benchmark": "videoscience_bench",
-  "run": "video_cap_v20_48_astra",
-  "dataset": {
-   "name": "Hongyang-Du/code_as_causal",
-   "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-   "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz"
-  },
+  "case": "portrait_fox_pilot",
+  "benchmark": "Characters and scenes",
+  "run": "portrait-gallery-v20.48-astra",
   "first": {
-   "file": "videoscience_bench/minimax_h3_768p/vsb_physics_3.mp4",
-   "sha256": "43cdb5de708789b301f4d2144f64d201ac77ebffa95f62c8b4f02996772d49bc",
-   "what": "MiniMax-H3 with prompt enhancement; the run's draft is this video with the program's pixels written in"
+   "file": "portrait-gallery-h3-pe/results/portrait_fox_pilot/minimax_h3_final.mp4",
+   "sha256": "30efc7ab7f6f88e0462669c7c0614ff44641c04fadc95a3b8bc74da78b4618d8",
+   "what": "MiniMax-H3 with prompt enhancement by GPT-6.3 Astra"
   },
+  "config": "v20.48",
   "draft": {
-   "file": "vsb_physics_3/draft.mp4",
-   "sha256": "05ec81d85376962c53139b3c2a31aaf8594801911dfabeb8af85dad7b5a3a605"
+   "file": "portrait-gallery-v20.48-astra/results/portrait_fox_pilot/draft.mp4",
+   "sha256": "4e9f73eddf1888e568373c211747a23ddaf653a11d9fd052b48122ab44a1754c"
   },
   "final": {
-   "file": "vsb_physics_3/video_cap_final.mp4",
-   "sha256": "62a074fbcf30e4c542e2f4f073b6b8f852f652618f8210cf4e3d7e3833527ee4",
-   "what": "the same frames as videoscience_bench/video_cap_v20_48_astra/vsb_physics_3.mp4"
+   "file": "portrait-gallery-v20.48-astra/results/portrait_fox_pilot/video_cap_final.mp4",
+   "sha256": "162569b7e87f26bf6f0e42a3d001e5a8aa15508fa27f1afdc00dac42ed2dadb7"
   },
   "program": {
-   "file": "vsb_physics_3/edit_video.py",
-   "sha256": "5516d759baaba05f7beac3f447aefecf8dd1a82c47ebf72745d66b0535df4da2",
+   "file": "portrait-gallery-v20.48-astra/results/portrait_fox_pilot/edit_video.py",
+   "sha256": "ec4569a9735b874c82a38fc1467fcf9564fecc50a1f778dd12b704364f28897c",
    "lines": [
-    140,
-    145,
-    151
+    292,
+    293,
+    294
    ]
   },
-  "hold": 122,
+  "hold": 59,
   "stage": {
-   "w": 1280,
-   "h": 704
-  },
-  "render": {
-   "what": "noise in 8 px cells over the part of the draft that differs from the first take at the hold frame, clearing to the result"
+   "w": 640,
+   "h": 352
   },
   "tracks": {
-   "what": "the trajectory keeps the run's SAM 3 concept names and point prompts but not its masks; the outline is SAM 3 run again on the hold frame of the first take with the run's concept name",
-   "shapes": {
-    "plate": "square metal plate"
-   }
+   "what": "SAM 3 contours at the hold frame",
+   "shapes": [
+    {
+     "name": "Star",
+     "concept": "golden five-pointed stars",
+     "track": 0
+    },
+    {
+     "name": "Star",
+     "concept": "golden five-pointed stars",
+     "track": 6
+    },
+    {
+     "name": "Star",
+     "concept": "golden five-pointed stars",
+     "track": 9
+    },
+    {
+     "name": "Star",
+     "concept": "golden five-pointed stars",
+     "track": 13
+    },
+    {
+     "name": "Star",
+     "concept": "golden five-pointed stars",
+     "track": 15
+    },
+    {
+     "name": "Star",
+     "concept": "golden five-pointed stars",
+     "track": 16
+    }
+   ]
+  },
+  "render": {
+   "what": "Illustrative noise transition from the draft to the result, weighted by the run’s noise strength mask at the hold frame."
   }
  },
  "C03": {
@@ -202,6 +226,52 @@
    "shapes": [
     "chair"
    ]
+  }
+ },
+ "S03": {
+  "case": "portrait_rain_portrait",
+  "benchmark": "Characters and scenes",
+  "run": "portrait-gallery-v20.48-astra",
+  "first": {
+   "file": "portrait-gallery-h3-pe/results/portrait_rain_portrait/minimax_h3_final.mp4",
+   "sha256": "8fe3d1ebacabb2c338e9ef39dd9da1753709a2dcbd790713e4cb71ee86041af4",
+   "what": "MiniMax-H3 with prompt enhancement by GPT-6.3 Astra"
+  },
+  "config": "v20.48",
+  "draft": {
+   "file": "portrait-gallery-v20.48-astra/results/portrait_rain_portrait/draft.mp4",
+   "sha256": "dbbf9c5c7bc1f006eff41ed09b75f03eebc41022982c5dbbe16ccc3cc4947120"
+  },
+  "final": {
+   "file": "portrait-gallery-v20.48-astra/results/portrait_rain_portrait/video_cap_final.mp4",
+   "sha256": "93be824d5cc00a68235dc9f29584cc3fa8d65d5de864b3435256dbc722f4dd40"
+  },
+  "program": {
+   "file": "portrait-gallery-v20.48-astra/results/portrait_rain_portrait/edit_video.py",
+   "sha256": "aa628c3b97b9e5fa97564ae6d2392400d679f6bdce6d1691661dacf8534357cb",
+   "lines": [
+    42,
+    53,
+    61
+   ]
+  },
+  "hold": 67,
+  "stage": {
+   "w": 640,
+   "h": 352
+  },
+  "tracks": {
+   "what": "SAM 3 contours at the hold frame",
+   "shapes": [
+    {
+     "name": "Woman",
+     "concept": "person",
+     "track": 0
+    }
+   ]
+  },
+  "render": {
+   "what": "Illustrative noise transition from the draft to the result, weighted by the run’s noise strength mask at the hold frame."
   }
  }
 }

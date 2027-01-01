@@ -72,10 +72,14 @@ const gaps = [];
 // decoded frames. This fast, offline check binds those records to the site.
 const hash = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 const records = new Set();
-function checkPrompt(key, record, kind) {
-  const p = prompts.cases[key];
+function checkTask(key, record) {
   if (records.has(record.case)) gaps.push(`${key} duplicates the task ${record.case}`);
   records.add(record.case);
+}
+
+function checkPrompt(key, record, kind) {
+  const p = prompts.cases[key];
+  checkTask(key, record);
   if (!p || p.case !== record.case || p.mode !== "enhanced" || p.model !== "gpt-6.3-astra" ||
       p.kind !== kind || ![p.key, p.prompt_sha256, p.baseline_sha256, p.guided_sha256, p.program_sha256].every(hash) ||
       (kind !== "T2VA" && !hash(p.input_rgb_sha256)) || p.baseline_sha256 === p.guided_sha256 ||
@@ -119,7 +123,8 @@ for (const cfg of heroes) {
   const src = teaserSources[cfg.id];
   const proof = prompts.cases[simulations[cfg.id] ? "sim-" + cfg.id : cfg.id];
   if (!src || !proof || src.case !== proof.case || src.program.sha256 !== proof.program_sha256 ||
-      src.final.sha256 !== proof.guided_sha256 || (cfg.edit && src.first.rgb_sha256 !== proof.input_rgb_sha256))
+      src.final.sha256 !== proof.guided_sha256 || (cfg.edit && src.first.rgb_sha256 !== proof.input_rgb_sha256) ||
+      (proof.kind === "T2VA" && src.first.sha256 !== proof.baseline_sha256))
     gaps.push(`Check the teaser sources for ${cfg.id}`);
 }
 // A clip has one home in the gallery. Check the source list against the public rows, so moves and
@@ -153,12 +158,13 @@ for (const name of ["cases"]) {
       if (record.id !== clip.id || record.title !== clip.ask || (record.mode === "v2v") !== Boolean(clip.edit))
         gaps.push(`${file}: check the ID, title and input mode of ${clip.id} in ${row.id}`);
       if (clip.archived) {
+        checkTask(clip.id, record);
         const archived = prompts.archived[clip.id];
         const content = createHash("sha256");
         for (const path of [...have].filter(p => p.startsWith(`media/cut/${clip.id}-`)).sort())
           content.update(fs.readFileSync(at(path)));
         const sha = content.digest("hex");
-        if (!["H02", "H03", "H07", "H08", "H09", "S03"].includes(clip.id) || prompts.cases[clip.id] ||
+        if (row.id !== "editing" || !clip.edit || !["H02", "H03", "H07", "H08", "H09"].includes(clip.id) || prompts.cases[clip.id] ||
             clip.guidedNote !== (clip.id === "H03" ? "Pixel-editing program" : undefined) ||
             archived?.case !== record.case || sha !== archived?.cut_sha256 || cuts[clip.id]?.rev !== sha.slice(0, 16))
           gaps.push(`Check archived comparison ${clip.id}`);

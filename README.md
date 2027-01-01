@@ -74,6 +74,7 @@ the benchmarks, and then the downstream applications with an overview above thei
   Every visit opens on the case `hero.first` names (F01). The others follow in a random order, drawn anew each visit.
   A small video is named after its case's `chip` in the rows below, or by a `chip` of its own on the teaser
   case where that name is too long for one line.
+  Set `tagBelow` on a teaser case when the step label would cover the subject at the top.
   A world painted under two prompts plays one film (`media/world/<id>-<style>/sweep.mp4`) that starts in the
   first look and is wiped to the second by a line about 4.7 s in. `sweep.at` is that second, `sweep.tag` the
   new prompt and `sweep.still` a frame of the second look. Both looks must be the same play, frame for frame.
@@ -118,10 +119,10 @@ the benchmarks, and then the downstream applications with an overview above thei
 
 ## Verifying the comparisons
 
-The gallery credits GPT-6.3 Astra for MiniMax-H3 prompt enhancement on 44 comparisons and
-ten simulation tasks. The five archived edits and S03 display only the baseline model name.
-H03 also omits the author credit because the recording does not identify the code author.
-Both checks verify their media hashes. The Python check preserves these records with `--write`.
+The gallery credits GPT-6.3 Astra for MiniMax-H3 prompt enhancement on 45 comparisons and
+ten simulations. The five edits restored from the original gallery display only the baseline
+model name. H03 also omits the author credit because the recording does not identify the code
+author. Both checks verify the archived media hashes. The Python check keeps them with `--write`.
 
 The gallery shows selected examples. The radar chart summarizes separate evaluation runs with
 different prompt settings. Scripted worlds compare a rules draft with its render.
@@ -192,11 +193,14 @@ in task 0039. E07 uses the recorded pair from task 0046.
 
 The sections describe the task. For a world modeling example, use the physical or chemical
 phenomenon that decides whether the result is correct. The ramp collision illustrates momentum in mechanics.
-Removing a falling bottle illustrates video editing. Use one home per comparison.
+Recoloring the presenter’s dress illustrates video editing. Use one home per comparison.
 For example, classify a draining soap film by its interference colors under waves and optics.
 The input format is a separate field.
-The Video generation row is the exception. It opens the first group with five prompt-only cases
-(S03 water layers, W07 vibrating plate, W02 polarizer, M09 milk acidity, D03 dye mixing).
+
+The opening group covers characters and scenes. Video generation pairs two takes of the
+same shot. Video editing adds the original clip alongside both results. The five generation
+slots keep their previous IDs so shared links still work. Source records point to the paired
+Studio runs in `portrait-gallery-h3-pe` and `portrait-gallery-v20.48-astra`.
 
 World modeling has ten rows of five cases, each named after one field: Fluid mechanics and Solid mechanics
 and heat transfer (the two simulator rows), Microscopic dynamics, Classical mechanics, Waves and optics,
