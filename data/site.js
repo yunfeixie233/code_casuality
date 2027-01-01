@@ -170,7 +170,7 @@ window.SITE = {
       { view: "draft", name: "Write code", by: "coding agent",
         text: "The agent writes a short Python program to move the tracked pixels, turning the chair a full 180° and creating a rough draft video." },
       { view: "noise", name: "Redraw", by: "video model",
-        text: "We add noise only where the draft changed. The video model redraws that area for natural lighting and leaves the rest of the room untouched." },
+        text: "We add noise only inside a 3D mask: where the draft changed, on every frame. The video model redraws that region for natural lighting and leaves the rest of the room untouched." },
       { view: "check", name: "Review", by: "coding agent",
         text: "The agent compares the initial, draft, and final clips. It either accepts the result or tries one more round to adjust the code or rendering." }
     ],
@@ -178,7 +178,7 @@ window.SITE = {
     verdicts: ["Accept", "One more round"],
     loop: "One more round at most", back: ", starting again at Write code",
     marks: { axis: ["latent", "pixel"], start: "random noise", encode: "encode", denoise: "denoise", decode: "decode", model: "frozen video model", own: "or your own video", tracker: "SAM 3", masks: "masks",
-      draft: "draft", noise: ["add noise only where", "the draft changed"], again: "frozen video model redraws", out: "final video" }
+      draft: "draft", noise: ["add noise only inside a 3D mask:", "where the draft changed, on every frame"], again: "frozen video model redraws", out: "final video" }
   },
 
   // The same figure for a world that takes keys. The program is the world's rules, written once; the keys go to

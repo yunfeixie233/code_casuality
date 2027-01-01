@@ -783,11 +783,13 @@
         along(code.x + code.w, draft.x, pix, "code", 1.5),
         fade(tile(draft, [["draft.jpg"]], "code"), 1.7), fade(text(draft.x, under, say.draft, "pf-role code"), 1.8));
       // 4. Latent: the draft is encoded, noise is added where it changed, and the frozen model denoises from
-      // there. The latent it ends in is decoded into the final video.
+      // there. The latent it ends in is decoded into the final video. Where it changed is a mask with a depth,
+      // the same place on every frame, so the noised frame is the front of a stack of them.
+      const deep = [2, 1].map(k => S("rect", { x: noised.x + 7 * k, y: noised.y - 6 * k, width: noised.w, height: noised.h, rx: 8, class: "pf-deep" }));
       put(3, cross(cx(draft), draft.y, noised.y + noised.h, "code"), word(cx(draft), way, say.encode, "code", .3),
-        fade(tile(noised, [["noise.jpg"]]), .4), fade(name(noised.x, noised.y - 12, 3), .5),
+        fade(S("g", {}, deep), .4), fade(tile(noised, [["noise.jpg"]]), .4), fade(name(noised.x, noised.y - 24, 3), .5),
         say.noise.map((words, i) => fade(text(noised.x - 12, lat - 4 + i * 17, words, "pf-role code halo", "end"), .6)),
-        paint(noised.x + noised.w + 2, out, "flow", .8),
+        paint(noised.x + noised.w + 16, out, "flow", .8),
         fade(text(W, lat - 14, say.again, "pf-role flow", "end"), 1.1), fade(tile(out, [["final.jpg"]], "flow"), 1.9),
         fade(text(out.x, under, say.out, "pf-role flow"), 2));
       // 5. Pixel: the agent's check. It accepts, or sends the round back to the program once.

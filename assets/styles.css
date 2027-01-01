@@ -367,6 +367,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-node.keep{fill:var(--keep)}
 .pf-back{fill:var(--page)}
 .pf-edge{fill:none;stroke:rgba(0,0,0,.16)}
+.pf-deep{fill:#ececf0;stroke:rgba(0,0,0,.2)}
 .pf-tile.code .pf-edge{stroke:var(--code);stroke-width:2.5}
 .pf-tile.flow .pf-edge{stroke:var(--flow);stroke-width:3}
 .pf-mask{fill:var(--code);fill-opacity:.5;stroke:var(--code);stroke-width:1.5;stroke-linejoin:round}
