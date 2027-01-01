@@ -833,7 +833,9 @@
       put(5, prompted(from + 6, lat - apart, true, M.steps[5].say), paint(from, two, "flow", .3, -apart),
         fade(tile(two, [[last(5)]], "flow"), 1.4), fade(name(two.x, under, 5), 1.3));
     }
-    const svg = S("svg", { class: "pf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": M.lede },
+    // What a screen reader says for the picture: the figure's line where it has one, then its steps by name.
+    const label = [M.lede, M.steps.map((step, i) => `${i + 1}. ${step.name}`).join(", ") + "."].filter(Boolean).join(" ");
+    const svg = S("svg", { class: "pf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label },
       S("path", { d: `M52 ${lat}H${W}M52 ${pix}H${W}`, class: "pf-guide" }),
       text(44, lat + 6, say.axis[0], "pf-lane", "end"), text(44, pix + 6, say.axis[1], "pf-lane", "end"), steps);
     return { svg, steps, fits, late };
