@@ -117,5 +117,189 @@
     "plate": "square metal plate"
    }
   }
+ },
+ "H02": {
+  "case": "cat1_omni_dive",
+  "benchmark": "omniedit_bench",
+  "run": "showcase640_v1_vcap",
+  "first": {
+   "file": "benchmark/omniedit-bench/dataset/Temporal/Motion Semantic/Action_content_change/4_1280x720.mp4",
+   "sha256": "d0d64245d7daf3abeed4e74b05b87b079157f718a4b7c7001622e1ea25cd2436",
+   "rgb_sha256": "384a140cb14e5eee932ec79f7539e87ccb27c63ceb926c3daac087e3f550318b",
+   "what": "Original video shared by both edits, decoded and resized for the reference prompt"
+  },
+  "config": "v20.48",
+  "draft": {
+   "file": "showcase640_v1_vcap/results/cat1_omni_dive/draft.mp4",
+   "sha256": "8e883aa05aad4c7c0b391e3c019d274fdce4b657d71f8fd0f92e9929a82c0cf1"
+  },
+  "final": {
+   "file": "showcase640_v1_vcap/results/cat1_omni_dive/video_cap_final.mp4",
+   "sha256": "78551993e81ccd0aa6f278f6214de61ffd189307aecf882b8050249a399c2129"
+  },
+  "program": {
+   "file": "showcase640_v1_vcap/results/cat1_omni_dive/edit_video.py",
+   "sha256": "22eb6f6d2b3705d4628262e8e252dd758b64ac4d6e751aeada15cc31d0eb8316",
+   "lines": [
+    187,
+    193,
+    211
+   ]
+  },
+  "hold": 90,
+  "stage": {
+   "w": 640,
+   "h": 352
+  },
+  "tracks": {
+   "what": "SAM 3 contours at the hold frame",
+   "shapes": [
+    {
+     "name": "Diver",
+     "concept": "person",
+     "track": 12
+    }
+   ]
+  },
+  "render": {
+   "what": "Illustrative noise transition from the draft to the result, weighted by the run’s noise strength mask at the hold frame."
+  }
+ },
+ "S03": {
+  "case": "cat2_thm_vsb_227",
+  "benchmark": "videoscience_bench",
+  "run": "showcase640_v1_vcap",
+  "first": {
+   "file": "showcase640_v1_minimax_h3/results/cat2_thm_vsb_227/minimax_h3_final.mp4",
+   "sha256": "e0c7db50866aa86cfb8b88e23f028baf37ca9f1ec9575b16c077dbd84e3d59bd",
+   "what": "MiniMax-H3 with prompt enhancement by GPT-6.3 Astra"
+  },
+  "config": "v20.48",
+  "draft": {
+   "file": "showcase640_v1_vcap/results/cat2_thm_vsb_227/draft.mp4",
+   "sha256": "84b13fd6bf846353c31800a92a1cefb3dc8bc359a588313b17634bda58ae1734"
+  },
+  "final": {
+   "file": "showcase640_v1_vcap/results/cat2_thm_vsb_227/video_cap_final.mp4",
+   "sha256": "c07af7667340a4708f03858624d76d4caec0f3758b46892ce0df37487c37cc52"
+  },
+  "program": {
+   "file": "showcase640_v1_vcap/results/cat2_thm_vsb_227/edit_video.py",
+   "sha256": "ebbee5fee34c8bbbdf237492184e2129af190993e31422938eb8cffd6d60f733",
+   "lines": [
+    110,
+    141,
+    184
+   ]
+  },
+  "hold": 105,
+  "stage": {
+   "w": 640,
+   "h": 352
+  },
+  "tracks": {
+   "what": "SAM 3 contours at the hold frame",
+   "shapes": [
+    {
+     "name": "Glass",
+     "concept": "glass of red water",
+     "track": 0
+    },
+    {
+     "name": "Glass",
+     "concept": "glass of blue water",
+     "track": 0
+    }
+   ]
+  },
+  "render": {
+   "what": "Illustrative noise transition from the draft to the result, weighted by the run’s noise strength mask at the hold frame."
+  }
+ },
+ "C03": {
+  "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
+  "benchmark": "phycove_real",
+  "run": "video_cap_v20_48_astra",
+  "first": {
+   "file": "work/benchmarks/phycove/data/real/scenes/orange_ball_ramp_collision/cases/source/video.mp4",
+   "sha256": "b3b67f58ebc91d1ca1bab9e6659fd3d50789c993d2d93d90f510328c481fc7ef",
+   "rgb_sha256": "3af25f4b0e81aabfac2c44136f124c2e20d9b201c3cc23e18e2b886093416825",
+   "what": "Original video shared by both edits, decoded and resized for the reference prompt"
+  },
+  "dataset": {
+   "name": "Hongyang-Du/code_as_causal",
+   "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+   "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz"
+  },
+  "draft": {
+   "file": "real__orange_ball_ramp_collision__edit_remove_stationary_ball/draft.mp4",
+   "sha256": "1f333f3d07d3ff7910f31cd5568e78cf117f240101cb678dafa915279bf54a37"
+  },
+  "final": {
+   "file": "phycove_real/video_cap_v20_48_astra/real__orange_ball_ramp_collision__edit_remove_stationary_ball.mp4",
+   "sha256": "851a58000ae790d204c88964537a8e737ee3be87862ee238ad001b4c193118b6"
+  },
+  "program": {
+   "file": "real__orange_ball_ramp_collision__edit_remove_stationary_ball/edit_video.py",
+   "sha256": "e17a3ae1ee66c35de3815a2dfffe72df34ce1f79e3f6757e7b3dca6e0740d03f",
+   "lines": [
+    31,
+    104,
+    123
+   ]
+  },
+  "hold": 32,
+  "stage": {
+   "w": 1280,
+   "h": 704
+  },
+  "tracks": {
+   "shapes": [
+    "ball 1",
+    "ball 2"
+   ]
+  }
+ },
+ "E02": {
+  "case": "rbench__common_manipulation_0025",
+  "benchmark": "rbench",
+  "run": "video_cap_v20_48_astra",
+  "first": {
+   "file": "rbench/minimax_h3_768p/rbench__common_manipulation_0025.mp4",
+   "sha256": "430edffb6b64fb20b7b7a1623bb536d8c6553f913f4269d9dca440568a60a231",
+   "what": "MiniMax-H3 with prompt enhancement by GPT-6.3 Astra"
+  },
+  "dataset": {
+   "name": "Hongyang-Du/code_as_causal",
+   "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+   "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz"
+  },
+  "draft": {
+   "file": "rbench__common_manipulation_0025/draft.mp4",
+   "sha256": "1663305180e91d813b1c84fd7ab00f7b05bc2d806591031f7295390fe766208a"
+  },
+  "final": {
+   "file": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0025.mp4",
+   "sha256": "306a5c51fbccfdb4adf4881e30866b4328dd1f616dddd85761a013cb4f5339f9"
+  },
+  "program": {
+   "file": "rbench__common_manipulation_0025/edit_video.py",
+   "sha256": "81e900c2eca44061bb9084155a58c9755086a6582594d10a8756b4f7ee1aca65",
+   "lines": [
+    263,
+    264,
+    284
+   ]
+  },
+  "hold": 119,
+  "stage": {
+   "w": 640,
+   "h": 352
+  },
+  "tracks": {
+   "shapes": [
+    "chair"
+   ]
+  }
  }
 }

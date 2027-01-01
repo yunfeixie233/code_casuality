@@ -1,0 +1,1512 @@
+{
+  "revision": "199b7d0e1fd95e7b3eafa8c15eca692534142427",
+  "cases": {
+    "S03": {
+      "case": "cat2_thm_vsb_227",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "f040d64be68a16af0ff50e556675ed326655458e7a2e6760a82644c51789de52",
+      "prompt_sha256": "5c8f8011497c22f44b0ae7f6addbceb8a63828ffc33d5404debd76bceaac53a4",
+      "baseline_sha256": "e0c7db50866aa86cfb8b88e23f028baf37ca9f1ec9575b16c077dbd84e3d59bd",
+      "guided_sha256": "c07af7667340a4708f03858624d76d4caec0f3758b46892ce0df37487c37cc52",
+      "program_sha256": "ebbee5fee34c8bbbdf237492184e2129af190993e31422938eb8cffd6d60f733",
+      "renders": [
+        {
+          "target": "421ba19040c6c5823b11c048aa09d28c2a78f6a78db3c9086dda6d46d3f40bd3"
+        },
+        {
+          "target": "170723ec87909091977c7bb943d51ba5532952c422d1ceaac1826c971978e15f"
+        }
+      ],
+      "lines": {
+        "110": "reach=(4.3 if hot else 3.25)*age+.009*age*age",
+        "141": "paint(t,liquid,core*concentration,.86)",
+        "184": "blue=ease(.5+dist/(2.*thickness))"
+      },
+      "cut_sha256": "df02aeb97ec07fdc65b39e31cfd0a55de4ae12b9c6bbf12bde1a61a27b012121"
+    },
+    "W07": {
+      "case": "vsb_physics_3",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "7affbe294d5f3846328d64efb7b33c242a31b1d7f3a9d86750d7df8ffcdc6c4d",
+      "prompt_sha256": "f0cf6c6f493c28e312db94679de64d7d9ebd62372cdb086804242601167505ac",
+      "baseline_sha256": "43cdb5de708789b301f4d2144f64d201ac77ebffa95f62c8b4f02996772d49bc",
+      "guided_sha256": "62a074fbcf30e4c542e2f4f073b6b8f852f652618f8210cf4e3d7e3833527ee4",
+      "program_sha256": "5516d759baaba05f7beac3f447aefecf8dd1a82c47ebf72745d66b0535df4da2",
+      "renders": [
+        {
+          "target": "20417897c6d9e6f8dd2e879272fbf8cb18fb797adb1947fd72480690afdd6e7a"
+        },
+        {
+          "target": "3ec9586d72c3ee4954b1e1f88705d2311c559a8ddef88dd91b903a1e5731302d"
+        }
+      ],
+      "lines": {
+        "140": "f,g = mode(pos,s)",
+        "145": "drift = -np.sign(f)[:,None]*gunit",
+        "151": "pos += velocity/substeps"
+      },
+      "cut_sha256": "085296cfdf1877eb17cf109849d6cc3dd273cb27ea60c2134ad4defdddc6adc5"
+    },
+    "W02": {
+      "case": "vsb_physics_169",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "18b0e94f1928df763d6974732009180ea6b774df662df6d99b8eb7c02253d1a6",
+      "prompt_sha256": "558d212f153ad63624e278b4ef3ca6d0bea0685c559a6dbe286247546704c8ca",
+      "baseline_sha256": "6ad0f2a7505fe41d119c1f3c42f3d60cf1d2cdc9a8e47a6e6595bd4af3e3040e",
+      "guided_sha256": "204e095e1daa9a55ac2aebdca8aa6a142cf50142ac99b1da7e7227fd5864536e",
+      "program_sha256": "4a11e2f81ca923ed29ba3601285069d20fa7fa4b488a54ab93a8f5f0328e21f5",
+      "renders": [
+        {
+          "target": "30bb22ae589b8861727d72fbf408e332dc7765530f768f1eca3c67779f78b3e6"
+        },
+        {
+          "target": "63acf0a5c6fdc5b9447319ed38ccba74fabcfedf38d7b69c780eea76c01f1a27"
+        }
+      ],
+      "lines": {
+        "81": "angle = gaussian_filter1d(angle,2.4,mode='nearest')",
+        "84": "angle -= angle[0]",
+        "120": "transmission = .009+.991*np.cos(angle[t])**2"
+      },
+      "cut_sha256": "0e16c50ce479222952064dd4db1d9f218bbf5bab09fc8f1a4da0cf94867bd14a"
+    },
+    "M09": {
+      "case": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d6f",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 20260803,
+      "key": "9923c0f87ae156e444411f2b85f63812860155f1cd0219030eaef54ece10ad06",
+      "prompt_sha256": "a524f460f929b06fdf8c8763c14f181c2936d9802cbbdcbf32ad01c1bc8ce783",
+      "baseline_sha256": "c043ba7ed99f2fe9a3fb29d0a48a76da43ff50333aa239cd4059bf68c21fc400",
+      "guided_sha256": "700b1b7be536669d8c78d3b1d22bd5b9502a2c526e098d98ed460635100ddf00",
+      "program_sha256": "48f8a3b594a94ac1f7a37d0e3c4667c17df308efa1fd7f3b4ef37281b4fb0e1d",
+      "renders": [
+        {
+          "target": "7f0631077c01d1bc7feacf12c37c1a4096fba302f86c5b589ba177e4189da3fa"
+        },
+        {
+          "target": "1071fe20ec2575d78dadc3f43e12dc6b2741a62051a7460fbe47beea07dcf041"
+        },
+        {
+          "target": "c4d4d94cbcc1c81f4e314ddb9d424208e1193bb2f1c9775b45f102413e654492"
+        },
+        {
+          "target": "0460e18564347d2092baf49bcaaa45b7755f86813a745fb8b275700b5914ff30"
+        },
+        {
+          "target": "3cf3349a041cd0f8d76f36c340045ce3d42ac54c349a9b7e735cbefeb619c750"
+        },
+        {
+          "target": "f2c5d35bfedb0cba5ecb0a3705959ea5ca30d4a2ab573f43943daae4579a59bd"
+        },
+        {
+          "target": "50ae0a685d21ca84c9f036dcc58aab229e823883ec6cc8480dddb1e8ec434a99"
+        },
+        {
+          "target": "c987931bc9ea5627033bcf1ea58113967163768cfc42eb1a8b82d5aac70b9a69"
+        }
+      ],
+      "lines": {
+        "227": "releases=[[236,258],[274,281],[305,330]]",
+        "274": "elapsed=t-hit",
+        "281": "mixed=smooth(elapsed/29.)"
+      },
+      "cut_sha256": "a041a4f5ff3144b30a84217322f11d253e52dc317a8c092d881dcc0d81cbec4e"
+    },
+    "D03": {
+      "case": "vsb_physics_18",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "2067151f7244625fddbdd43eef4c09f909d8ef14f85a6b00aa240140048b3d10",
+      "prompt_sha256": "98d17734cd5d40531e1758b43e2dbbcc6bb0f174d9152800b76b0cd2d71aeb1a",
+      "baseline_sha256": "fc14e7f366db86d975e4a5e191d33f36fc0e331b339fdf8ada1896a0e5d6d9af",
+      "guided_sha256": "23f53a4488f792a8cd94e32bf03f3b6fddd40ff7358de34d24929b49b237528a",
+      "program_sha256": "4a747112384daa6e81936eb577079851d123e748d41a1f5205b3766b1072e5ed",
+      "renders": [
+        {
+          "target": "ed96427298a3ac2fd79c6327b189805399edf58009124a92eafb02f21e0a359c"
+        }
+      ],
+      "lines": {
+        "186": "falloff=np.exp(-(dx*dx+dy*dy)/(2*rad*rad))",
+        "216": "diffuse=blur(density,4.5)",
+        "217": "amount=1-np.exp(-1.32*density-0.91*fine-0.72*diffuse)"
+      },
+      "cut_sha256": "d9f02cea19b533c6b7cde925e2df09aaf809ff9c5bd4e5ebef170da235cc0d53"
+    },
+    "H02": {
+      "case": "cat1_omni_dive",
+      "mode": "enhanced",
+      "kind": "Ref2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "936a00720c5744f142f194a99b1a66e4983cc212d9f92ffecc31cd73dddb148c",
+      "prompt_sha256": "5f06a7c523b6b8bf007e11c627c74fff45f7ddfd69ff822d08fc7c6b6fb4638d",
+      "baseline_sha256": "3354f0918cc5900c73bc2e1d37b2b4008de152a79aea2f04971e3ae8f80351a2",
+      "guided_sha256": "78551993e81ccd0aa6f278f6214de61ffd189307aecf882b8050249a399c2129",
+      "program_sha256": "22eb6f6d2b3705d4628262e8e252dd758b64ac4d6e751aeada15cc31d0eb8316",
+      "renders": [
+        {
+          "target": "193a6eca6df9a086e75b813c063cf1757f614680fb9f32f88b346863613e26eb",
+          "source": "277e3b867aeaa93ad67d398130808cc660a1d734f9a5d99fc44a8d493bdd3e65"
+        }
+      ],
+      "input_rgb_sha256": "384a140cb14e5eee932ec79f7539e87ccb27c63ceb926c3daac087e3f550318b",
+      "lines": {
+        "187": "hx,hy,scale,theta = motion(t)",
+        "193": "straighten = smooth(58,95,t)",
+        "211": "reach = smooth(56,76,t)"
+      },
+      "cut_sha256": "a7763e484ca7bf73483ffec46716502874581ba1a4dd0e02469e4aef896e1283"
+    },
+    "H09": {
+      "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
+      "mode": "enhanced",
+      "kind": "Ref2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "53fb51ee4083e73661c885a443cb6f050020aeaf9dd2eb325117aa03525ffd11",
+      "prompt_sha256": "871027660a1bb668a97506aaaea9c76a3d7b7a34e66b015a891c8a95a3c3474c",
+      "baseline_sha256": "54d044af543eb56ea1895e5ef66d6aa7b46c7cc8c2153f95d2f189f97c4d62b4",
+      "guided_sha256": "9ae9c74b70d4746dc044908ccef4a2301157add25a4350e70a5a34a3cff50ab8",
+      "program_sha256": "b543e61f254ba1a42f0d3db7134d60214ebe9477188079ec8b7587c3741c5373",
+      "renders": [
+        {
+          "target": "af6ca24a0abe0aa0f9decea1a6fecbb5d3137cc8ee186e7f6095464274b136fe"
+        }
+      ],
+      "input_rgb_sha256": "c46a1556dd55e3350c16bf8da7a02d04dc01e6806e27c9586fd8a4b0f359687a",
+      "lines": {
+        "108": "draft[t][h] = filled[t][h]"
+      },
+      "cut_sha256": "acc930948b29bdfa18404131dae1318169d5c2f4b482cf1e1cc02e16e4ee0997"
+    },
+    "H03": {
+      "case": "cat1_omni_mdel1",
+      "mode": "enhanced",
+      "kind": "Ref2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "aa8f5d4fdbfebb2abee01c76dc0706e7d9fd2a3cc9dc93888c2b824ba903def6",
+      "prompt_sha256": "9ad7a2d017989d66f0dbd77b28876bd2a0436ba3100893fc7ab7c6f0039c6585",
+      "baseline_sha256": "9684774d5036aa1b9b6e24a96bff68bd4d73fb7a5cc6085d8c1b053d9494f62d",
+      "guided_sha256": "4dc6850a83a52bf1687fa9b725a4cf92d61ff4975e0ba08b2dbe7b4ccfb74878",
+      "program_sha256": "e05af99dea208451f02efcd4826362a5763e4c6058db49f1031670b40ee8ecb3",
+      "renders": [
+        {
+          "target": "fce57910b0e5e2edb076150d68036c3269201ef3f94d28f9fc78d17a7776979d",
+          "source": "b3901206ab85a686a35aa7f0e7394cda6ad8f8f0a4614b3d984249f5aebd8c91"
+        },
+        {
+          "target": "f4015a000898bade7fa8c50ede599bee9d3c9ec392c8dee05d94ab2bd311dbb0",
+          "source": "b3901206ab85a686a35aa7f0e7394cda6ad8f8f0a4614b3d984249f5aebd8c91"
+        }
+      ],
+      "input_rgb_sha256": "fcc39479f1e0d77dd61003ba7897b9d10dea7b2abd64801d9ddca9060774a0e6",
+      "lines": {
+        "246": "image = blend(image,smile_rgb,face_alpha)"
+      },
+      "cut_sha256": "5113af10fd994f4f58d53fa4641fcd64798f6a2f591be45fc71f6b5d190a43fc"
+    },
+    "H08": {
+      "case": "cat1_omni_tugofwar",
+      "mode": "enhanced",
+      "kind": "Ref2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "6a06b10a2fe82d2f74509a191e7332b44210a6adfc4206bcade39a0aea987981",
+      "prompt_sha256": "0dd9055dcd5803cbf52259d3d7cce1f27812df5b881b7a1f13a3d35f8ab28c2f",
+      "baseline_sha256": "21304da7c764b5656a21168acdb2d2be82f91961757d2a344d55ae3c6c7e240a",
+      "guided_sha256": "6c6b0f7be0fa8765df923382d1069c2adbd5dee7c8b1812c642fb268a956686a",
+      "program_sha256": "b3841000522b3977f6e8822ba61a2cbbbd7aa39cdea9be8ab37b28214a90fa3a",
+      "renders": [
+        {
+          "target": "315f7cb0a80607d2eef20e165da3e01b7ef7930648c173c00cc6b0dbd1b80cf6"
+        }
+      ],
+      "input_rgb_sha256": "93e25b9c7c42b4bef7b43678421ef12047e5c0e9b82827c0d04c4d23da212a68",
+      "lines": {
+        "145": "cx=center-travel"
+      },
+      "cut_sha256": "7cdcbd9723aa375d7787522c4352c35db7db978f65b4f206303372bc925e8cd8"
+    },
+    "H07": {
+      "case": "cat1_cove_317",
+      "mode": "enhanced",
+      "kind": "Ref2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "53b486d0df54d6eec5d86ffb4b35b560c4e846790a6503af4411f04c043c695f",
+      "prompt_sha256": "c77118b1a6e734e0324b271d65f63691285be8a2fbf5250239bfafbab640a1a9",
+      "baseline_sha256": "56814b6eb6b11052d70160d8441fa81d4ebfd3bc6fecb483625f89418ce64807",
+      "guided_sha256": "cc1d385b6ef894579bf4533a1b89a5740ad86ec4ba1b328e44f4efcbcee03682",
+      "program_sha256": "3ed12b205a93d7b267a6ef72772480a8f897db9fb0169fa0fbf37b263f5ea58d",
+      "renders": [
+        {
+          "target": "2d086f8ba0af0c5a6df5fe806356c1fd58be6b9e2dd2f4b02a047ebc1bb03abd",
+          "source": "3d00e8c269b91664987a38e4e61a60d8adf8f85a1022760ab9f801f927e50575"
+        }
+      ],
+      "input_rgb_sha256": "2d1a533fef3acc5aa580fcda792e2a987c4761ebf98b80b2129088272b5d4516",
+      "lines": {
+        "203": "zoom=1+.78*ease"
+      },
+      "cut_sha256": "a05ffb2b6518d970a284ef14dbe0b89a52ec38faced0ed7d88d3e9bbc3ea1654"
+    },
+    "N01": {
+      "case": "cat6_custom_mirror_desync",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "6f3028ed5b001e0c701f2185742030ef0c8176102c827f9ff86d941ac6d8bfa7",
+      "prompt_sha256": "27197d154b11e4e51d201c07b9d5300125d24b7fdbf709a7dd483b5fbd0f9d62",
+      "baseline_sha256": "9ae0ac6c270327fed39dededa547fd93c47536874cdfc60abc7f49311b781e05",
+      "guided_sha256": "edd2cbd3f483a5db1504c5abcaf08a55e2cb6ba9ca9a1189d0b27f3618cdcfdf",
+      "program_sha256": "83e0f075f46a3579aac5bee69230571e9f8ae9683868ed09932e5ea6a1c26879",
+      "renders": [
+        {
+          "target": "ecfaf8b0098966f2d0f3f2438986fd1f1f2934de49c42dcd0a362f5ea67cb9ff",
+          "source": "6f138120a23dcf5389af00f3bd1d16ebd9d92282168526043077de8bbd9bb23b"
+        },
+        {
+          "target": "2800e0a734781afb9fd5f96f850ed89c420c71aac46c77e8914d1d8c17c9998e",
+          "source": "3ca993e020615fe000055f272dfeb15deaa0174f66661d7186646bd73a39a46a"
+        }
+      ],
+      "lines": {
+        "312": "away=ease(t,96,114)"
+      },
+      "cut_sha256": "d6c8f6aa5fa3b7866113dec0ac67ead7f44eb3bcbc467e374914184554b957a0"
+    },
+    "N07": {
+      "case": "cat6_custom_bowling_floats_feather_sinks",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "bed2e1a2ca4e453a3babb65ce889a53a5403ec46dd63f63d72dac7586ab4129e",
+      "prompt_sha256": "3d3211642df25220aeafeb4ba3aecff1fe33d875cea344edf12063e75a7102dd",
+      "baseline_sha256": "b8f262c2a8fb4a01264deb38d126e9817aec9e96ef56d3795e27ed4d0c1006c3",
+      "guided_sha256": "3eb98fbcaaa5d611407c2a56b21bae57d079b17874b12a02e907ef2593d7386f",
+      "program_sha256": "3bae8f99b66a70e66b1a70b30103c272f59e7bdb457068060e99fbdfac57eb29",
+      "renders": [
+        {
+          "target": "e78cd9fe3b8f524c80fff4ea36013c68159ab39fef4497bb3fcd8528ede1d306"
+        }
+      ],
+      "lines": {
+        "125": "fraction=h*h*(3*radius-h)/(4*radius**3)"
+      },
+      "cut_sha256": "4cf23dec763d3d75628c56b5b083dd5d627ff8b8d70bb5b80912116072d3c766"
+    },
+    "N03": {
+      "case": "cat6_pwb_345",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "d74547de59455e4f6744bbad88ae325d93fcc98c7669ff0267c6057c70317d73",
+      "prompt_sha256": "14d37e2141d2a60c44a51f114f036932564bfe887ff37ce2f37fc9ee83635b8c",
+      "baseline_sha256": "d991ddf811d11aa8aa45aadc8053b4b535d3f8a440d2d7d0e71c3e9db653819d",
+      "guided_sha256": "8aa3ed3952897e160cbdf66b2814d56bd9c46b2ca15a60887ef7751321d8e1ac",
+      "program_sha256": "88b279805d88fc2fe06788cc7c541fb85fd8c672a85e04f07273f94f8d327187",
+      "renders": [
+        {
+          "target": "8021a15cb3626dfcb3227427772ad47a3c69a138e95f95404cbb0ed1e1c6fa10"
+        }
+      ],
+      "lines": {
+        "143": "c[axis] += side*distance"
+      },
+      "cut_sha256": "e08addb13315a169f7126484fabdb84bf0f68d0c69a5ee71c914e12887686406"
+    },
+    "N06": {
+      "case": "cat6_custom_plate_reassembles_midair",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "32fb0d3d604ac5e49f284375cdb9974b2b6c3fba2e0a5f69d1ac46201ed456ef",
+      "prompt_sha256": "b985b9a68549bcaf9e023f9bdd42c6bf7fdf34d00d749493a43bb0b2c1dd7665",
+      "baseline_sha256": "c0e5c9915769f7279734c5a736f453dd2f33c19c53438d36ba0d30b10c1480dd",
+      "guided_sha256": "d7123593d5ed6eea9cdd13fa28358231d04108742d3e3a167b1c43868f4e9189",
+      "program_sha256": "10d6c28ef3acfa0e5201c93576c8cbe7d556497dd0d05fec31d0119f76e2b602",
+      "renders": [
+        {
+          "target": "7f6e519564c51860bf500e7089bd1b4e4330febedd847c154e9e6e461a791798"
+        },
+        {
+          "target": "edb530b0c9423925aa5f2afd729e12882c2bb96e2fb03b364007b1e77bdbd6ec"
+        }
+      ],
+      "lines": {
+        "286": "pos=initial*(1-travel)+final*travel+curve"
+      },
+      "cut_sha256": "1623c9ceb958a9a966004bbb937cf0930a0ad9569bc27cc79c84777b2983ad81"
+    },
+    "N08": {
+      "case": "cat6_custom_billiard_multiplier",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "5e081cbeee4ad0daf985097dc1a64303de0b32728ca1c091e15c8f6ec528cbc4",
+      "prompt_sha256": "ea780499e50d1a216673381a7c2b316051414be5afc9263395f4bbf32223201a",
+      "baseline_sha256": "c9a21e05e5562ca5cbdb3ee493dc682ecb63a324108e2557ebf275531a4aa314",
+      "guided_sha256": "83f820eab2cf10f3d2ff46c264d67e6f8daabe4a95d3f054e0728dda2dbde1db",
+      "program_sha256": "45e05ce9cec2f1f29bcc70653512bc4dc934b54e6e0aa2d5bfc9a653b20dbc80",
+      "renders": [
+        {
+          "target": "3d398a95f2028ca147694c64f95801e2be85c098bc2ab86adf2fdd0ee4305b74"
+        },
+        {
+          "target": "88c2d6e25ef311b94e25604b9e025e221b77e4bfadc360a2ff7aa742f5655f09"
+        }
+      ],
+      "lines": {
+        "217": "positions = center[:2]+directions*distance"
+      },
+      "cut_sha256": "654121840d54c8249335ad3a79b218d69111cb7bb0cac201d0045729070b60d6"
+    },
+    "V06": {
+      "case": "vbvr_O-29_ballcolor_00004",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "a866f76c3d13d3c25b371eb57a295de6ee03a8536a91a4042dec5481448af5d1",
+      "prompt_sha256": "e71c96cb8500412754c08370d678a484a9af0ef2eacd255fa6b6c92888bb626d",
+      "baseline_sha256": "10aa1b6e0d64f92fac9428574d039cf200da75514a86f55c2f454eb237a25d59",
+      "guided_sha256": "692fb54ede300be8f085b9248df9b851ed4b303922f632bbfde34f03043dc37f",
+      "program_sha256": "8d635f477d1bd5ac87c35c1cb54d21e0798a6b7a6a5a5c827b7f79be6d2cdf43",
+      "renders": [
+        {
+          "target": "144c4fd83f95ca373cb9d38d3a28166d5bc46f404802232086413600105ff50d"
+        }
+      ],
+      "input_rgb_sha256": "3c0d2c572aee296901696abb52f6ae8c2b0d6625499b3afd783cfeebaa9faac2",
+      "lines": {
+        "230": "assert len(moving)==n"
+      },
+      "cut_sha256": "4710bf1e934874981592a7d4785c82ac717f5d40d6f38d71fc913658de2c567e"
+    },
+    "V01": {
+      "case": "vbvr_G-250_color_triple_intersection_red_00004",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "a20ca60db3eb8dc260214ae583f29f875ca38e70d400a795ac82e7521452d742",
+      "prompt_sha256": "57d6ecc8a5f41e59aae5c07d30daffb8906ec8a2d1825181f39831043d53a0be",
+      "baseline_sha256": "f413f2259a5734bbc386ed2095a7f500a58a1fa40bc7e6de84f73e88728aa37e",
+      "guided_sha256": "f8f282786007cfac73c42cbe2c77e123169951472875950e80996eefbd4f2126",
+      "program_sha256": "068af3f90c9be6dba87820ea5fe88aba0a7ef85759ddcf869b21fb3b8252fc35",
+      "renders": [
+        {
+          "target": "bc4f97a950d0e1199fb7c94647873a1655269b856403934d58a97595f4528dd0",
+          "source": "46fe743649fb59f5c462a77ced2f7e51c10ebc3a1dcfe72c0c69f3c8dd71bb38"
+        }
+      ],
+      "input_rgb_sha256": "e418eba0a075afcf2de8fcc64e8e0a9ba7a9387f0f2c1d041d297e07566c3199",
+      "lines": {
+        "41": "triple_distance = np.minimum(np.minimum(da, db), dc)",
+        "89": "draft[t][restore] = frames[0][restore]",
+        "90": "draft[t][fill] = corrected[fill]"
+      },
+      "cut_sha256": "ddf6719652618bb41cd08ef0398a53713b4b3a2b8d7210f34cc27945a63e47df"
+    },
+    "V08": {
+      "case": "scivb_5a8a0eba5bec5fc610cf1ef79ddcb3ac1509ec50",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 20260803,
+      "key": "09cbcd2dac8d47bfe9ecd67f7e74feac03dfaeb1888792435994381a81f2fb1e",
+      "prompt_sha256": "b581ff765fb1eba6d0de7432ac8ff6e813f76c8cb3a9bc0687b34c9a49ffe664",
+      "baseline_sha256": "f166e042ab8799bbe18be03902948ea009411e6648537b286ec9069906852f6f",
+      "guided_sha256": "297e8506e8fd74ed2408b5e542dae2882ff5620b20daa52e2ae7a67a33360c48",
+      "program_sha256": "24f1fa5afa9e9b881b85df70965edd0463283899b2c902fb2bf9ce61969161d1",
+      "renders": [
+        {
+          "target": "1ac384fc0fa3abc51845208f919e5a436d577a132d604d03368d6d90cce68fa3",
+          "source": "74ac5f8698fb8971ea542d00d79036c0e4d3496625edaee85e70723bdc3f65a1"
+        },
+        {
+          "target": "e819ca13ffc0f50f40b1c2b69f505317b9a55fae947cc618905c24b0e5675ff0",
+          "source": "a2504e735ef9c79900b494224af954b422b4ed180cd7f4808e532e5a445000d1"
+        },
+        {
+          "target": "5c12a6bdd702d1539d6fbbe92109ae5bdda6de14185692e48887261bab414c85",
+          "source": "9e14ca565bd33748f6474ca8f82445ee680a4f017ebb6a0428ac047d435a6845"
+        },
+        {
+          "target": "f9fafdec3a975292dfe03deeac0af4cdae0a96940bf0d32290b408439d6ca1d4",
+          "source": "15b13f6d3b2379360ed9a93a8b33ec8e894bcb8c3a72db01177c4b96be90cbc7"
+        },
+        {
+          "target": "82d4f9a4ac54f170f7e8ea91c38ee37d6eeb618cb234d97b5e049824b2fd38b8",
+          "source": "74ac5f8698fb8971ea542d00d79036c0e4d3496625edaee85e70723bdc3f65a1"
+        },
+        {
+          "target": "df993c52e9c3d332dfeb3a51b4f520ca6928d68d8c7a1c1cb23751f90f92f985",
+          "source": "cb66c4d342227e57a590aa834addd985f05afb6fd03e93303e4f64c24c7f6d64"
+        },
+        {
+          "target": "c1f16bcc5c25392e817501e125aa24aaa0e3bd234d272345cc3db6ee9537b19d",
+          "source": "782061fc261762e69f6f5013f6ed394f203e4f668361b5d52701908c53c6cd56"
+        },
+        {
+          "target": "3e2d682ed42bbffec7b09147ccba236925a6837e64e268f92939e3a9243d3750"
+        }
+      ],
+      "lines": {
+        "30": "onsets.append(start)",
+        "112": "x = round((312+120*i)*sx)-gw//2",
+        "115": "for t in range(max(0,start),T):"
+      },
+      "cut_sha256": "2308ae88cba874a06bcbd10d45bb51bb12d938c233cf549fcac2bb9813c97db9"
+    },
+    "V02": {
+      "case": "vbvr_O-39_maze_00002",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "1471020709c1a0cab31ce9e76fa374764d42c5ccd419673f0224994d6f0cf4a1",
+      "prompt_sha256": "2673ce0677d68924614f1ae55a23ce5c39e06433d1ab3cdbdba9dd99cee3aa16",
+      "baseline_sha256": "e48ce8ff3f1eb97291af7bfef485fb606cb3b34481bb9283bf6c8a5c9c62a17a",
+      "guided_sha256": "501b36e0a0313834bdda33eb6ae5e1f4df8e5b00a75a89837e5093337ff28505",
+      "program_sha256": "15034156bff160ff94f3324ab17975f82a9459ba75bda3609a974ff1cc691cf4",
+      "renders": [
+        {
+          "target": "1acd9537ba571183cdbe7e97af9d577759fc506c39ff6a725812efa307305e4e",
+          "source": "89256e2ba894a89ee0cd753cda3dc3cb845642a19cd33018c6248a5e78ba9f95"
+        }
+      ],
+      "input_rgb_sha256": "83f2d6fa71f8c0c081297049dd0e20490c13b80e707a6444f63bcfde78f25bb3",
+      "lines": {
+        "37": "v = (r + dr, c + dc)",
+        "39": "parent[v] = u",
+        "48": "route.reverse()"
+      },
+      "cut_sha256": "5d5e8848047960f0791e7176bea0915a2e571bbd9c989331ad41899e7cb09b32"
+    },
+    "V04": {
+      "case": "vbvr_G-25_seperate_object_spinning_00003",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "5aa908d1abe18c4737b6e0d04822332ea5ad4936db791e07b2a47439386e878c",
+      "prompt_sha256": "bc876fbacbe41ef1265a3a310dac6b8efe3b049c0609b798c5e36c0c80de2c06",
+      "baseline_sha256": "89fe45c64853630712ca83efd85164d48dec9aac6671c1e1d645a7f524d5129a",
+      "guided_sha256": "f1eeb82d4279de31a85f29b459c6a7ed228c00fda95d56c285ad35b82e936e5b",
+      "program_sha256": "a00efdfa9dee11fd148edec65d9945c3c722fff4e9a3fe1ffd0aa651bcd025e3",
+      "renders": [
+        {
+          "target": "0f25e7e5fac9c431b61627853346d3403add8cccc0f9c68368b828abf571d364",
+          "source": "e59170f41a88d072556ea6539222ac0a0286787bbbcbe443cfe924f268c95856"
+        }
+      ],
+      "input_rgb_sha256": "c7494e559776477f912072efbe50edbec03b3e11b8a4e03f3145e8047bce8da7",
+      "lines": {
+        "134": "draft[t][fixed_ink] = first[fixed_ink]",
+        "141": "theta = delta*rot",
+        "143": "px = cx+(tx-cx)*travel"
+      },
+      "cut_sha256": "9013547cd7a87a9a5ba9c39287c949ba25577661d4a8255a2034796c2a22d842"
+    },
+    "C13": {
+      "case": "cat4_micro_coriolis_turntable",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "218cb7996b973b8361df808f73eaa62fcbcc56899315b33ccf66c7a1b50a2931",
+      "prompt_sha256": "7e5d6b243b41db1e3f41505e644622e01e5db2741184976cce09d8ac3ff86be5",
+      "baseline_sha256": "afdc07107a77ce99c842ff131a5ff1074951b61c9424f5995c2dccfdb2d0ce44",
+      "guided_sha256": "41b9e3005bba49c278b3610ed5417bfd8ae1473710b786c23cffcd376e3e29e9",
+      "program_sha256": "0530058e57c90aeb3e5aa1d45c92352045a5a5788cc37465baa6f55820bde3d6",
+      "renders": [
+        {
+          "target": "461e9f81e3e191ea6cbbad317cb2ecda1f07935d2b418cdc89173dcba435864a"
+        },
+        {
+          "target": "7dca4121a730380a8651d93e14ad390da9be9a66fc34c6a8a42a38367a714452"
+        }
+      ],
+      "lines": {
+        "137": "track_x = cx+v0*tau*np.sin(omega*tau)"
+      },
+      "cut_sha256": "af214f7c9fde849d0dec27190b40f579fe1860673e94aa2f60e3c3a2fd2161e4"
+    },
+    "C14": {
+      "case": "cat4_micro_kepler_second_law",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "ca0a44a159b2bfe0baf6f80564127342aaffb386b79c1601d559d13653470e36",
+      "prompt_sha256": "b1e9b9bfc5fbb7a5b408ef607921d60a66fb33da05996fb4041f94c13ab12c5f",
+      "baseline_sha256": "953c5f1fc04426c0e264c380f7de4e20946716f29b4e9ffb97a4bb2ec61ecbd9",
+      "guided_sha256": "28cab09644e0b94026229aaa920778c009ed23357859f20d88162235cd6ef85e",
+      "program_sha256": "f3a254bd2b624fd36f631ac457e16c8d1b1f4c0a6b387bb7b9a99372fc672305",
+      "renders": [
+        {
+          "target": "27fd51165ee868cf68be15d6ad7815d74a86fc25951e4bbe37827b39c654c739"
+        }
+      ],
+      "lines": {
+        "135": "completed = [sector(s,f) for s,f in windows]"
+      },
+      "cut_sha256": "aa11e357619d6cfeb6bffdf4fd8fab9516c0686c8f5ebb23c6f3bb5f246c0e06"
+    },
+    "C03": {
+      "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
+      "mode": "enhanced",
+      "kind": "Ref2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "35a054bbd07d7838fda1594e02465414e45f0f51a8d08d80348225208a79d0b9",
+      "prompt_sha256": "84957704f577b30ca00ee61d4436a891cf34aba658fc640e1dc8ffc0310ad680",
+      "baseline_sha256": "10ee4a64328bb0c3e922b84ff003c6383679b1ee1b421d34f3ee9ee1976ba06a",
+      "guided_sha256": "851a58000ae790d204c88964537a8e737ee3be87862ee238ad001b4c193118b6",
+      "program_sha256": "e17a3ae1ee66c35de3815a2dfffe72df34ce1f79e3f6757e7b3dca6e0740d03f",
+      "renders": [
+        {
+          "target": "cda0e0fdbfbc5e33576c2bd59c5be46fa1365cafea82f986365b2340e37a4b91"
+        },
+        {
+          "target": "8d0e1d22570e760e5d057d3c15baa395a0c6561385e1f0e009d6ed57b50ce5a0"
+        }
+      ],
+      "input_rgb_sha256": "3af25f4b0e81aabfac2c44136f124c2e20d9b201c3cc23e18e2b886093416825",
+      "lines": {
+        "31": "plate=p1*(1.-mix[...,None])+p0*mix[...,None]",
+        "104": "x+=vx*h",
+        "123": "y=ground-height"
+      },
+      "cut_sha256": "8eec888119d30e95dc8a5e477976ac0abfba47b1660f3365d25e59c28ee1dedd"
+    },
+    "E12": {
+      "case": "vbvr_O-75_communicating_vessels_00002",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "84486dbf36a0075cb6eed840a1f8b77d92f7ae902fa458d08b955d23e193910b",
+      "prompt_sha256": "af0292217c1ff0545afc9ccce951c4b5618877890e2f9e0664577345679b43cd",
+      "baseline_sha256": "9898f3a6572d397d49b08a538e6ee82d43dda93fe4a796bb02cafbdea82d1d8d",
+      "guided_sha256": "bd6d23532bedee204a633fb5e884725cad7ed914c015e345347d5a8bbbbb37ef",
+      "program_sha256": "e56d8ef515094d8e234f3e73f47fc6bb21334d228e3f655d8a27a3b1e19f52b9",
+      "renders": [
+        {
+          "target": "cccfe0c207469eec004a640d2dec645f4b6031532b392441304358200e3b513f"
+        },
+        {
+          "target": "d4a378c1811d8d016486b670e5a8d92be1d71c2aaeef821fe51ea2f287d0fd68"
+        }
+      ],
+      "input_rgb_sha256": "bf931726addb2eed31639284bf7f3272cef9cf2f305549775e7ed3bd84e65422",
+      "lines": {
+        "14": "equilibrium = float(initial.mean())"
+      },
+      "cut_sha256": "71991448e29e021f14abd3ff567cc2ec54ffc360acbb169765c760812d55c9e0"
+    },
+    "L05": {
+      "case": "vsb_physics_167",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "a7027ce8ff0020b5488d225ddab0ced0bd01995af4791c8dbae659a9b2cb2839",
+      "prompt_sha256": "32a98b9a375d302a7f72aeb27d54fa78972d084a5317e63d615cf1619032bffc",
+      "baseline_sha256": "a2c6a774f5528277b7aa64cb170a1b9c1d950a675a6f76e68d753c26158bf04a",
+      "guided_sha256": "969097650d593fae5dd5f7a3223a2a07452557db98a52b74f247027d30608ea0",
+      "program_sha256": "46603a5792111e333f8b4b908c9e4a5fef1752299b1aa26fcce12d0d902e0e10",
+      "renders": [
+        {
+          "target": "039ec82006fab45639f447c5ed1ef476a52ec3612bd7a3073e85200ce1c23250"
+        },
+        {
+          "target": "b31d72bd9a9d6135f7ccf39693f5d9ccf8051ea281884c46a38903e30221d40a"
+        }
+      ],
+      "lines": {
+        "54": "eqR=topR+2*(natural+extension)+middle+link",
+        "56": "w=2*math.pi/(17.5*math.sqrt(n)); beta=.0045/n",
+        "166": "length=(end-start-(n-1)*middle)/n"
+      },
+      "cut_sha256": "99e977d1788421e7158a56148ed724a6228de5a2b2b933cd5e2838577cc53c6f"
+    },
+    "M07": {
+      "case": "scivb_6a0e14b2655faeee7128c706760e2b3997722d71",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 20260803,
+      "key": "4828cf1891dcabf20cabc75983e1fdf8bb324e13938e97016eb137eaed720613",
+      "prompt_sha256": "e5e74b927d0533b50e50610afcdbb4f1b5e216fdbe0dc5ae6462b137cbd1c4c4",
+      "baseline_sha256": "cbceb0e641afd0deb6ff7dd63a10e3f671449c2b29afd34a7cb3737db3516739",
+      "guided_sha256": "ed12ed0a99ac968e5b3c8565690afa411a92facfc5e908c69fc4187ac36cf8dc",
+      "program_sha256": "cd4e99e24e829132093be63904a0814ecb113b9a62940f0076cf598dc246b946",
+      "renders": [
+        {
+          "target": "daaceee546ebb8240bafca8ae97f1b073f66c97c868dc4987f3317f26c7b61b3"
+        },
+        {
+          "target": "622700f70c80c56ff2a4d9940049e246f4b687c50ebd52239c00218c0f846d1f"
+        },
+        {
+          "target": "ba644f1b0e49579bddf98926e64faf4e48521939f1688ae7d872ae87d1c6131f"
+        },
+        {
+          "target": "6e5951b946b931b7b811700b4c6592cadca0a81470217e5507db27cce7acf858"
+        }
+      ],
+      "lines": {
+        "166": "inlet=float(smooth((t-244.)/18.))",
+        "173": "dissolved=cv2.GaussianBlur(dissolved,(0,0),2.6)",
+        "178": "dye*=np.exp(-.078*dissolved)"
+      },
+      "cut_sha256": "c3cd2f7202488a85225918ef8a6e41bcf089eabb1a8203659d862f4618b4d4e2"
+    },
+    "M03": {
+      "case": "vsb_chemistry_124",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "6c651890e3650b5c2545330a0df00d16ee7f79df91d6f10acd5cb48b96872595",
+      "prompt_sha256": "9f3d77801470045102234fd8ec19b981e9eee0e7f24f7d4536bdb386ffa4b7a2",
+      "baseline_sha256": "36424ea1bf1ed55cd055b462908f2072400e3e55ef3a118a7ee351135a2b168e",
+      "guided_sha256": "282375d3ab1a7fdc7733339a9dc68ce26239881e7405ebdf96ab0bc9c7d8e31b",
+      "program_sha256": "a0991124934b7143d8e6e6fd384d7640e76d4d3e3735a333b0cd4c8cb9587506",
+      "renders": [
+        {
+          "target": "8342dd5344867a5779302d9378c9aab62d2b16860985ba6e208d818572a0dcf2"
+        },
+        {
+          "target": "80fbb956a2dacb74dc087ed492be7598713aa5d506938e540ea2991ac85285df"
+        }
+      ],
+      "lines": {
+        "55": "oxygen += .19*(float(drive[t])-oxygen)",
+        "56": "dose += oxygen/24.",
+        "122": "green_trans = green_light*np.exp(-2.02*q)"
+      },
+      "cut_sha256": "7fcc7b1767fe4b1c5a35923e6f1c428cc5e63d030d32bac77faee950b3c955bf"
+    },
+    "D04": {
+      "case": "vsb_chemistry_113",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "bf1ef1ae6d7213c6b33a29c3a16220bf611f63464cee328de9fa84ce97ccd5db",
+      "prompt_sha256": "09ec8bb2244aa8c79de29ff06699c69d9063270fba3705e8ecd1095a24a9ddad",
+      "baseline_sha256": "f7f9f258db4bac104f6b3369f5bc12bad87b1795c548fb3b09a326f6a1fcbeb2",
+      "guided_sha256": "1ac49cef50c95675b5a53a040bd9b8b4e1bdb41061d03d0c34923251c73f2432",
+      "program_sha256": "33d947a6218b5d30146faa578af7584aa1a9d33af2f32cca582036622d9b073f",
+      "renders": [
+        {
+          "target": "b16f18906ee470978d70821f631eb97122ba0588975a196033212e13fbb0e449"
+        },
+        {
+          "target": "b4a6f22f5c45649c29c30e3b62e03d48276f69ab8c6a0901164f94ab0ec9f390"
+        }
+      ],
+      "lines": {
+        "85": "rate=contact*available*(1.-reacted)*(.014+.029*heat)",
+        "87": "heat=sat(blur(heat,2.6)*.983+rate*1.65)",
+        "115": "vapor=sat(blur(vapor,1.8)*.982+.19*emission)"
+      },
+      "cut_sha256": "bdf4e9525ee4d5dc838754d69311eae06b17f12df305013f438d95c02132550d"
+    },
+    "T18": {
+      "case": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 20260803,
+      "key": "94c3ac3812a050bc41b5a4e70ef9522c972cf13a8ab91493813b3b1299ee139c",
+      "prompt_sha256": "9da6aeb18b0fdc6dcb9d21466c7109d8cad22bacdc1dd8c43ebe636c9014940e",
+      "baseline_sha256": "19b4704d4edb133df5710ce93d816c3672e563db680843b226add8b15d6c60fe",
+      "guided_sha256": "b6a4ca8c5bbdaae81772eb5d2deb5286ceed9f0c8c852ceb3d46234d95d704d0",
+      "program_sha256": "1db81c4747cf56b8f2e46c376958d159e02b669de91d32187fb5d8607d0fae08",
+      "renders": [
+        {
+          "target": "fe2a6db3f86617a0fefd01e859c0453f0782c6d54e8640adebedb68b2cd5bcb7"
+        },
+        {
+          "target": "546a879cef134c70f31aa8db6502a327f743e5c13ee4e2b6a7a00c5e8a614538"
+        },
+        {
+          "target": "e9e5ecba0310b1be11f86501de632a59e3a561cee12132822f2578a23f6c8c7b"
+        },
+        {
+          "target": "1eb758d0ca8c152cf2492d06f6496f500422860e19bbb45e730a2a2eddd5e115"
+        },
+        {
+          "target": "29bb2b240f12f5855b3e56447478698b17ceef3ae7e92d4e2288e939bbe25450"
+        },
+        {
+          "target": "72b13ded99557228851786264813307260248279f88a8d446bf717a48e123bdb"
+        },
+        {
+          "target": "e597eef01ddfbb56613a256e464a5d9ba56985e78a161e0b8e4271cf5a916403"
+        },
+        {
+          "target": "968fb637f34944a5044fc85a79dad7743b3e7457a88d054c1218b9dc15cf1a3a"
+        }
+      ],
+      "lines": {
+        "106": "y = min(free_y,floor-extent)",
+        "94": "life = 10.0 if hot else 44.",
+        "96": "r = 75.*q**(.79 if hot else .72)"
+      },
+      "cut_sha256": "e58f14ff193a01abdfea2768f478998627bcc04f321e8ab50b6e872e4770a5ea"
+    },
+    "M08": {
+      "case": "scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 20260803,
+      "key": "abb23b328271882c0231f68fb011ecf085dddcb6a1ebbf9fb7722911ef68e96d",
+      "prompt_sha256": "4d399e2b5485782168158fa3785b481f891c46ffb7d07d476b3974f55bc69e5a",
+      "baseline_sha256": "fc2571e76676648dcc511787f50a69d02233f9ed50f41758c4742db5c3fb9e61",
+      "guided_sha256": "4d09418a91d4448c0ce8b62bb54f6483783370fbc2c22fafd2b7f580a928b243",
+      "program_sha256": "a963d5968100010d3bcfcd8f6b109f5b1d69080a6e06110f135a7f575cd236db",
+      "renders": [
+        {
+          "target": "43aff21d53f6c2a7a9fc77efe4c1289e112039e557ea8e0fe6b192e8a1071b47"
+        },
+        {
+          "target": "c7d140c67b6318f50394d5022c1d476786d8c8af88e2407986d20dea4dd56218"
+        },
+        {
+          "target": "20a77a563dc773c096357ac2dfdc2a5be7b5c1309da8e4d608d308aad32b698a"
+        },
+        {
+          "target": "f26618b23369cbdfcb8c0dbeda403e90de06c74229867a1c6e7d3f048c8dab4b"
+        },
+        {
+          "target": "48fa0fc198a7570d49bb8695851bcb7c416bbab7d45705c1de4a698b21312130"
+        },
+        {
+          "target": "b1acece3d91164450cfc2f3c25c585a66028a1f197ee97afb3169b75887b87ad"
+        },
+        {
+          "target": "a8070888b9c5f08ac758731ab67dba63d5df84261c3ae8229c9c1cb0252d2dbb"
+        },
+        {
+          "target": "62f8fc3b0158b4e91014afb34aa71d8450be4b603cec57e8873ad22d2ca10330"
+        }
+      ],
+      "lines": {
+        "178": "acid = remap(acid,mx,my)*disk",
+        "191": "coag += (1.-coag)*smoothstep(.32,.93,acid)*.047",
+        "289": "result = base+(curd-base)*opacity[:,:,None]"
+      },
+      "cut_sha256": "56e8cfab3edc2caffb121652e87d45b22056bb5fda6f26f6447f21a6e2e112ea"
+    },
+    "W01": {
+      "case": "vsb_physics_14",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "cb764225d7bef233e2044eb4eb2d83473659d94f4dd4f548073562bb515a3632",
+      "prompt_sha256": "a280f57d6f4a7eee992aff9c392d7354637946360bec858126d479436ff52ddf",
+      "baseline_sha256": "5fe9ee5aa362474cbf2c16a1f8d254ccda98e2b35dae74530d6a30f953ecdfcc",
+      "guided_sha256": "f733167b913790c431cf569bbefccf3b87c2a269bb95593e836dd630f7d87113",
+      "program_sha256": "65a9dcd60c9b5fd559a71bb9756261876a9debccef407404e2b7fc9953de998d",
+      "renders": [
+        {
+          "target": "975d757041ba26413c52e7e0254d7259c0035b6f608eaa7a88cd76d0e75d5a2c"
+        }
+      ],
+      "lines": {
+        "115": "mode = np.sin(2*np.pi*coord/wavelength)",
+        "129": "pressure = mode*math.sin(2*math.pi*freq*sec)",
+        "142": "target = sy*(78+286*exposure[t])*(1+flicker)"
+      },
+      "cut_sha256": "42c92bb4e8242a4dc8007211ebe4dedb285091cd6d83699e8748585b23979d2b"
+    },
+    "W09": {
+      "case": "vsb_physics_13",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "463dda4064b5153736990c26a7180d1578f87a29a927c2481a955019ae914904",
+      "prompt_sha256": "9eaec006cab93542d137fea5109015d49c9a0b949cef3ea1309449e51af52bc6",
+      "baseline_sha256": "6b25f0083a59d98d250be25dd2b27c967c129b95cfae37dbc0d6157776ca5c63",
+      "guided_sha256": "6f6897d3b44de0ee73d1341f64f038420510695a5925e226a132e27c01d0a68d",
+      "program_sha256": "ed0b957230f89faa1af7bb92df40e59bb0e1e7f1e472e6fbc8c8eb315f9d8a9b",
+      "renders": [
+        {
+          "target": "4d0a8e3580f9afbdfae796a1acfd0f50918346bd9edb78bfd91731556ae15ba2"
+        }
+      ],
+      "lines": {
+        "113": "phase,_ = drive(now)",
+        "137": "emitted = now-age-.005",
+        "140": "oscillation = amplitude*shutter*(q+age*dq)"
+      },
+      "cut_sha256": "aedef13e0ffaa97694e3a1c0904c58321ec588e288e2ab5613cc629d1a37145a"
+    },
+    "B03": {
+      "case": "vsb_physics_179",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "2a5b4ec5d67e0d6811a209bcfdbeb4b7b1f898427f72873a3fa7a88e00074251",
+      "prompt_sha256": "9f4ac4bfeba46df20c71372d09981dddd88329079147b32370958488a14c06e2",
+      "baseline_sha256": "b2837d6dd9e9b20e33f4b5c616b8acca1f8a643a59d026a7830a2fd6ba17b705",
+      "guided_sha256": "5a75b88cf943d895663d5f16e71b2c041c2b5b9bb55c149d8d0a41d41b01ac74",
+      "program_sha256": "5575b2ad9800bb401733e5174ef105cde0c3351482cd3013d41567efe8d3e958",
+      "renders": [
+        {
+          "target": "9c9d499ebc6c1e5b1c2537372044e803a170b9faf834ab95bdf6d6895b3bfd0e"
+        }
+      ],
+      "lines": {
+        "38": "phase = 4.*np.pi*n*cos_inside*thickness/wavelength",
+        "39": "interference = 2.*R*(1.-np.cos(phase))",
+        "40": "airy = interference/((1.-R)**2+interference)"
+      },
+      "cut_sha256": "2f63c86f37bf4df6d3f7fd3cd499c5ff9632015bdb44a54f7aaa752014c28728"
+    },
+    "W04": {
+      "case": "vsb_physics_218",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "56bec650cd4118bdb3b60c4f6244929549f2d60bd55bda435c6c0d4ca0a96b77",
+      "prompt_sha256": "267bd43baf5d9ac99185611c029457e408d57e3c67f34b7b3fd67fa4a1df7056",
+      "baseline_sha256": "689c29c85f696c7e8b86ca6fb3f0d80fcb7b60f5ef886820a848712cd81a7059",
+      "guided_sha256": "68c3855a76c0d2fe4dd9fdb36f9b8997c79e72205e4c5b32d6145aa6ae49718c",
+      "program_sha256": "e7651e1bc526240ab1f201857216bcf0f8156ee660bd7141fa3b3ca5b256fc98",
+      "renders": [
+        {
+          "target": "bd6d5928c1df63815b3d00003fd74592ee3a0532f49dbafb8273fb6bdb050e66"
+        }
+      ],
+      "lines": {
+        "25": "line = np.interp(xx, xx[valid], lower[valid])",
+        "75": "residual = 2.4 * relative_power + 0.105 * grazing",
+        "80": "mixed = src + coverage[..., None] * (target - src)"
+      },
+      "cut_sha256": "b398f2d9b259669ea855d922d5a5bb40ab3a9aad9b5b07f76861dc37ddc09821"
+    },
+    "W03": {
+      "case": "vsb_physics_182",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "bc162d8eaad26f609042e00f4c03855bd0ace9d81351313a976acbbeaeadf323",
+      "prompt_sha256": "97ae34274ee6c09032723a20be231caf504c70fdd29ce66f39b73aa86449b9d8",
+      "baseline_sha256": "3837fada1e52fe73430d76c13cfa8a5230a52f853c27cc5f110560ba64360b86",
+      "guided_sha256": "c408dfa26e3051aadaf90d568a19f9283db57297a32c8109c9850aebff7c9da9",
+      "program_sha256": "5bfebf47481391bb88050394f8a3bd83b0f6fe5ac19eff98eff651c9afe3641c",
+      "renders": [
+        {
+          "target": "71310d5703aebb02090cad55e60912e5767b531add2932ba0b2289be543829ff"
+        },
+        {
+          "target": "00388054dd151fbaf6c39b9a907e8f4511ee8cb20c2db9bbe79b4593a07dc9c7"
+        }
+      ],
+      "lines": {
+        "62": "theta = math.asin(-math.sin(incidence)/1.90)",
+        "63": "b = project(Minv,500.,p[1]+500.*math.tan(theta))",
+        "167": "beam(b,end,.90*math.exp(-.00034*length),True)"
+      },
+      "cut_sha256": "431dc9c234d448258f73ab769d98bf8152520be7387a63a9e1ecf49a09b9cbf8"
+    },
+    "B06": {
+      "case": "cat4_micro_solenoid_field_gen",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "2ffa0a21a7a06c8a66a6f9c525bec02d1dce6f9fb312f93cf6a6a854eb4df954",
+      "prompt_sha256": "ded65057c4afa8001cdd7d04c5e5ce77e46e6929a817c477c07b80d1d8ed5396",
+      "baseline_sha256": "bc7160b711fc6e63302457a3b2323936eefc2db3bbe56560ef217d3349e1728b",
+      "guided_sha256": "691ff13e2a046f2477cac4255622e39b4fd44fef85abdb97a895457731432e83",
+      "program_sha256": "0754326c1a2a50c33676aecb70d0c027b58cd821847fd20c8a11e3bec573ce55",
+      "renders": [
+        {
+          "target": "97ca7503b9f741ec0fc45fbdc60d317994fd32c8d6d782646c6ec1fde79e3ef8"
+        }
+      ],
+      "lines": {
+        "208": "field=np.maximum(field,bore)"
+      },
+      "cut_sha256": "0d7acd141d081119d66ed852291265a157242d4061bcedda9dc629f0c12d0e6f"
+    },
+    "L06": {
+      "case": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 20260803,
+      "key": "74d4d7cf558b9072bbbc9fd23ddcfc1404b0b227afae05b31ae6c7538aec6cb9",
+      "prompt_sha256": "816dd05bc9246f15def0353fbf3588217f72bc9687c5545e62bcd23a7d73d589",
+      "baseline_sha256": "d6824ee0bb793d0055c8e3f800dc963bf22aa6e65f26abf80dbe36360fb3e0a9",
+      "guided_sha256": "ee772dc8fccff2f56f70032ea666b6d13b46836f05f4f547f38dac6cf01f3c5c",
+      "program_sha256": "75f9de9928b11506ccf125fbe02e5d3b6d0962ed5057d71361ef41d9088e7b4c",
+      "renders": [
+        {
+          "target": "809a35d5493aa4a61606e0ba818af8ae0f20ca539a0738fefe4891e539c3d197"
+        },
+        {
+          "target": "3416b2bbd9f66a56b5f65b7dfefe49c280d5b051a047bf56010fd0fce33e5a5a"
+        },
+        {
+          "target": "187c507d70bbd0dd58a6a5661644713ea76e5d7cec15a6614a2b2e8d751f9a7d"
+        }
+      ],
+      "lines": {
+        "60": "ref = max(refs,key=sharp)",
+        "88": "off = frames[ref,y0:y1,x0:x1].astype(np.float32)",
+        "158": "put(t,x0,y0,unlit,a,0.24)"
+      },
+      "cut_sha256": "58da1e66692c72d6dc0485ec9be0f33fcd2c549abc916b032a4b8ab22415deb1"
+    },
+    "B07": {
+      "case": "vsb_physics_47",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "edaa1f748a8a11429033836afb135568636c76852dccdd34fe16da9e2def3112",
+      "prompt_sha256": "53421af6953cac3db1d3980a6e23d943343067d98fc39b7afc2e64bafa0b75fc",
+      "baseline_sha256": "324e37d439b18bb1b87bc84d62b0d5fbe4b208867aff3a3834673193586c333b",
+      "guided_sha256": "0ebac035b16272ec6784e768352f102fab0f9eb181f9056973566f578271277b",
+      "program_sha256": "7ad000567578c16d7810597928c5600c170a5b2f9102c54494f9d293723e05dd",
+      "renders": [
+        {
+          "target": "1043d605b5a5067bd9503fd2b1ec0b5a1e12c4cdea9059a956b5481c3af48ad4"
+        },
+        {
+          "target": "b8c306b2ffd006a70b8e65154e7646b95e60199ee47ef7825740a71827c2c5e4"
+        }
+      ],
+      "lines": {
+        "207": "glyph(t,hp,True,alpha,8.,hair)",
+        "217": "glyph(t,end,False,alpha,8.5,latex)",
+        "198": "q=p+(22+26*local)*sc*vec/dist"
+      },
+      "cut_sha256": "217608bd991889f98d4a276f88ad4a59dc346662afff7331de484a576aa06ea3"
+    },
+    "B10": {
+      "case": "cat2_em_vsb_228",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "da8691182fa3ffa8e96212ff12862fe9b2e2f43f5983c078c8aff975981a59e5",
+      "prompt_sha256": "4183b7223874555f553c338c8cd6f91f5e29fbee9bfbd5ca8d28295f2aa29e52",
+      "baseline_sha256": "96c64db3538a153105534ede2ccfdcc8796da6882269ed134fe5787df5809f28",
+      "guided_sha256": "394ed89c5c10e00d3c41a019cb51eb3499e2dc91e451aff77103297ef52a1b7f",
+      "program_sha256": "08ea0d6ae98d36125af5c2e2f4090ff83526d99ad2826fd3f6600857dc95acad",
+      "renders": [
+        {
+          "target": "4174a4a20080303417d5090924684efb41e51669356dc125b5cfb8580c2f7d2b"
+        }
+      ],
+      "lines": {
+        "183": "dx = mx-px",
+        "187": "strength = weight*q**(-2.35)",
+        "208": "px[free] += vx[free]*dt"
+      },
+      "cut_sha256": "544e061acae989770f8f858c78a73ca1365626f3c29611300c338ac59fc9c4a4"
+    },
+    "L02": {
+      "case": "vsb_physics_117",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "aa990b293c297a44b924c21f0faa85ec594e0c56a26d347369de30ea9fdd6182",
+      "prompt_sha256": "981769a1f95ce963e99d58d8bc6ceb36018b3176c1c3fc3eb7ba5de0aa595f14",
+      "baseline_sha256": "21419f1788ecdc597611fe75190307aee602b3adca13a401642b6ea7a7f0fdfc",
+      "guided_sha256": "99e6e8718019df96d4f0184a95df1a008188abffe1af21c36259679e058b27b8",
+      "program_sha256": "b3e6e8c3d39b9a467f7954dbb7be12e3c0ffb439084f61cede153ae3c32ddda3",
+      "renders": [
+        {
+          "target": "8362a4aac6a7f0eae6b67120552bf68389e16e9109bc9a7250c27aa4c483db6b"
+        }
+      ],
+      "lines": {
+        "133": "gap = np.maximum(cx-outlet-dx,8.)",
+        "137": "ax = 30000.*(gap/62.)*(8200./r2)**2",
+        "153": "target[t] = base+dx"
+      },
+      "cut_sha256": "40534088f4e45c451d4243242787a90a3ce7e01c4aef14c7c133507c26d47176"
+    },
+    "M01": {
+      "case": "cat4_micro_covalent_h2o",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "c093aa356d7fae3d6d63523a05703a2155ed48863663d31bda6550caae949f88",
+      "prompt_sha256": "43fe7b38e569ad04a5cf6e987c41929d1281b3925d6954fa13dcc5d16e94312c",
+      "baseline_sha256": "55cddff8860e70a0fb5ed4d6022a1fd4a60e5b30c9bdf38b3f246b75d7d77d7d",
+      "guided_sha256": "8ccb22f27778e396d010e8f1b6a907fefae9007a866f8ae8c3e01f56fc35438f",
+      "program_sha256": "02a8e12cbd2ca22895e1a51a26e35446bb7cb19f0bbc0e0ef5afd1357f1c4841",
+      "renders": [
+        {
+          "target": "a20d607fe90e921918980c97260e177b84811547424c7404826ce982efdff276"
+        }
+      ],
+      "lines": {
+        "63": "theta_eq = math.radians(104.5)"
+      },
+      "cut_sha256": "0283380a759bd3410698f7e091b6273b18a9f03eff2b7230ca56a0e12b4d3bd4"
+    },
+    "S04": {
+      "case": "cat4_micro_mitosis_phases",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "b98b83e5a9b7d22330de7d7926f37dea364bfa3b64d12bba0b4b72e164530c5e",
+      "prompt_sha256": "c2e28b5a9026e59fce2d73b447cd9c7d60b9ed7b8cd03a8d72d9c4a26e597f9f",
+      "baseline_sha256": "45ddd9b1bb9dd1d3c2b36543de1fce9dd710dc3186edf6856b8c7569d60109df",
+      "guided_sha256": "0876c0a2f576ad7a6fd8bb453ab7bf896a15a94ba5b4924160385f888258fb1b",
+      "program_sha256": "dfa8d6b7c7e16e500b0f99f88d47abfe4cda5cfb222fba6cb82d0a91852ccdf3",
+      "renders": [
+        {
+          "target": "f4c925f776c5fedcda16f463cac4486c5d5a029c2af69d5106b098a8804b3bc9"
+        },
+        {
+          "target": "e8bd4f59748828ff58289237232e5aba4cfc3d36178656fb37ed8e91714339ef"
+        }
+      ],
+      "lines": {
+        "195": "kx = cx+side*gap"
+      },
+      "cut_sha256": "73f8e0e72a2de50768dd950d7837b09f739caabc49dea61b42d11f7754de52ac"
+    },
+    "T15": {
+      "case": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 20260803,
+      "key": "9fcbb923c4f15801e328bba471f454c4ff940611baa640a1191d55cb711ba44b",
+      "prompt_sha256": "e30b106df576fb61e86f2300315fb68929963beda8ff4cfaaffd6bf800078772",
+      "baseline_sha256": "0969254944e6dc1706bda920f55f4af0113e12675b20a6a863c24d0463cc1fda",
+      "guided_sha256": "ab93bcf6013b272fb50b7d3b083f15e06921e785330c41036e52d9dac3400e8a",
+      "program_sha256": "e831c884aaeb3099a108cdab2f93234f933c4cf1b240a40ecd529a89af3ffed3",
+      "renders": [
+        {
+          "target": "5237cb5cfb3651c52d7bde762c18af2eb46066165e38da06164cd630671c32e4"
+        },
+        {
+          "target": "420d1fcc959cbb360056368443a8c4317406566157030d9af38199c50a92412b"
+        },
+        {
+          "target": "3f7ef19a9555f3cb8ec462be0614685564845e69f9abf9eacf4afd4c7a9058da"
+        },
+        {
+          "target": "cc6699cb0c429e97e489b81c2758240de1aedb5b9c1ee48a79686cff73958cc4"
+        }
+      ],
+      "lines": {
+        "93": "conductivity = np.array([0.040,50.0,0.15], dtype=np.float64)",
+        "95": "visual_flux = np.log1p(flux/0.040)",
+        "129": "origin = first_tip - speeds[p]*t"
+      },
+      "cut_sha256": "20ec00c66b7f65911e985a5bc0de368c6d8ddb9f3c6d90274c71ae4a0bbd245f"
+    },
+    "S05": {
+      "case": "cat4_micro_bohr_photon_emission",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "5607fefde9b5fe2fbfa7d239ec0c7106688a8c48faeab2e98a84c3109b737470",
+      "prompt_sha256": "98143f369d5c402b0c5630009f5b5e019e844ba0fe49373750f53a1eb17b7548",
+      "baseline_sha256": "2f9df7a00d2fc90128894f74f42eefdf5bc3f5201866c36ade45e5adcb87dfa5",
+      "guided_sha256": "247d82f79faab6fab7945e0d701f0f80417324ff572a29465a5677c4ea4622a5",
+      "program_sha256": "77fd7877eba9c407a90616f9e87293a24c91dc62af15f8e9179b1798b3680514",
+      "renders": [
+        {
+          "target": "1d5f51004693c16328bc2f9c60c0e1679237b4293441ea20d3d460e493fb4502"
+        }
+      ],
+      "lines": {
+        "185": "radius,angle = state(t)"
+      },
+      "cut_sha256": "85fe2e2de965eed7def74eabcd0ef5632aef8cae8d69ac01bc16e33166e200d7"
+    },
+    "S06": {
+      "case": "cat4_micro_fission_chain_reaction",
+      "mode": "enhanced",
+      "kind": "T2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "249e569fc85db200557f786cad40447d8f18e2bf64e50b49e9a77713fd16ca71",
+      "prompt_sha256": "6afd87c7a2a5072bd72a2dbbafff2b16e39fbfa726f6cc9725fff8f8f62ef2c9",
+      "baseline_sha256": "6f20ffd016b333859afa2e23d4aed1b97db3066857d187a21d2817d08dd408a8",
+      "guided_sha256": "d575a3c61611832461e5a2a4c305aa6d4361319d734864a3789958ee7fdce0d7",
+      "program_sha256": "4cc5fc5731f7b4488f122ec0db382594c97c1d3b9dccbb8c06b4384096ea925e",
+      "renders": [
+        {
+          "target": "0fb2ebc88c3431c593378a4cce2fb858ac023bef5bd74075deda8196db6e013d"
+        }
+      ],
+      "lines": {
+        "321": "neutron(t,p,c,51.,5.9)"
+      },
+      "cut_sha256": "77c0d5fea61348537c8673188bd21e62e272d7ce62fff0713c9b441c677c6801"
+    },
+    "E15": {
+      "case": "rbench__common_manipulation_0027",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "e41296722b17f92c16a838df71175a5cc53c5cfb486e594f586bae63b245afda",
+      "prompt_sha256": "88fc05a88b510fe5552a5f8862927b3d31edd50b80fc51f6343e23d6978bc0d7",
+      "baseline_sha256": "6b92b50a08593a006b1492f2a51e76fb46f1c922305dfb06ca6931fd3a0ba375",
+      "guided_sha256": "39c5e9c4264149d80354c9f63931eacd69436e7b37f565b20f2fe73ed80bc4ef",
+      "program_sha256": "886bcd367b27d0ba257cb1b7d27d388c73e684f0da4848f082e2f35e0f0d5365",
+      "renders": [
+        {
+          "target": "47366f42f7efb8891b195669dfdc38c1e1195183cb4bfc6c355900a80e601933"
+        },
+        {
+          "target": "db844c4f11406b9d5b1bbb1f47652cc8509128b11ee36e791e03cb45b288fa25"
+        }
+      ],
+      "input_rgb_sha256": "95d24d18ad1df23cedb38071e843a2838182824a5a9e3c5985fbd01d093af643",
+      "lines": {
+        "205": "cy=yl+velocity*dt+.5*gravity*dt*dt",
+        "210": "theta=math.pi*u",
+        "252": "ax=cx+(w*.5-4.)*c"
+      },
+      "cut_sha256": "d73e7e8d9228fdd1c4ece74ae5b2727f3110902deb198d22b3ece5e0739f0e42"
+    },
+    "E19": {
+      "case": "rbench__common_manipulation_0039",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "b1dfa03a40bac95d1a1d96700c1a049e9aad9fa13b4b83eb3425a33d84b73bf9",
+      "prompt_sha256": "81fc1966639586133bac0d865722a7be37e60b5215707b5ff860385ed4fc4168",
+      "baseline_sha256": "316ca8a46238bf1a35ca76d9e14b1b066e1e3e8505a6f2b595eeeb7f20706897",
+      "guided_sha256": "59d68def1e07c450704a77d74e90efea2a560f1d288b673b9e459037c8d24893",
+      "program_sha256": "c9866cc8bd5b94d4bcf453b9c8475dd5b2a6486a8753f5cb70d9ae412ca0dfe1",
+      "renders": [
+        {
+          "target": "fcb23e598ecf9d409fa5a3926ff62b2880a7e601d2a8931a488887cc0a882e62"
+        },
+        {
+          "target": "0acefa072dbcb3e3d0f215327fa0ab270850b10401fa77a6ba09f03f36d4454f"
+        }
+      ],
+      "input_rgb_sha256": "354d47e24ba9c734ab71bfe533973340fbc3ae4e052cb0044f95e4794cd04302",
+      "lines": {
+        "162": "angle=math.radians(96.)*p"
+      },
+      "cut_sha256": "120758cfad0c6e02c64a11f5256f541ca5acd15c033a52898e9c9e43c6ad9803"
+    },
+    "E07": {
+      "case": "rbench__common_manipulation_0046",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "45fda9f7e84e4855b24f83f0f8a7b6590949c1ec64bb4b7dc56f130b98648cfb",
+      "prompt_sha256": "109e7fb02318c17f407238cbbf2914b2f3bd38be11742a72fb9dafc1d1944d74",
+      "baseline_sha256": "16c35c7be62d7c773f11ef9b9d373a149a6d96893f2210c3345e65f8ba372252",
+      "guided_sha256": "bc68842e9f75457592c6e4eb6c94e46cbe7c31fdd0732df4b1610076765d58f7",
+      "program_sha256": "7986a29ac429cf7891fe76b7b3e655b88991c9b5188c12ab30eee0b8aa50a9bd",
+      "renders": [
+        {
+          "target": "cd433972c633b495ddba40b89ce5e6ee22a3cf4f3be4244a8406e5cd353fc08b"
+        },
+        {
+          "target": "5fc862694a9c7deef6c590e2bfb8451f1a2f53c1b5ef8c5e2103ad4017b0e085"
+        }
+      ],
+      "input_rgb_sha256": "1ecae20d033f12314ed1a6d1319d26224434722e9bc4541e3be8de4a9e095147",
+      "lines": {
+        "87": "length=np.hypot(r-l,d-b)",
+        "112": "blend(t,wood,barrel*fade*(~protected),.52)",
+        "145": "strain+=min(travel,8)*contact*.0135"
+      },
+      "cut_sha256": "ed0f42c13e05288532ddf931890bb89624cc690d4324dfa752c596aed7b68850"
+    },
+    "E02": {
+      "case": "rbench__common_manipulation_0025",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "9d07bfcd6975ba74a5f29395dea2fbbac6109a9d2cc992917cbacad95db08888",
+      "prompt_sha256": "a9db7ba3eaf080a135edf0e7f33d32a1abb4642445611488f1f88bc76c8e7fc5",
+      "baseline_sha256": "430edffb6b64fb20b7b7a1623bb536d8c6553f913f4269d9dca440568a60a231",
+      "guided_sha256": "306a5c51fbccfdb4adf4881e30866b4328dd1f616dddd85761a013cb4f5339f9",
+      "program_sha256": "81e900c2eca44061bb9084155a58c9755086a6582594d10a8756b4f7ee1aca65",
+      "renders": [
+        {
+          "target": "8988eb3918abdc39365b8d9ad5a4627284f14ab4cafc27042371a578248c6ae6"
+        },
+        {
+          "target": "a05981e2b237b4d9c14d85efa36a704304d46b387c73af8824a68050469e14eb"
+        }
+      ],
+      "input_rgb_sha256": "4bcd8d9e93662166a7cf12eb41d9269aa892fe7d2039d244cbba9c883c88e4e3",
+      "lines": {
+        "263": "a=angle(t)",
+        "264": "dest=contact(t)",
+        "284": "final=render(math.pi)"
+      },
+      "cut_sha256": "c47c29f3bcd7354e47ae3d82c1e9f4a79d13ac5f36394d8c427536135458db74"
+    },
+    "E13": {
+      "case": "rbench__common_manipulation_0016",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "258ed67246fd5cc76e0a2f9a26956173ff496b6d50aaf34d70fec5f8b382719d",
+      "prompt_sha256": "8d6e1fe5217b1840ecf20b5f1603f9f93a6d134cae2d2af6869a1d2bdeff9141",
+      "baseline_sha256": "b0c1b0281b7cf5217e671ff742a5c1011bd1dbf16c49316861653a70e43c152f",
+      "guided_sha256": "a93cc85b087ca552ea5a191e3115f6f7271640a47590072f8a13bae572e11546",
+      "program_sha256": "782fc7b7f7291cf802a96296ca1538bd699a27a08a6b03f183fa9ab39455ca45",
+      "renders": [
+        {
+          "target": "652ddb94ddcdbd2ed25edd8d2230857e4e0807946ac4626cca291f75f743063d"
+        }
+      ],
+      "input_rgb_sha256": "e82a0a7902bb5f3ee4cb3529d4fadb02ee75b3b9e1f69123c6eeb895cf11254e",
+      "lines": {
+        "159": "release=ease(96,104,t)",
+        "160": "travel=ease(100,118,t)",
+        "162": "angle=-1.72*travel"
+      },
+      "cut_sha256": "ab47ddf5edac6f9430ae1818cf80e2a26c41f73b1072e38abfa227f94ce722b8"
+    },
+    "sim-F01": {
+      "case": "F01-tank-exchange",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "a60e433e80f94c01506de8cd225e1edfb623f0f79457ae896c187c25d620cd93",
+      "prompt_sha256": "d3ca87c3ffc9db5840b6a57baec4fdf70a23980689ba2d63b4496ced27849378",
+      "baseline_sha256": "1fe4f3d5146228126bc83fb7eb93a01839b32139a698f08f670f2b1655019374",
+      "guided_sha256": "6fee5400317c8020432b4fae26623f47d1a9c9e23d49339b5bac5d6be7b2af14",
+      "program_sha256": "5d288281a78464b79cf984416af52bef203f628df2ad1e5e358101010c371454",
+      "renders": [
+        {
+          "target": "be67f12d1a0a14a0644f1ea85e4ad1f77719e663ca7849938ce41849e7bc9c56"
+        }
+      ],
+      "input_rgb_sha256": "92e1c8766b798bc6e16d11f21eaa95b7e78b2c714611e2bb824fb6804a93039b"
+    },
+    "sim-F02": {
+      "case": "F02-dam-break",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "a08b6dc7cd85fc12eb25f016b14c19ec25d9865a676d20a3acfcc5b81723993e",
+      "prompt_sha256": "0eba6b09d995d836e8516973efad1aa129114d4c6ea60d166e02b0dda44d1d81",
+      "baseline_sha256": "0f04d27ef93726705d2501d3958138f0767090503dc12731c46246aced920c6d",
+      "guided_sha256": "c1cfe9a485d1ba7a7fb245ee56c1afe4a4f8847931e96541a3eee53668d66b26",
+      "program_sha256": "b25f7c45c788083b762272c44ea6ce485f0b604fc3354a81da719e4b608023bb",
+      "renders": [
+        {
+          "target": "a0828fee46757c44cfa80efd51d1da3aabdd5a66ab3c3ae8524bec2fc5f78c7b"
+        },
+        {
+          "target": "2e4c79a757bc88bc39323ee7c50c8c8eabcb8c6d748112fc3a9a8c1fafcd6a72"
+        }
+      ],
+      "input_rgb_sha256": "6c352c83da81b02354030ff9be3c8f11010118896820a384d45f883a2857308a"
+    },
+    "sim-F04": {
+      "case": "F04-droplet",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "139405e824cd3f910a5be7e2ee67d0a412157cb2892a1c61ea5d7c3a910909df",
+      "prompt_sha256": "d68bda27e1f3acd0dcfe60525de3d983427ffeea33da4c38a5439753d64b121c",
+      "baseline_sha256": "7ddcc6aa1a53456f39a32e6aa617ff7b5ff543b92a43151b75d2bfcfadcc259d",
+      "guided_sha256": "ac049b984e30d83e211ab4bc133f27dd2260e3ae5e8cf1053926f94b4300952e",
+      "program_sha256": "5af224e6f355dcd535c130897dd55cfa625667d1c7b9f90f4ea877b46ec63359",
+      "renders": [
+        {
+          "target": "0f31573ea6285252bf9799f8543fa3692c3e7f168515e7b17319654bacdc1d96"
+        },
+        {
+          "target": "8e0acff93dc52e48a9e0b1638a63fad2295d691a71e6b85e1a5f48ef88068ea8"
+        }
+      ],
+      "input_rgb_sha256": "7a24b1ae6c16e2c26c408bf7830ccd7ed6d275c5ed65d9e78d5ab6174cdd5767"
+    },
+    "sim-A01": {
+      "case": "A01-cylinder-wake",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "b4eee4fd327309549409757f6e7208c61242a7491aa1e44291cc9e0538230c76",
+      "prompt_sha256": "3dc5aec43982467879d9a3a4fc927e35072be2f50034c3f44a0b9353e0520489",
+      "baseline_sha256": "1702d61c736904fd3fedfef1147a44c584a3194d2e8662d777ee3a082bd61b14",
+      "guided_sha256": "f9917f8f73341568970c93f7dc1ae34c887c40d444d8b4a7b7eee4e9bdfae520",
+      "program_sha256": "707bf8cb37f9e0c2440ec175c4bfc6cf907078215b3bdbe1af895173821a6676",
+      "renders": [
+        {
+          "target": "cba7f650d4d34957069389fe4758e4ade5dcc3f56fa33e8cea4c5b6521c67932"
+        },
+        {
+          "target": "19331f7558398e59764ded948b73c595be3b9ee41c90da1577e9c5dbbab19ecb"
+        }
+      ],
+      "input_rgb_sha256": "104adb9bd83a6ee737775af113f53e9282386daa34d1ca595e8da57c650489f3"
+    },
+    "sim-A05": {
+      "case": "A05-windbreak",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "aaa4cbb4d4139ecece531c5571a83e49d827d3b0c5084d8c2b1c77087406a0f8",
+      "prompt_sha256": "b959e2e23d83b58a745fe7ef87a5a46669fe16f6a92ac5499ffaac29585f762c",
+      "baseline_sha256": "6d293fd48ddb5a2f3706c346c49a8ffb976fcb0d59345d0dd0e1ae663873ee56",
+      "guided_sha256": "15fe9258016523c325f090f36917d7820572bfb034a47e734d12f5fe14b150d3",
+      "program_sha256": "a0c4ada3080eac18fd8eadab86e625d3823f0a1305513deb00dd8abb0b014246",
+      "renders": [
+        {
+          "target": "ea9e050188e07e33f3acfe170964f28721628479ac77470625476c2b69551abf"
+        }
+      ],
+      "input_rgb_sha256": "12d455e393a73756dba16fe2c6a42b222d9224ebd783e181cf29728e87afb209"
+    },
+    "sim-P04": {
+      "case": "P04-pegboard",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "c513fb009fb15140ef205e817bdbec3c260b4221df4bec2ba13262f7704975b6",
+      "prompt_sha256": "e46cb1745ca5f410b7436011e65f646c936168fee3d76c0cac96e8edbfb291e1",
+      "baseline_sha256": "1091c397e3922819df5ab7637f608889351fcf9ed71813f0ced29d9a6dc3251f",
+      "guided_sha256": "bfbe6eafc17619376e3fea9ab319ab874f0f90873cf1c02e202f02ff627166ff",
+      "program_sha256": "0bd21a1ebf5416da1f875e5415f5fa981e1187025b7e039bf449d6a47a1dc723",
+      "renders": [
+        {
+          "target": "fa6943cd9b616de28ca55d0ff404bb9eec489104b37a9e8fa89590d4cfac2c14"
+        },
+        {
+          "target": "9d735f28742bdfa6f395c04bc1c24a162538d364c997b586da0bac29d671cf60"
+        }
+      ],
+      "input_rgb_sha256": "66fc6f815a4d9ea7faea31835b3ab07fda6bfb8f5260677fd7429636e55f656c"
+    },
+    "sim-M02": {
+      "case": "M02-moving-load",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "36d9c9cc14d610f03e053f0f3248828890c5e2cf401274fa4ee288b9814a1e0a",
+      "prompt_sha256": "dc0f2a107fcb2cfaca7a071101b1bf37445da4d1869b6bb1ebbe8bde80ed6b4a",
+      "baseline_sha256": "09a0c10885ac01a2467267e25c9d033b6fd64fadfb0249e0d12f160a2121f05d",
+      "guided_sha256": "3af30b569c30fb8f7c60e67f94b682c462b66cfad36f0da4c4a3dd13865d8575",
+      "program_sha256": "edbbb4bae13b4bfc3c6bdd8cba9fb3e8e5967f576f5b874682cdb9494b8024ea",
+      "renders": [
+        {
+          "target": "f677a0192150fa76d2b32e2c08f876d1b2deb1b2007a0fed6e57d18e3e4dfdbb"
+        }
+      ],
+      "input_rgb_sha256": "81b6a92bff37952aab70ab4329dc7aadc05ee9a5bf2c4675c572ce2288129d0c"
+    },
+    "sim-M04": {
+      "case": "M04-bouncing-ball",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "8493f9682e658b4ac0162c0453d09778baddb79efe402af3fe305c3b52139a64",
+      "prompt_sha256": "07f770c4a78658bd4d24f71b76dd4edca40e568db3e6ecf8bf1c235344715cd6",
+      "baseline_sha256": "ee04322fdc230caacbb055e078184b4d90b5d8d82b6b61689c85e332969f30a8",
+      "guided_sha256": "87e721df9c6b2bd942dffdb0e18069860c3bd1783eb641fbf31ade58b3074147",
+      "program_sha256": "95b54de7909bcdcbca6664672a82b3377b6f3f19cbcd5569882c1bb9133bf1fa",
+      "renders": [
+        {
+          "target": "661f1146cef0992bc95986161cd98bb913a0feaa0ce061523a59815d6a30b05a"
+        },
+        {
+          "target": "4af454ace1220c3214af12ccac2d0c64113df7aee7cab9202bebfacfb7a24cb4"
+        }
+      ],
+      "input_rgb_sha256": "8253ea5b986521ff3fd2e0936438efbdda5e4a27a4358073d299e10611569c71"
+    },
+    "sim-T05": {
+      "case": "T05-hot-pan",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "f4cd5acc14e62562f3a685127f63e346849e5f81b2fd12e99fac2745a13071d4",
+      "prompt_sha256": "eb6e36a5e01212bb818c3e52752699158aaf7ddad8f487152bc40a96886d4fec",
+      "baseline_sha256": "b6b5e05e6b125462acbb066f211fd67abc667fd72d1de7b745143c810dbe03ab",
+      "guided_sha256": "d3d81cd211c6eed5ccd05880b4fb99591136d647cfe9332806fdd7d7ba20ccb4",
+      "program_sha256": "d725b961be00fbb6bc76089ea56dd2b023a7d6085b9d78bf35936c729386d035",
+      "renders": [
+        {
+          "target": "b0d48d6eedce2d31320026cfab58d74220dc82abfcb034d39e30173ce032f1fb"
+        }
+      ],
+      "input_rgb_sha256": "b234bc51d4f95f48d121e68cf3e1313ec05e098488f4dbed74e9643ab9cc1b78"
+    },
+    "sim-T01": {
+      "case": "T01-spoons",
+      "mode": "enhanced",
+      "kind": "I2VA",
+      "model": "gpt-6.3-astra",
+      "seed": 7591,
+      "key": "7be61bdcafa32ff4f5b614145cd7cfc88e8460e0e602b9775c025a532df5e24c",
+      "prompt_sha256": "ee9ae98a807932479a9adaae9fe225b5ef0ea0e28b7dc571f3ea7df14a6383e0",
+      "baseline_sha256": "fb1a246e2301952b6cbf879496281a8894f54373aacec261632e95de90b50969",
+      "guided_sha256": "1524d1c9735b40114a556584600f059355713b1387ed05ba59f2e0503bf12d61",
+      "program_sha256": "9c5f077415e51eff2b33fc98a1c87f20e34169023f7c6d10b5bed71e2809099c",
+      "renders": [
+        {
+          "target": "c1ed9200ac336daeb752b00ac1564ff13badeccf08fd2fcf32835e444b9f8cb7"
+        }
+      ],
+      "input_rgb_sha256": "7223529277a1259a31799e9224c657eea8113253e1ac473c4cc1d1efc655563d"
+    }
+  }
+}

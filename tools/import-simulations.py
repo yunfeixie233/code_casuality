@@ -2,7 +2,7 @@
 """Copy the selected Physics 25 cases from a VideoCaP work directory.
 
 Run python3 tools/import-simulations.py /path/to/video-cap-v1/work
-then node tools/audit.mjs and node tools/bump.mjs. Only the four finished
+then verify-prompts.py --write, node tools/audit.mjs and node tools/bump.mjs. Only the four finished
 MP4s, initial image, thumbnail and public task data belong on the website.
 """
 import hashlib
@@ -45,7 +45,12 @@ def validate(work, case):
         files[label + ".mp4"] = movie
     enhanced, raw = records["enhanced"], records["original"]
     assert enhanced["h3_prompt_mode"] == "enhanced" and raw["h3_prompt_mode"] == "raw"
-    assert enhanced["prompt_enhancement"]["instruction"] == raw["prompt"] == task["instruction"]
+    pe = enhanced["prompt_enhancement"]
+    assert pe["instruction"] == raw["prompt"] == task["instruction"]
+    assert pe["model"] == pe["details"]["model"] == "gpt-6.3-astra"
+    assert pe["mode"] == "enhanced" and pe["kind"] == "I2VA"
+    assert pe["prompt"] == enhanced["prompt"] and pe["sha256"] == hashlib.sha256(pe["prompt"].encode()).hexdigest()
+    assert records["ours"]["h3_stage1_pe"] == pe and records["ours"]["enhanced_prompt"] == pe["sha256"]
     pair = raw["comparison"]
     assert pair["raw"]["settings_sha256"] == pair["enhanced"]["settings_sha256"]
     assert records["ours"]["h3_sha256"] == enhanced["video_sha256"]

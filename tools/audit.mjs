@@ -20,12 +20,14 @@ const SITE = sandbox.window.SITE;
 const cuts = JSON.parse(fs.readFileSync(at("data/cuts.json"), "utf8"));
 const outlines = JSON.parse(fs.readFileSync(at("data/outlines.json"), "utf8"));
 const simulations = JSON.parse(fs.readFileSync(at("data/simulation.json"), "utf8"));
+const prompts = JSON.parse(fs.readFileSync(at("data/sources/prompts.json"), "utf8"));
+const teaserSources = JSON.parse(fs.readFileSync(at("data/sources/hero.json"), "utf8"));
 
 // The same addresses assets/app.js builds.
 const need = new Map();
 const want = (file, why) => { if (!need.has(file)) need.set(file, why); };
 const cut = (id, leaf, why) => want(`media/cut/${id}-${leaf}`, why);
-// The teaser's cases: three tasks with two each. One that names a film of its own plays that and has no ours.mp4.
+// A teaser that names a film of its own has no ours.mp4.
 const heroes = SITE.hero.groups.flatMap(group => group.cases);
 for (const cfg of heroes) {
   for (const leaf of ["first.mp4", "first.jpg", "render.mp4", "draft.jpg", "final.jpg", "loop.mp4", "loop.jpg"]) cut(cfg.id, leaf, "teaser");
@@ -66,12 +68,36 @@ const unused = [...have].filter(file => !need.has(file));
 
 // Every case in the data needs its sizes, and a teaser case its outline.
 const gaps = [];
+// verify-prompts.py checks the two source runs, their actual prompts and the
+// decoded frames. This fast, offline check binds those records to the site.
+const hash = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+const records = new Set();
+function checkPrompt(key, record, kind) {
+  const p = prompts.cases[key];
+  if (records.has(record.case)) gaps.push(`${key} duplicates the task ${record.case}`);
+  records.add(record.case);
+  if (!p || p.case !== record.case || p.mode !== "enhanced" || p.model !== "gpt-6.3-astra" ||
+      p.kind !== kind || ![p.key, p.prompt_sha256, p.baseline_sha256, p.guided_sha256, p.program_sha256].every(hash) ||
+      (kind !== "T2VA" && !hash(p.input_rgb_sha256)) || p.baseline_sha256 === p.guided_sha256 ||
+      !p.renders?.length || p.renders.some(r => !hash(r.target) || !Object.values(r).every(hash))) {
+    gaps.push(`Missing or invalid Astra enhancement record for ${key}`);
+    return null;
+  }
+  return p;
+}
+if (prompts.revision !== "199b7d0e1fd95e7b3eafa8c15eca692534142427" ||
+    Object.keys(prompts.cases).length !== clips.length + tasks.length)
+  gaps.push("Check the MiniMax-H3 guide revision and the number of prompt records");
 // The simulation namespace is separate from the comparisons (both have had a T01).
 if (SITE.simulations.length !== 2 || SITE.simulations.some(row => row.clips.length !== 5) ||
     tasks.map(t => t.id).join() !== Object.keys(simulations).join())
   gaps.push("data/site.js: the two simulation rows must match the ten imported tasks in order");
 for (const { id, ask, method, views, parameters } of tasks) {
   const rec = simulations[id];
+  const proof = rec && checkPrompt("sim-" + id, rec, "I2VA");
+  if (!proof || proof.baseline_sha256 !== rec.sha256["enhanced.mp4"] ||
+      proof.guided_sha256 !== rec.sha256["ours.mp4"] || proof.baseline_sha256 === rec.sha256["original.mp4"])
+    gaps.push(`Check the enhanced pair for simulation ${id}`);
   if (!rec?.case.startsWith(id + "-") || !rec.prompt || !rec.solver || !rec.unit || !(rec.duration > 0) ||
       !rec.width || !rec.height || rec.frames !== 124 || rec.fps !== 24 ||
       !["Left,Right", "Top,Bottom"].includes(rec.panels.join()))
@@ -89,6 +115,12 @@ for (const clip of clips) if (!cuts[clip.id]?.cmp) gaps.push(`data/cuts.json has
 for (const cfg of heroes) {
   if (!cuts[cfg.id]?.stage?.first) gaps.push(`data/cuts.json has no stage timing for ${cfg.id}`);
   if (!outlines[cfg.id]) gaps.push(`data/outlines.json has no outline for ${cfg.id}`);
+  if (cfg.keys) continue;
+  const src = teaserSources[cfg.id];
+  const proof = prompts.cases[simulations[cfg.id] ? "sim-" + cfg.id : cfg.id];
+  if (!src || !proof || src.case !== proof.case || src.program.sha256 !== proof.program_sha256 ||
+      src.final.sha256 !== proof.guided_sha256 || (cfg.edit && src.first.rgb_sha256 !== proof.input_rgb_sha256))
+    gaps.push(`Check the teaser sources for ${cfg.id}`);
 }
 // A clip has one home in the gallery. Check the source list against the public rows, so moves and
 // replacements cannot leave an old catalog behind.
@@ -120,6 +152,23 @@ for (const name of ["cases"]) {
       const record = actual.clips[j];
       if (record.id !== clip.id || record.title !== clip.ask || (record.mode === "v2v") !== Boolean(clip.edit))
         gaps.push(`${file}: check the ID, title and input mode of ${clip.id} in ${row.id}`);
+      const proof = checkPrompt(clip.id, record, { t2v: "T2VA", i2v: "I2VA", v2v: "Ref2VA" }[record.mode]);
+      if (!proof) continue;
+      const files = record.source;
+      if (![files.baseline, files.guided, record.program.path].every(name => name?.split(/[/.]/).includes(record.case)) ||
+          (clip.edit || record.mode === "i2v") && !files.input)
+        gaps.push(`Check the source paths for ${clip.id}`);
+      if ("baselineNote" in clip || "guidedNote" in clip || proof.lines?.[record.program.highlight] !== clip.law[1])
+        gaps.push(`Check the credits and program for ${clip.id}`);
+      const hero = heroes.find(h => h.id === clip.id);
+      if (hero && hero.steps.some((step, i) => proof.lines?.[record.program.lines[i]] !== step[1]))
+        gaps.push(`Check the teaser program for ${clip.id}`);
+      const content = createHash("sha256");
+      for (const path of [...have].filter(p => p.startsWith(`media/cut/${clip.id}-`)).sort())
+        content.update(fs.readFileSync(at(path)));
+      const sha = content.digest("hex");
+      if (sha !== proof.cut_sha256 || cuts[clip.id]?.rev !== sha.slice(0, 16))
+        gaps.push(`Media changed for ${clip.id}. Recheck its source frames with tools/verify-prompts.py`);
     }
   }
 }
@@ -159,3 +208,4 @@ if (missing.length || gaps.length) {
   process.exit(1);
 }
 console.log("Nothing the page needs is missing.");
+console.log(`Checked GPT-6.3 Astra prompt records for ${clips.length} comparisons and ${tasks.length} simulations.`);

@@ -6,12 +6,12 @@ The page shows the left half of the file in one panel and the right half in the 
 The optional comparison.start_frame and the poster frame both use zero-based source frames.
 
 Run:   python3 tools/plain-cut.py RAW_ROOT ID [ID ...]
-       RAW_ROOT is a checkout of the dataset named in data/sources/cases.json (source.dataset).
+       RAW_ROOT is the dataset directory or the Studio work/runs directory.
 
 It writes media/cut/<ID>-cmp.mp4 and <ID>-cmp.jpg and gives the case a new "rev" in data/cuts.json.
-Afterwards set comparison.circles to false for the case in data/sources/cases.json and run
-node tools/bump.mjs. A case whose record has no source.baseline (S03) needs its two raw files passed
-as  ID=baseline.mp4,guided.mp4  in place of the bare ID.
+Afterwards set comparison.circles to false in data/sources/cases.json and regenerate the
+prompt records and cache revisions with verify-prompts.py --write before bumping the site.
+An explicit ID=baseline.mp4,guided.mp4 also works.
 """
 import hashlib
 import json

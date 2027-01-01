@@ -5,56 +5,41 @@
     "clips": [
       {
         "id": "S03",
-        "title": "Lift a warm hand from the desk",
-        "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
+        "title": "Layer hot red water over cold blue water, then remove the divider",
         "mode": "t2v",
-        "rev": "53faf09d92b61fcf",
-        "fast": "38689fff2d26ccac",
-        "benchmark": "sci_vbench",
+        "case": "cat2_thm_vsb_227",
+        "benchmark": "videoscience_bench",
         "source": {
-          "repository": "yunfeixie233/code_as_casuality",
-          "revision": "3c24295a8c05f425803d798d1cc3b47efaff4094",
-          "comparison": "media/cut/S03-cmp.mp4",
-          "walkthrough": "media/S03.mp4",
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
           "width": 640,
           "height": 352,
-          "frames": 362,
+          "frames": 124,
           "fps": 24,
-          "comparison_raw": {
-            "baseline": "video-cap-v1 work/runs/s80_640p_minimax_h3/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/minimax_h3_final.mp4",
-            "guided": "video-cap-v1 work/runs/s80_640p_vcap_v2048/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/video_cap_final.mp4"
-          }
+          "baseline": "showcase640_v1_minimax_h3/results/cat2_thm_vsb_227/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat2_thm_vsb_227/video_cap_final.mp4",
+          "draft": "showcase640_v1_vcap/results/cat2_thm_vsb_227/draft.mp4",
+          "draft_sha256": "84b13fd6bf846353c31800a92a1cefb3dc8bc359a588313b17634bda58ae1734"
         },
         "program": {
-          "path": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat2_thm_vsb_227/edit_video.py",
           "lines": [
-            133,
-            134,
-            179
+            110,
+            141,
+            184
           ],
-          "highlight": 134
+          "highlight": 141
         },
         "comparison": {
-          "frame": 346,
-          "baseline": {
-            "cx": 0.605,
-            "cy": 0.55,
-            "radius_norm": 0.177
-          },
-          "guided": {
-            "cx": 0.59,
-            "cy": 0.56,
-            "radius_norm": 0.181
-          },
-          "circles": false
+          "frame": 113,
+          "circles": false,
+          "teaser_frame": 105
         }
       },
       {
         "id": "W07",
         "title": "Increase the vibration frequency of a plate covered in salt",
         "mode": "t2v",
-        "rev": "d6d715297466aae2",
-        "fast": "8a7d6570999c408e",
         "case": "vsb_physics_3",
         "benchmark": "videoscience_bench",
         "source": {
@@ -87,8 +72,6 @@
         "id": "W02",
         "title": "Turn a polarizer over a white screen",
         "mode": "t2v",
-        "rev": "95a478e84fd158f7",
-        "fast": "9196f25c7f48a53d",
         "case": "vsb_physics_169",
         "benchmark": "videoscience_bench",
         "source": {
@@ -164,8 +147,6 @@
         "id": "M09",
         "title": "Add a pH indicator to three milk samples",
         "mode": "t2v",
-        "rev": "3fe355bc7be8da19",
-        "fast": "1ec23487d831e34c",
         "case": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d6f",
         "benchmark": "sci_vbench",
         "source": {
@@ -199,8 +180,6 @@
         "id": "D03",
         "title": "Pour oil and food coloring into water",
         "mode": "t2v",
-        "rev": "375d1245f6a5459e",
-        "fast": "820dc43135c62fd8",
         "case": "vsb_physics_18",
         "benchmark": "videoscience_bench",
         "source": {
@@ -235,705 +214,152 @@
     "title": "Video editing",
     "clips": [
       {
-        "id": "H09",
-        "title": "Remove the dog and leave the red blanket still",
+        "id": "H02",
+        "title": "Turn the jump off the ramp into a headfirst dive",
         "mode": "v2v",
-        "rev": "f65721250155ec26",
-        "fast": "825561e11334a65f",
-        "case": "CoW-0076",
-        "benchmark": "cow_bench",
+        "case": "cat1_omni_dive",
+        "benchmark": "omniedit_bench",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "cow_bench/minimax_h3_768p/CoW-0076.mp4",
-          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0076.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
-          "input": {
-            "dataset": "SpXace/CoW-Bench",
-            "revision": "dac6e7b22ea2425195bee475392bfa0bf9177e40",
-            "path": "videos/CoW-0076.mp4",
-            "sha256": "189135eaa57ce86aa93bc8e9f1cd10d8b35ac309f9c475db7a147d015a1873ad",
-            "scale": "832:480"
-          },
-          "width": 832,
-          "height": 480,
-          "frames": 192,
-          "fps": 24
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
+          "frames": 124,
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat1_omni_dive/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat1_omni_dive/video_cap_final.mp4",
+          "input": "benchmark/omniedit-bench/dataset/Temporal/Motion Semantic/Action_content_change/4_1280x720.mp4",
+          "draft": "showcase640_v1_vcap/results/cat1_omni_dive/draft.mp4",
+          "draft_sha256": "8e883aa05aad4c7c0b391e3c019d274fdce4b657d71f8fd0f92e9929a82c0cf1"
         },
         "program": {
-          "path": "CoW-0076/edit_video.py",
-          "sha256": "ce4c559c7e44a9455616121761d5aa5ad8aafa23ea1f881555957a6cf82ac5c0",
+          "path": "showcase640_v1_vcap/results/cat1_omni_dive/edit_video.py",
           "lines": [
-            5,
-            83,
-            92
+            187,
+            193,
+            211
           ],
-          "highlight": 83
+          "highlight": 211
         },
         "comparison": {
-          "frame": 78,
-          "circles": false
+          "frame": 82,
+          "circles": false,
+          "teaser_frame": 90
         }
       },
       {
-        "id": "H02",
-        "title": "Change the yellow dress to navy",
+        "id": "H09",
+        "title": "Remove the falling red-capped bottle",
         "mode": "v2v",
-        "rev": "4be108fb0993c40c",
-        "fast": "b93138787445a2b5",
-        "case": "openve_0098",
-        "benchmark": "openve_bench",
+        "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
+        "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0098.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0098.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
           "width": 1280,
           "height": 704,
-          "frames": 77,
-          "fps": 29.97
+          "frames": 96,
+          "fps": 24,
+          "baseline": "phycove_real/minimax_h3_768p/real__bottle_cup_knockdown__edit_remove_red_bottle.mp4",
+          "guided": "phycove_real/video_cap_v20_48_astra/real__bottle_cup_knockdown__edit_remove_red_bottle.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
+          "input": "work/benchmarks/phycove/data/real/scenes/bottle_cup_knockdown/cases/source/video.mp4"
         },
         "program": {
-          "path": "openve_0098/edit_video.py",
+          "path": "real__bottle_cup_knockdown__edit_remove_red_bottle/edit_video.py",
           "lines": [
-            70,
-            122,
-            134
+            108
           ],
-          "highlight": 134
+          "highlight": 108
         },
         "comparison": {
-          "frame": 23,
-          "baseline": {
-            "cx": 0.48227,
-            "cy": 0.50455,
-            "radius_norm": 0.231
-          },
-          "guided": {
-            "cx": 0.46991,
-            "cy": 0.43091,
-            "radius_norm": 0.133
-          },
-          "inputFrame": 23,
-          "input": {
-            "cx": 0.46991,
-            "cy": 0.43091,
-            "radius_norm": 0.133
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.469,
-                  0.499
-                ],
-                [
-                  13,
-                  0.475,
-                  0.5
-                ],
-                [
-                  24,
-                  0.483,
-                  0.505
-                ],
-                [
-                  34,
-                  0.49,
-                  0.504
-                ],
-                [
-                  51,
-                  0.483,
-                  0.501
-                ],
-                [
-                  66,
-                  0.475,
-                  0.503
-                ],
-                [
-                  76,
-                  0.474,
-                  0.503
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.47,
-                  0.429
-                ],
-                [
-                  18,
-                  0.469,
-                  0.43
-                ],
-                [
-                  29,
-                  0.471,
-                  0.432
-                ],
-                [
-                  47,
-                  0.475,
-                  0.43
-                ],
-                [
-                  62,
-                  0.478,
-                  0.43
-                ],
-                [
-                  76,
-                  0.479,
-                  0.428
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.47,
-                  0.429
-                ],
-                [
-                  18,
-                  0.469,
-                  0.43
-                ],
-                [
-                  29,
-                  0.471,
-                  0.432
-                ],
-                [
-                  47,
-                  0.475,
-                  0.43
-                ],
-                [
-                  62,
-                  0.478,
-                  0.43
-                ],
-                [
-                  76,
-                  0.479,
-                  0.428
-                ]
-              ]
-            ]
-          },
+          "frame": 83,
           "circles": false
         }
       },
       {
         "id": "H03",
-        "title": "Remove one worker and blur the machinery",
+        "title": "Remove the blown kiss and keep her smile",
         "mode": "v2v",
-        "rev": "f32266083a9071be",
-        "fast": "0c68334a49386bd8",
-        "case": "cove_78",
-        "benchmark": "covebench",
+        "case": "cat1_omni_mdel1",
+        "benchmark": "omniedit_bench",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "covebench/minimax_h3_base/cove_78.mp4",
-          "guided": "covebench/video_cap_v1_sol/cove_78.mp4",
-          "trajectory": "trajectories/video_cap_v1_sol/covebench_trajectories.tar.gz",
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
           "width": 640,
-          "height": 384,
-          "frames": 130,
-          "fps": 24
+          "height": 352,
+          "frames": 124,
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat1_omni_mdel1/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat1_omni_mdel1/video_cap_final.mp4",
+          "input": "benchmark/omniedit-bench/dataset/Temporal/Temporal Composition/Motion_deletion/1_1280x720.mp4"
         },
         "program": {
-          "path": "cove_78/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat1_omni_mdel1/edit_video.py",
           "lines": [
-            17,
-            80,
-            88
+            246
           ],
-          "highlight": 80
+          "highlight": 246
         },
         "comparison": {
-          "frame": 116,
-          "baseline": {
-            "cx": 0.276,
-            "cy": 0.555,
-            "radius_norm": 0.173
-          },
-          "guided": {
-            "cx": 0.2957,
-            "cy": 0.5551,
-            "radius_norm": 0.173
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.351,
-                  0.56
-                ],
-                [
-                  15,
-                  0.338,
-                  0.563
-                ],
-                [
-                  29,
-                  0.29,
-                  0.566
-                ],
-                [
-                  48,
-                  0.277,
-                  0.567
-                ],
-                [
-                  62,
-                  0.243,
-                  0.55
-                ],
-                [
-                  80,
-                  0.235,
-                  0.554
-                ],
-                [
-                  95,
-                  0.249,
-                  0.553
-                ],
-                [
-                  105,
-                  0.275,
-                  0.556
-                ],
-                [
-                  106,
-                  0.276,
-                  0.555
-                ],
-                [
-                  129,
-                  0.276,
-                  0.555
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.351,
-                  0.56
-                ],
-                [
-                  15,
-                  0.338,
-                  0.563
-                ],
-                [
-                  29,
-                  0.29,
-                  0.566
-                ],
-                [
-                  48,
-                  0.277,
-                  0.567
-                ],
-                [
-                  62,
-                  0.243,
-                  0.55
-                ],
-                [
-                  80,
-                  0.235,
-                  0.554
-                ],
-                [
-                  95,
-                  0.249,
-                  0.553
-                ],
-                [
-                  109,
-                  0.274,
-                  0.553
-                ],
-                [
-                  119,
-                  0.305,
-                  0.556
-                ],
-                [
-                  129,
-                  0.316,
-                  0.564
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.351,
-                  0.56
-                ],
-                [
-                  15,
-                  0.338,
-                  0.563
-                ],
-                [
-                  29,
-                  0.29,
-                  0.566
-                ],
-                [
-                  48,
-                  0.277,
-                  0.567
-                ],
-                [
-                  62,
-                  0.243,
-                  0.55
-                ],
-                [
-                  80,
-                  0.235,
-                  0.554
-                ],
-                [
-                  95,
-                  0.249,
-                  0.553
-                ],
-                [
-                  109,
-                  0.274,
-                  0.553
-                ],
-                [
-                  119,
-                  0.305,
-                  0.556
-                ],
-                [
-                  129,
-                  0.316,
-                  0.564
-                ]
-              ]
-            ]
-          },
-          "inputFrame": 116,
-          "input": {
-            "cx": 0.2957,
-            "cy": 0.5551,
-            "radius_norm": 0.173
-          },
+          "frame": 110,
           "circles": false
         }
       },
       {
         "id": "H08",
-        "title": "Put the presenter in a digital command center",
+        "title": "Make the red team win the tug-of-war",
         "mode": "v2v",
-        "rev": "e48d52143c51a692",
-        "fast": "c4828c48eb32c9c2",
-        "case": "openve_0166",
-        "benchmark": "openve_bench",
+        "case": "cat1_omni_tugofwar",
+        "benchmark": "omniedit_bench",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0166.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0166.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 93,
-          "fps": 29.97
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
+          "frames": 124,
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat1_omni_tugofwar/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat1_omni_tugofwar/video_cap_final.mp4",
+          "input": "benchmark/omniedit-bench/dataset/Reasoning/Causal_reasoning_editing/4_1280x720.mp4"
         },
         "program": {
-          "path": "openve_0166/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat1_omni_tugofwar/edit_video.py",
           "lines": [
-            256,
-            281,
-            291
+            145
           ],
-          "highlight": 291
+          "highlight": 145
         },
         "comparison": {
-          "frame": 27,
-          "baseline": {
-            "cx": 0.524,
-            "cy": 0.293,
-            "radius_norm": 0.158
-          },
-          "guided": {
-            "cx": 0.524,
-            "cy": 0.293,
-            "radius_norm": 0.158
-          },
-          "inputFrame": 27,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.546,
-                  0.293
-                ],
-                [
-                  19,
-                  0.535,
-                  0.293
-                ],
-                [
-                  27,
-                  0.524,
-                  0.293
-                ],
-                [
-                  32,
-                  0.51,
-                  0.299
-                ],
-                [
-                  54,
-                  0.475,
-                  0.3
-                ],
-                [
-                  74,
-                  0.464,
-                  0.304
-                ],
-                [
-                  92,
-                  0.464,
-                  0.302
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.546,
-                  0.293
-                ],
-                [
-                  19,
-                  0.535,
-                  0.293
-                ],
-                [
-                  27,
-                  0.524,
-                  0.293
-                ],
-                [
-                  32,
-                  0.51,
-                  0.299
-                ],
-                [
-                  54,
-                  0.475,
-                  0.3
-                ],
-                [
-                  74,
-                  0.464,
-                  0.304
-                ],
-                [
-                  92,
-                  0.464,
-                  0.302
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.538,
-                  0.302
-                ],
-                [
-                  17,
-                  0.533,
-                  0.301
-                ],
-                [
-                  30,
-                  0.514,
-                  0.302
-                ],
-                [
-                  48,
-                  0.477,
-                  0.299
-                ],
-                [
-                  73,
-                  0.462,
-                  0.306
-                ],
-                [
-                  92,
-                  0.462,
-                  0.305
-                ]
-              ]
-            ]
-          },
-          "input": {
-            "cx": 0.51838,
-            "cy": 0.30177,
-            "radius_norm": 0.159
-          },
+          "frame": 113,
           "circles": false
         }
       },
       {
         "id": "H07",
-        "title": "Add black cat-eye sunglasses",
+        "title": "Change the floral shirt to white and zoom in on her face",
         "mode": "v2v",
-        "rev": "2afc0c09e521e1da",
-        "fast": "6064ff741a535aab",
-        "case": "openve_0078",
-        "benchmark": "openve_bench",
+        "case": "cat1_cove_317",
+        "benchmark": "covebench",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0078.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0078.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
-          "width": 704,
-          "height": 1280,
-          "frames": 89,
-          "fps": 30
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 352,
+          "height": 640,
+          "frames": 124,
+          "fps": 23.976,
+          "baseline": "showcase640_v1_minimax_h3/results/cat1_cove_317/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat1_cove_317/video_cap_final.mp4",
+          "input": "work/benchmarks/covebench/data/data/mixkit-a-girl-blowing-a-bubble-gum-at-an-amusement-park-1226.mp4"
         },
         "program": {
-          "path": "openve_0078/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat1_cove_317/edit_video.py",
           "lines": [
-            34,
-            99,
-            112
+            203
           ],
-          "highlight": 112
+          "highlight": 203
         },
         "comparison": {
-          "frame": 53,
-          "baseline": {
-            "cx": 0.54,
-            "cy": 0.414,
-            "radius_norm": 0.443
-          },
-          "guided": {
-            "cx": 0.6418,
-            "cy": 0.3627,
-            "radius_norm": 0.249
-          },
-          "inputFrame": 53,
-          "input": {
-            "cx": 0.64514,
-            "cy": 0.36357,
-            "radius_norm": 0.244
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.508,
-                  0.387
-                ],
-                [
-                  25,
-                  0.524,
-                  0.403
-                ],
-                [
-                  53,
-                  0.54,
-                  0.414
-                ],
-                [
-                  72,
-                  0.539,
-                  0.409
-                ],
-                [
-                  88,
-                  0.53,
-                  0.409
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.637,
-                  0.365
-                ],
-                [
-                  26,
-                  0.64,
-                  0.36
-                ],
-                [
-                  56,
-                  0.642,
-                  0.363
-                ],
-                [
-                  88,
-                  0.635,
-                  0.371
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.64,
-                  0.368
-                ],
-                [
-                  28,
-                  0.643,
-                  0.36
-                ],
-                [
-                  63,
-                  0.646,
-                  0.365
-                ],
-                [
-                  88,
-                  0.641,
-                  0.37
-                ]
-              ]
-            ]
-          },
+          "frame": 117,
           "circles": false
         }
       }
@@ -945,659 +371,141 @@
     "clips": [
       {
         "id": "N01",
-        "title": "Make a bicycle pedal itself",
+        "title": "Raise one arm while the reflection folds its arms and turns away",
         "mode": "t2v",
-        "rev": "5b5ed53c738ef3ac",
-        "fast": "9c1f119210194979",
-        "case": "pwb_anti_325_1",
-        "benchmark": "phyworldbench_antiphysics",
+        "case": "cat6_custom_mirror_desync",
+        "benchmark": "custom_antiphysics",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_325_1.mp4",
-          "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_325_1.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat6_custom_mirror_desync/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat6_custom_mirror_desync/video_cap_final.mp4"
         },
         "program": {
-          "path": "pwb_anti_325_1/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat6_custom_mirror_desync/edit_video.py",
           "lines": [
-            59,
-            259,
-            262
+            312
           ],
-          "highlight": 262
+          "highlight": 312
         },
         "comparison": {
-          "frame": 74,
-          "baseline": {
-            "cx": 0.586,
-            "cy": 0.329,
-            "radius_norm": 0.179
-          },
-          "guided": {
-            "cx": 0.586,
-            "cy": 0.329,
-            "radius_norm": 0.179
-          },
+          "frame": 115,
           "circles": false
         }
       },
       {
         "id": "N07",
-        "title": "Make wine flow back up",
+        "title": "Make the bowling ball float and the feather sink",
         "mode": "t2v",
-        "rev": "65ab1f6ec2689d95",
-        "fast": "2de9489f39a388a7",
-        "case": "pwb_anti_317_1",
-        "benchmark": "phyworldbench_antiphysics",
+        "case": "cat6_custom_bowling_floats_feather_sinks",
+        "benchmark": "custom_antiphysics",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_317_1.mp4",
-          "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_317_1.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat6_custom_bowling_floats_feather_sinks/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat6_custom_bowling_floats_feather_sinks/video_cap_final.mp4"
         },
         "program": {
-          "path": "pwb_anti_317_1/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat6_custom_bowling_floats_feather_sinks/edit_video.py",
           "lines": [
-            68,
-            89,
-            179
+            125
           ],
-          "highlight": 89
+          "highlight": 125
         },
         "comparison": {
-          "frame": 86,
-          "baseline": {
-            "cx": 0.5,
-            "cy": 0.47,
-            "radius_norm": 0.124
-          },
-          "guided": {
-            "cx": 0.492,
-            "cy": 0.317,
-            "radius_norm": 0.133
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.5,
-                  0.43
-                ],
-                [
-                  37,
-                  0.5,
-                  0.45
-                ],
-                [
-                  123,
-                  0.5,
-                  0.47
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.5,
-                  0.323
-                ],
-                [
-                  41,
-                  0.492,
-                  0.31
-                ],
-                [
-                  112,
-                  0.5,
-                  0.293
-                ],
-                [
-                  123,
-                  0.5,
-                  0.36
-                ]
-              ]
-            ]
-          },
+          "frame": 37,
           "circles": false
         }
       },
       {
         "id": "N03",
-        "title": "Fill the shelf with copies of one book",
+        "title": "Double one coin four times to make 16 coins",
         "mode": "t2v",
-        "rev": "52a30008e6807551",
-        "fast": "870ac9277a058cfc",
-        "case": "pwb_anti_344_1",
+        "case": "cat6_pwb_345",
         "benchmark": "phyworldbench_antiphysics",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_344_1.mp4",
-          "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_344_1.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat6_pwb_345/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat6_pwb_345/video_cap_final.mp4"
         },
         "program": {
-          "path": "pwb_anti_344_1/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat6_pwb_345/edit_video.py",
           "lines": [
-            42,
-            211,
-            219
+            143
           ],
-          "highlight": 211
+          "highlight": 143
         },
         "comparison": {
-          "frame": 55,
-          "baseline": {
-            "cx": 0.46704,
-            "cy": 0.58196,
-            "radius_norm": 0.20652
-          },
-          "guided": {
-            "cx": 0.503,
-            "cy": 0.454,
-            "radius_norm": 0.2
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.313,
-                  0.438
-                ],
-                [
-                  16,
-                  0.32,
-                  0.437
-                ],
-                [
-                  29,
-                  0.392,
-                  0.44
-                ],
-                [
-                  49,
-                  0.46,
-                  0.571
-                ],
-                [
-                  72,
-                  0.487,
-                  0.613
-                ],
-                [
-                  95,
-                  0.506,
-                  0.667
-                ],
-                [
-                  112,
-                  0.493,
-                  0.756
-                ],
-                [
-                  123,
-                  0.505,
-                  0.805
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.319,
-                  0.439
-                ],
-                [
-                  30,
-                  0.432,
-                  0.439
-                ],
-                [
-                  55,
-                  0.503,
-                  0.454
-                ],
-                [
-                  85,
-                  0.5,
-                  0.456
-                ],
-                [
-                  123,
-                  0.5,
-                  0.453
-                ]
-              ]
-            ]
-          },
-          "radii": {
-            "baseline": [
-              [
-                0,
-                0.147
-              ],
-              [
-                16,
-                0.148
-              ],
-              [
-                29,
-                0.168
-              ],
-              [
-                49,
-                0.206
-              ],
-              [
-                72,
-                0.208
-              ],
-              [
-                95,
-                0.195
-              ],
-              [
-                112,
-                0.184
-              ],
-              [
-                123,
-                0.167
-              ]
-            ],
-            "final": [
-              [
-                0,
-                0.147
-              ],
-              [
-                30,
-                0.17
-              ],
-              [
-                55,
-                0.2
-              ],
-              [
-                85,
-                0.223
-              ],
-              [
-                123,
-                0.224
-              ]
-            ]
-          },
+          "frame": 109,
           "circles": false
         }
       },
       {
         "id": "N06",
-        "title": "Make a split apple whole again",
+        "title": "Make the shards fly together into a seamless plate",
         "mode": "t2v",
-        "rev": "da5247990888a318",
-        "fast": "fe4abdc64edc1ba3",
-        "case": "pwb_anti_341_1",
-        "benchmark": "phyworldbench_antiphysics",
+        "case": "cat6_custom_plate_reassembles_midair",
+        "benchmark": "custom_antiphysics",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_341_1.mp4",
-          "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_341_1.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat6_custom_plate_reassembles_midair/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat6_custom_plate_reassembles_midair/video_cap_final.mp4"
         },
         "program": {
-          "path": "pwb_anti_341_1/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat6_custom_plate_reassembles_midair/edit_video.py",
           "lines": [
-            28,
-            35,
-            52
+            286
           ],
-          "highlight": 28
+          "highlight": 286
         },
         "comparison": {
-          "frame": 123,
-          "baseline": {
-            "cx": 0.508,
-            "cy": 0.46,
-            "radius_norm": 0.214
-          },
-          "guided": {
-            "cx": 0.51,
-            "cy": 0.519,
-            "radius_norm": 0.216
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.507,
-                  0.48
-                ],
-                [
-                  31,
-                  0.478,
-                  0.49
-                ],
-                [
-                  47,
-                  0.434,
-                  0.456
-                ],
-                [
-                  61,
-                  0.495,
-                  0.487
-                ],
-                [
-                  76,
-                  0.513,
-                  0.515
-                ],
-                [
-                  94,
-                  0.524,
-                  0.496
-                ],
-                [
-                  113,
-                  0.52,
-                  0.472
-                ],
-                [
-                  123,
-                  0.508,
-                  0.46
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.512,
-                  0.465
-                ],
-                [
-                  27,
-                  0.529,
-                  0.482
-                ],
-                [
-                  49,
-                  0.509,
-                  0.533
-                ],
-                [
-                  62,
-                  0.505,
-                  0.506
-                ],
-                [
-                  77,
-                  0.468,
-                  0.448
-                ],
-                [
-                  89,
-                  0.446,
-                  0.468
-                ],
-                [
-                  103,
-                  0.474,
-                  0.505
-                ],
-                [
-                  123,
-                  0.51,
-                  0.519
-                ]
-              ]
-            ]
-          },
+          "frame": 107,
           "circles": false
         }
       },
       {
         "id": "N08",
-        "title": "Drop a glass through a solid table",
+        "title": "Split one red ball into eight on impact with the cue ball",
         "mode": "t2v",
-        "rev": "cf3b964354908e60",
-        "fast": "b9fe6c83a3936a7d",
-        "case": "pwb_anti_332_1",
-        "benchmark": "phyworldbench_antiphysics",
+        "case": "cat6_custom_billiard_multiplier",
+        "benchmark": "custom_antiphysics",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_332_1.mp4",
-          "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_332_1.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat6_custom_billiard_multiplier/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat6_custom_billiard_multiplier/video_cap_final.mp4"
         },
         "program": {
-          "path": "pwb_anti_332_1/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat6_custom_billiard_multiplier/edit_video.py",
           "lines": [
-            65,
-            126,
-            129
+            217
           ],
-          "highlight": 129
+          "highlight": 217
         },
         "comparison": {
-          "frame": 77,
-          "baseline": {
-            "cx": 0.5,
-            "cy": 0.54569,
-            "radius_norm": 0.145
-          },
-          "guided": {
-            "cx": 0.5,
-            "cy": 0.846,
-            "radius_norm": 0.146
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.499,
-                  0.594
-                ],
-                [
-                  24,
-                  0.5,
-                  0.61
-                ],
-                [
-                  43,
-                  0.5,
-                  0.638
-                ],
-                [
-                  55,
-                  0.5,
-                  0.636
-                ],
-                [
-                  65,
-                  0.5,
-                  0.602
-                ],
-                [
-                  78,
-                  0.5,
-                  0.541
-                ],
-                [
-                  95,
-                  0.5,
-                  0.49
-                ],
-                [
-                  112,
-                  0.5,
-                  0.477
-                ],
-                [
-                  123,
-                  0.5,
-                  0.461
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.5,
-                  0.596
-                ],
-                [
-                  28,
-                  0.5,
-                  0.615
-                ],
-                [
-                  44,
-                  0.5,
-                  0.666
-                ],
-                [
-                  56,
-                  0.5,
-                  0.718
-                ],
-                [
-                  62,
-                  0.5,
-                  0.75
-                ],
-                [
-                  72,
-                  0.5,
-                  0.81
-                ],
-                [
-                  77,
-                  0.5,
-                  0.846
-                ],
-                [
-                  82,
-                  0.5,
-                  0.862
-                ],
-                [
-                  86,
-                  0.5,
-                  0.901
-                ],
-                [
-                  96,
-                  0.5,
-                  0.921
-                ],
-                [
-                  104,
-                  0.5,
-                  0.95
-                ],
-                [
-                  108,
-                  0.5,
-                  0.976
-                ]
-              ]
-            ]
-          },
-          "radii": {
-            "final": [
-              [
-                0,
-                0.146
-              ],
-              [
-                28,
-                0.146
-              ],
-              [
-                44,
-                0.146
-              ],
-              [
-                56,
-                0.146
-              ],
-              [
-                62,
-                0.146
-              ],
-              [
-                72,
-                0.146
-              ],
-              [
-                77,
-                0.146
-              ],
-              [
-                82,
-                0.146
-              ],
-              [
-                86,
-                0.131
-              ],
-              [
-                96,
-                0.119
-              ],
-              [
-                104,
-                0.11
-              ],
-              [
-                108,
-                0.099
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "final": [
-              [
-                0,
-                108
-              ]
-            ]
-          },
+          "frame": 89,
           "circles": false
         }
       }
@@ -1608,11 +516,38 @@
     "title": "Mathematics and algorithms",
     "clips": [
       {
+        "id": "V06",
+        "title": "Absorb smaller groups until all 25 balls are red",
+        "mode": "i2v",
+        "case": "vbvr_O-29_ballcolor_00004",
+        "benchmark": "vbvr_pro",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "width": 1024,
+          "height": 1024,
+          "frames": 107,
+          "fps": 24,
+          "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-29_ballcolor_00004.mp4",
+          "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-29_ballcolor_00004.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
+          "input": "work/benchmarks/vbvr_pro/data/VBVR-Pro-Bench-Video/In-Domain_50/O-29_ballcolor_data-generator/00004/first_frame.png"
+        },
+        "program": {
+          "path": "vbvr_O-29_ballcolor_00004/edit_video.py",
+          "lines": [
+            230
+          ],
+          "highlight": 230
+        },
+        "comparison": {
+          "frame": 103,
+          "circles": false
+        }
+      },
+      {
         "id": "V01",
         "title": "Color only the three-way overlap",
         "mode": "i2v",
-        "rev": "a0374cff834a03a0",
-        "fast": "b3bd2c2727c1330b",
         "case": "vbvr_G-250_color_triple_intersection_red_00004",
         "benchmark": "vbvr_pro",
         "source": {
@@ -1624,7 +559,8 @@
           "width": 1024,
           "height": 1024,
           "frames": 90,
-          "fps": 24
+          "fps": 24,
+          "input": "work/benchmarks/vbvr_pro/data/VBVR-Pro-Bench-Video/Out-of-Domain_50/G-250_color_triple_intersection_red_data-generator/00004/first_frame.png"
         },
         "program": {
           "path": "vbvr_G-250_color_triple_intersection_red_00004/edit_video.py",
@@ -1654,8 +590,6 @@
         "id": "V08",
         "title": "Visit the tree level by level and record each number",
         "mode": "t2v",
-        "rev": "d33eb65f0750f164",
-        "fast": "22d84943fe2eed93",
         "case": "scivb_5a8a0eba5bec5fc610cf1ef79ddcb3ac1509ec50",
         "benchmark": "sci_vbench",
         "source": {
@@ -1688,8 +622,6 @@
         "id": "V02",
         "title": "Trace one path through the maze",
         "mode": "i2v",
-        "rev": "5eb8738572a001f3",
-        "fast": "fa007afede87e012",
         "case": "vbvr_O-39_maze_00002",
         "benchmark": "vbvr_pro",
         "source": {
@@ -1701,7 +633,8 @@
           "width": 1024,
           "height": 1024,
           "frames": 107,
-          "fps": 24
+          "fps": 24,
+          "input": "work/benchmarks/vbvr_pro/data/VBVR-Pro-Bench-Video/Out-of-Domain_50/O-39_maze_data-generator/00002/first_frame.png"
         },
         "program": {
           "path": "vbvr_O-39_maze_00002/edit_video.py",
@@ -1731,8 +664,6 @@
         "id": "V04",
         "title": "Move each shape onto its outline",
         "mode": "i2v",
-        "rev": "0c0de4c5e7c055ff",
-        "fast": "3e3dbd83000589c3",
         "case": "vbvr_G-25_seperate_object_spinning_00003",
         "benchmark": "vbvr_pro",
         "source": {
@@ -1744,7 +675,8 @@
           "width": 1024,
           "height": 1024,
           "frames": 73,
-          "fps": 24
+          "fps": 24,
+          "input": "work/benchmarks/vbvr_pro/data/VBVR-Pro-Bench-Video/In-Domain_50/G-25_seperate_object_spinning_data-generator/00003/first_frame.png"
         },
         "program": {
           "path": "vbvr_G-25_seperate_object_spinning_00003/edit_video.py",
@@ -1769,49 +701,6 @@
           },
           "circles": false
         }
-      },
-      {
-        "id": "V06",
-        "title": "Solve the quartic equation step by step",
-        "mode": "i2v",
-        "rev": "92ea15760f9ff484",
-        "fast": "4a92afe1af3d76a8",
-        "case": "wrb_quantitative_math_3-a-01",
-        "benchmark": "worldreasonbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "7f3e2248f2e1febbca5d5ccf029400fde0d26580",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_quantitative_math_3-a-01.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_quantitative_math_3-a-01.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 736,
-          "frames": 124,
-          "fps": 24
-        },
-        "program": {
-          "path": "wrb_quantitative_math_3-a-01/edit_video.py",
-          "lines": [
-            160,
-            220,
-            223
-          ],
-          "highlight": 160
-        },
-        "comparison": {
-          "frame": 120,
-          "baseline": {
-            "cx": 0.54,
-            "cy": 0.46,
-            "radius_norm": 0.14
-          },
-          "guided": {
-            "cx": 0.3,
-            "cy": 0.86,
-            "radius_norm": 0.16
-          },
-          "circles": false
-        }
       }
     ]
   },
@@ -1821,69 +710,57 @@
     "clips": [
       {
         "id": "C13",
-        "title": "Hit the first domino with the rotating stick",
-        "mode": "i2v",
-        "rev": "1179bec3a8ee8c1c",
-        "fast": "29f4904091d5439f",
-        "case": "piq_0035_perspective-center_take-1_trimmed-block-domino",
-        "benchmark": "physics_iq",
+        "title": "Trace a ball from the center to the rim of a rotating disk",
+        "mode": "t2v",
+        "case": "cat4_micro_coriolis_turntable",
+        "benchmark": "custom_science_micro",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "physics_iq/minimax_h3_768p/piq_0035_perspective-center_take-1_trimmed-block-domino.mp4",
-          "guided": "physics_iq/video_cap_v20_48_astra/piq_0035_perspective-center_take-1_trimmed-block-domino.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/physics_iq_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 120,
-          "fps": 24
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
+          "frames": 124,
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat4_micro_coriolis_turntable/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat4_micro_coriolis_turntable/video_cap_final.mp4"
         },
         "program": {
-          "path": "piq_0035_perspective-center_take-1_trimmed-block-domino/edit_video.py",
-          "sha256": "f09bf5adb015c5d554e67c9e5d7147c98fb8a6107e3c725de18a3ea3162d7040",
+          "path": "showcase640_v1_vcap/results/cat4_micro_coriolis_turntable/edit_video.py",
           "lines": [
-            110,
-            111,
-            100
+            137
           ],
-          "highlight": 110
+          "highlight": 137
         },
         "comparison": {
-          "frame": 45,
+          "frame": 115,
           "circles": false
         }
       },
       {
         "id": "C14",
-        "title": "Fire three shots at the same speed from different angles",
-        "mode": "i2v",
-        "rev": "4bc54500ce7330d4",
-        "fast": "a7bceca34a37d509",
-        "case": "wrb_spatial_geometry_3-b-25",
-        "benchmark": "worldreasonbench",
+        "title": "Show the areas swept out in equal times near and far from the Sun",
+        "mode": "t2v",
+        "case": "cat4_micro_kepler_second_law",
+        "benchmark": "custom_science_micro",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-25.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-25.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 640,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat4_micro_kepler_second_law/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat4_micro_kepler_second_law/video_cap_final.mp4"
         },
         "program": {
-          "path": "wrb_spatial_geometry_3-b-25/edit_video.py",
-          "sha256": "8dad64373e45519240c85200f0f75b4c6f14f53e757d326d5d8ccdbf9bbfb8a6",
+          "path": "showcase640_v1_vcap/results/cat4_micro_kepler_second_law/edit_video.py",
           "lines": [
-            148,
-            159,
-            265
+            135
           ],
-          "highlight": 159
+          "highlight": 135
         },
         "comparison": {
-          "frame": 122,
+          "frame": 106,
           "circles": false
         }
       },
@@ -1891,8 +768,6 @@
         "id": "C03",
         "title": "Remove the ball resting on the table",
         "mode": "v2v",
-        "rev": "2582b524daa48abd",
-        "fast": "06715128dea30afd",
         "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
         "benchmark": "phycove_real",
         "source": {
@@ -1904,7 +779,8 @@
           "width": 1280,
           "height": 704,
           "frames": 96,
-          "fps": 24
+          "fps": 24,
+          "input": "work/benchmarks/phycove/data/real/scenes/orange_ball_ramp_collision/cases/source/video.mp4"
         },
         "program": {
           "path": "real__orange_ball_ramp_collision__edit_remove_stationary_ball/edit_video.py",
@@ -2210,109 +1086,30 @@
       },
       {
         "id": "E12",
-        "title": "Release the blue block on the overhang",
+        "title": "Let the oil settle in four connected tubes",
         "mode": "i2v",
-        "rev": "5ee6877977b9c138",
-        "fast": "3df2f1e96f9af50f",
-        "case": "piq_0181_perspective-left_take-1_trimmed-unstable-block-stack",
-        "benchmark": "physics_iq",
+        "case": "vbvr_O-75_communicating_vessels_00002",
+        "benchmark": "vbvr_pro",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "physics_iq/minimax_h3_768p/piq_0181_perspective-left_take-1_trimmed-unstable-block-stack.mp4",
-          "guided": "physics_iq/video_cap_v20_40a_r6_astra/piq_0181_perspective-left_take-1_trimmed-unstable-block-stack.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/physics_iq_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 120,
-          "fps": 24
+          "width": 1024,
+          "height": 1024,
+          "frames": 73,
+          "fps": 24,
+          "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-75_communicating_vessels_00002.mp4",
+          "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-75_communicating_vessels_00002.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
+          "input": "work/benchmarks/vbvr_pro/data/VBVR-Pro-Bench-Video/In-Domain_50/O-75_communicating_vessels_data-generator/00002/first_frame.png"
         },
         "program": {
-          "path": "piq_0181_perspective-left_take-1_trimmed-unstable-block-stack/edit_video.py",
+          "path": "vbvr_O-75_communicating_vessels_00002/edit_video.py",
           "lines": [
-            14,
-            140,
-            191
+            14
           ],
-          "highlight": 140
+          "highlight": 14
         },
         "comparison": {
-          "frame": 81,
-          "baseline": {
-            "cx": 0.664,
-            "cy": 0.354,
-            "radius_norm": 0.193
-          },
-          "guided": {
-            "cx": 0.793,
-            "cy": 0.651,
-            "radius_norm": 0.165
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.673,
-                  0.342
-                ],
-                [
-                  55,
-                  0.67,
-                  0.347
-                ],
-                [
-                  119,
-                  0.664,
-                  0.354
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.688,
-                  0.32
-                ],
-                [
-                  55,
-                  0.688,
-                  0.32
-                ],
-                [
-                  57,
-                  0.69,
-                  0.34
-                ],
-                [
-                  59,
-                  0.7,
-                  0.46
-                ],
-                [
-                  61,
-                  0.705,
-                  0.536
-                ],
-                [
-                  64,
-                  0.75,
-                  0.571
-                ],
-                [
-                  67,
-                  0.79,
-                  0.65
-                ],
-                [
-                  119,
-                  0.793,
-                  0.651
-                ]
-              ]
-            ]
-          },
+          "frame": 70,
           "circles": false
         }
       },
@@ -2320,8 +1117,6 @@
         "id": "L05",
         "title": "Connect two springs end to end",
         "mode": "t2v",
-        "rev": "ce47b34194935cb1",
-        "fast": "5e6a7bef4fc9c2c2",
         "case": "vsb_physics_167",
         "benchmark": "videoscience_bench",
         "source": {
@@ -2449,8 +1244,6 @@
         "id": "M07",
         "title": "Bubble gas through pink fuchsin solution",
         "mode": "t2v",
-        "rev": "cbdaa8f18cb08621",
-        "fast": "4906813c55ea86cf",
         "case": "scivb_6a0e14b2655faeee7128c706760e2b3997722d71",
         "benchmark": "sci_vbench",
         "source": {
@@ -2484,8 +1277,6 @@
         "id": "M03",
         "title": "Shake a yellow indicator solution",
         "mode": "t2v",
-        "rev": "40b251927d476f2c",
-        "fast": "5fbb153604efe936",
         "case": "vsb_chemistry_124",
         "benchmark": "videoscience_bench",
         "source": {
@@ -2692,8 +1483,6 @@
         "id": "D04",
         "title": "Add water to aluminum and iodine powder",
         "mode": "t2v",
-        "rev": "9a81916b4a858fb7",
-        "fast": "559180c92395c5fe",
         "case": "vsb_chemistry_113",
         "benchmark": "videoscience_bench",
         "source": {
@@ -2725,8 +1514,6 @@
         "id": "T18",
         "title": "Drop identical fizzing tablets into ice water and hot water",
         "mode": "t2v",
-        "rev": "4817159969836028",
-        "fast": "29f4c28715f0a41b",
         "case": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f",
         "benchmark": "sci_vbench",
         "source": {
@@ -2760,8 +1547,6 @@
         "id": "M08",
         "title": "Stir vinegar into warm milk",
         "mode": "t2v",
-        "rev": "9ace8e58bf6d1bd4",
-        "fast": "69c6a90290b522d9",
         "case": "scivb_99055d3b4e7fa8737cdfb13d5810b49a9666482b",
         "benchmark": "sci_vbench",
         "source": {
@@ -2797,45 +1582,9 @@
     "title": "Waves and optics",
     "clips": [
       {
-        "id": "W09",
-        "title": "Play a low tone through a speaker with a water tube attached",
-        "mode": "t2v",
-        "rev": "e2956c5b1e2d8ba7",
-        "fast": "e4dc1ff44caea8be",
-        "case": "vsb_physics_13",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_13.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_13.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24
-        },
-        "program": {
-          "path": "vsb_physics_13/edit_video.py",
-          "sha256": "ed0b957230f89faa1af7bb92df40e59bb0e1e7f1e472e6fbc8c8eb315f9d8a9b",
-          "lines": [
-            113,
-            137,
-            140
-          ],
-          "highlight": 140
-        },
-        "comparison": {
-          "frame": 78,
-          "circles": false
-        }
-      },
-      {
         "id": "W01",
         "title": "Hold two flame peaks in place",
         "mode": "t2v",
-        "rev": "e5ad9cd35c4885dd",
-        "fast": "66acc3ee695298b1",
         "case": "vsb_physics_14",
         "benchmark": "videoscience_bench",
         "source": {
@@ -2954,11 +1703,41 @@
         }
       },
       {
+        "id": "W09",
+        "title": "Play a low tone through a speaker with a water tube attached",
+        "mode": "t2v",
+        "case": "vsb_physics_13",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_13.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_13.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24
+        },
+        "program": {
+          "path": "vsb_physics_13/edit_video.py",
+          "sha256": "ed0b957230f89faa1af7bb92df40e59bb0e1e7f1e472e6fbc8c8eb315f9d8a9b",
+          "lines": [
+            113,
+            137,
+            140
+          ],
+          "highlight": 140
+        },
+        "comparison": {
+          "frame": 78,
+          "circles": false
+        }
+      },
+      {
         "id": "B03",
         "title": "Illuminate a draining soap film with white light",
         "mode": "t2v",
-        "rev": "c2c10161bd61f806",
-        "fast": "1b231b2a3eaf6c02",
         "case": "vsb_physics_179",
         "benchmark": "videoscience_bench",
         "source": {
@@ -2990,8 +1769,6 @@
         "id": "W04",
         "title": "Dip a clear rod into oil",
         "mode": "t2v",
-        "rev": "e73e1e1bb97c3cce",
-        "fast": "c01725ff5a4c14f4",
         "case": "vsb_physics_218",
         "benchmark": "videoscience_bench",
         "source": {
@@ -3107,8 +1884,6 @@
         "id": "W03",
         "title": "Bend a beam in a negative-index slab",
         "mode": "t2v",
-        "rev": "159dd608bdfb6771",
-        "fast": "94fa33c3f2844f75",
         "case": "vsb_physics_182",
         "benchmark": "videoscience_bench",
         "source": {
@@ -3223,11 +1998,37 @@
     "title": "Electromagnetism",
     "clips": [
       {
+        "id": "B06",
+        "title": "Close the switch to show the magnetic field of a coil",
+        "mode": "t2v",
+        "case": "cat4_micro_solenoid_field_gen",
+        "benchmark": "custom_science_micro",
+        "source": {
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
+          "frames": 124,
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat4_micro_solenoid_field_gen/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat4_micro_solenoid_field_gen/video_cap_final.mp4"
+        },
+        "program": {
+          "path": "showcase640_v1_vcap/results/cat4_micro_solenoid_field_gen/edit_video.py",
+          "lines": [
+            208
+          ],
+          "highlight": 208
+        },
+        "comparison": {
+          "frame": 101,
+          "circles": false
+        }
+      },
+      {
         "id": "L06",
         "title": "Compare pure water and salt water",
         "mode": "t2v",
-        "rev": "49fb47eabd9718e7",
-        "fast": "4a32fbde57b9cc73",
         "case": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08",
         "benchmark": "sci_vbench",
         "source": {
@@ -3266,45 +2067,9 @@
         }
       },
       {
-        "id": "B06",
-        "title": "Release a magnet and a plain puck on a copper ramp",
-        "mode": "i2v",
-        "rev": "4eb7ba14a51e291d",
-        "fast": "f419c209b4e33d94",
-        "case": "ple_P29_seed45",
-        "benchmark": "phys_last_exam",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "phys_last_exam/minimax_h3_768p/ple_P29_seed45.mp4",
-          "guided": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/video_cap_final.mp4",
-          "summary": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json",
-          "width": 1216,
-          "height": 800,
-          "frames": 124,
-          "fps": 24
-        },
-        "program": {
-          "path": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json#/post_render_critic/decision/code",
-          "sha256": "aa56b5acf1094166c1d63639dbba9c37c5763f97b66664034808e8afbe28f114",
-          "lines": [
-            99,
-            100,
-            144
-          ],
-          "highlight": 144
-        },
-        "comparison": {
-          "frame": 121,
-          "circles": false
-        }
-      },
-      {
         "id": "B07",
         "title": "Rub a balloon on hair and release it against a wall",
         "mode": "t2v",
-        "rev": "1de2bdc39508309f",
-        "fast": "7c810a46130f74f7",
         "case": "vsb_physics_47",
         "benchmark": "videoscience_bench",
         "source": {
@@ -3337,21 +2102,15 @@
         "id": "B10",
         "title": "Bring two magnets near iron filings suspended in water",
         "mode": "t2v",
-        "rev": "972ed12c5c9ede6b",
-        "fast": "16ef553ec28e125a",
         "case": "cat2_em_vsb_228",
         "benchmark": "videoscience_bench",
         "source": {
           "collection": "Video CaP Studio",
           "revision": "showcase640-v1",
-          "baseline": "showcase640_v1_minimax_h3/results/cat2_em_vsb_228/video_cap_final.mp4",
+          "baseline": "showcase640_v1_minimax_h3/results/cat2_em_vsb_228/minimax_h3_final.mp4",
           "guided": "showcase640_v1_vcap/results/cat2_em_vsb_228/video_cap_final.mp4",
-          "baseline_sha256": "96c64db3538a153105534ede2ccfdcc8796da6882269ed134fe5787df5809f28",
-          "guided_sha256": "394ed89c5c10e00d3c41a019cb51eb3499e2dc91e451aff77103297ef52a1b7f",
           "draft": "showcase640_v1_vcap/results/cat2_em_vsb_228/draft.mp4",
           "draft_sha256": "24e8acf1a42088d5dc258b52798d5f5c8db2c6428f132f511d0d92541cc93695",
-          "seed": 7591,
-          "stage1_prompt_sha256": "4183b7223874555f553c338c8cd6f91f5e29fbee9bfbd5ca8d28295f2aa29e52",
           "width": 640,
           "height": 352,
           "frames": 124,
@@ -3376,8 +2135,6 @@
         "id": "L02",
         "title": "Bring a charged comb near running water",
         "mode": "t2v",
-        "rev": "a9e7d439f5d7f116",
-        "fast": "c57d10b7fbf91ccb",
         "case": "vsb_physics_117",
         "benchmark": "videoscience_bench",
         "source": {
@@ -3478,197 +2235,57 @@
     "clips": [
       {
         "id": "M01",
-        "title": "Build a methane molecule",
-        "mode": "i2v",
-        "rev": "22bce447daf5fac4",
-        "fast": "ce15aa86c3b08c74",
-        "case": "wrb_spatial_geometry_3-b-22",
-        "benchmark": "worldreasonbench",
+        "title": "Join two hydrogen atoms to oxygen at a bond angle of 104.5°",
+        "mode": "t2v",
+        "case": "cat4_micro_covalent_h2o",
+        "benchmark": "custom_science_micro",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-22.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-22.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1216,
-          "height": 800,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat4_micro_covalent_h2o/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat4_micro_covalent_h2o/video_cap_final.mp4"
         },
         "program": {
-          "path": "wrb_spatial_geometry_3-b-22/edit_video.py",
+          "path": "showcase640_v1_vcap/results/cat4_micro_covalent_h2o/edit_video.py",
           "lines": [
-            103,
-            106,
-            108
+            63
           ],
-          "highlight": 103
+          "highlight": 63
         },
         "comparison": {
-          "frame": 111,
-          "baseline": {
-            "cx": 0.282,
-            "cy": 0.50541,
-            "radius_norm": 0.095
-          },
-          "guided": {
-            "cx": 0.3712,
-            "cy": 0.61867,
-            "radius_norm": 0.095
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  30,
-                  0.372,
-                  0.723
-                ],
-                [
-                  53,
-                  0.377,
-                  0.717
-                ],
-                [
-                  63,
-                  0.372,
-                  0.69
-                ],
-                [
-                  72,
-                  0.342,
-                  0.64
-                ],
-                [
-                  80,
-                  0.308,
-                  0.583
-                ],
-                [
-                  88,
-                  0.292,
-                  0.544
-                ],
-                [
-                  96,
-                  0.282,
-                  0.515
-                ],
-                [
-                  106,
-                  0.282,
-                  0.506
-                ],
-                [
-                  123,
-                  0.282,
-                  0.504
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  30,
-                  0.354,
-                  0.666
-                ],
-                [
-                  34,
-                  0.337,
-                  0.62
-                ],
-                [
-                  41,
-                  0.302,
-                  0.552
-                ],
-                [
-                  48,
-                  0.276,
-                  0.503
-                ],
-                [
-                  62,
-                  0.268,
-                  0.502
-                ],
-                [
-                  72,
-                  0.294,
-                  0.528
-                ],
-                [
-                  81,
-                  0.322,
-                  0.568
-                ],
-                [
-                  97,
-                  0.36,
-                  0.6
-                ],
-                [
-                  112,
-                  0.372,
-                  0.62
-                ],
-                [
-                  123,
-                  0.376,
-                  0.623
-                ]
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                32,
-                123
-              ]
-            ],
-            "final": [
-              [
-                32,
-                123
-              ]
-            ]
-          },
+          "frame": 99,
           "circles": false
         }
       },
       {
         "id": "S04",
-        "title": "Identify valid hydrogen bonds between ammonia and water",
-        "mode": "i2v",
-        "rev": "023e8293f8884387",
-        "fast": "fcabac13927aa871",
-        "case": "wrb_spatial_geometry_3-b-23",
-        "benchmark": "worldreasonbench",
+        "title": "Separate four pairs of sister chromatids into two daughter cells",
+        "mode": "t2v",
+        "case": "cat4_micro_mitosis_phases",
+        "benchmark": "custom_science_micro",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "60ebb934c4109e1c3a3f5082267b502d32131d25",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-23.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-23.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1216,
-          "height": 640,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat4_micro_mitosis_phases/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat4_micro_mitosis_phases/video_cap_final.mp4"
         },
         "program": {
-          "path": "wrb_spatial_geometry_3-b-23/edit_video.py",
-          "sha256": "0a4477aa4470eea8a37442caf8d9a67aba41c2c020b7aac8a33b9da597ffd36e",
+          "path": "showcase640_v1_vcap/results/cat4_micro_mitosis_phases/edit_video.py",
           "lines": [
-            113,
-            118,
-            132
+            195
           ],
-          "highlight": 118
+          "highlight": 195
         },
         "comparison": {
-          "frame": 118,
+          "frame": 120,
           "circles": false
         }
       },
@@ -3676,8 +2293,6 @@
         "id": "T15",
         "title": "Compare heat flow through rock wool, steel and wood",
         "mode": "t2v",
-        "rev": "39079f876d6c2ec3",
-        "fast": "172e9c8705058e98",
         "case": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac",
         "benchmark": "sci_vbench",
         "source": {
@@ -3708,77 +2323,57 @@
       },
       {
         "id": "S05",
-        "title": "Show how a carbon\u2013carbon triple bond forms in acetylene",
-        "mode": "i2v",
-        "rev": "a4917d777aba43de",
-        "fast": "f2c337759a63b1d0",
-        "case": "wrb_spatial_geometry_3-b-24",
-        "benchmark": "worldreasonbench",
+        "title": "Move an electron down two shells and emit light at each jump",
+        "mode": "t2v",
+        "case": "cat4_micro_bohr_photon_emission",
+        "benchmark": "custom_science_micro",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "60ebb934c4109e1c3a3f5082267b502d32131d25",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-24.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-24.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "input": {
-            "dataset": "WorldReasonBench/WorldReasonBench",
-            "task": "wrb_spatial_geometry_3-b-24",
-            "sha256": "552cd590f6771022495f27f53b7bf81593f2634c1f94c7679247608fccfc4c1b",
-            "revision": "beaab9403a8f1b9b1c1769568d7f2ab7b610c340",
-            "path": "data/logic_reasoning-00000-of-00001.parquet",
-            "row": 61
-          },
-          "width": 1344,
-          "height": 736,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat4_micro_bohr_photon_emission/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat4_micro_bohr_photon_emission/video_cap_final.mp4"
         },
         "program": {
-          "path": "wrb_spatial_geometry_3-b-24/edit_video.py",
-          "sha256": "7892090480e86d20a72a884613952e259754ebc2ee0108543a357592bff09e91",
+          "path": "showcase640_v1_vcap/results/cat4_micro_bohr_photon_emission/edit_video.py",
           "lines": [
-            144,
-            145,
-            146
+            185
           ],
-          "highlight": 146
+          "highlight": 185
         },
         "comparison": {
-          "frame": 116,
+          "frame": 90,
           "circles": false
         }
       },
       {
         "id": "S06",
-        "title": "Enumerate the benzene-ring isomers of benzyl alcohol",
-        "mode": "i2v",
-        "rev": "2cc6eb21b03bcf21",
-        "fast": "d3dd33fe7ae93c06",
-        "case": "wrb_spatial_geometry_3-b-28",
-        "benchmark": "worldreasonbench",
+        "title": "Show three neutrons triggering a second round of fission",
+        "mode": "t2v",
+        "case": "cat4_micro_fission_chain_reaction",
+        "benchmark": "custom_science_micro",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "60ebb934c4109e1c3a3f5082267b502d32131d25",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-28.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-28.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1312,
-          "height": 640,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "width": 640,
+          "height": 352,
           "frames": 124,
-          "fps": 24
+          "fps": 24,
+          "baseline": "showcase640_v1_minimax_h3/results/cat4_micro_fission_chain_reaction/minimax_h3_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat4_micro_fission_chain_reaction/video_cap_final.mp4"
         },
         "program": {
-          "path": "wrb_spatial_geometry_3-b-28/edit_video.py",
-          "sha256": "f7d23b79fbfbdaa217e3f4dbf32f5fedc122a5035c93790a82b4a8fa1227dba8",
+          "path": "showcase640_v1_vcap/results/cat4_micro_fission_chain_reaction/edit_video.py",
           "lines": [
-            115,
-            130,
-            149
+            321
           ],
-          "highlight": 130
+          "highlight": 321
         },
         "comparison": {
-          "frame": 118,
+          "frame": 108,
           "circles": false
         }
       }
@@ -3790,10 +2385,8 @@
     "clips": [
       {
         "id": "E15",
-        "title": "Toss a bowl, turn it 180\u00b0, catch it and set it down",
+        "title": "Toss a bowl, turn it 180°, catch it and set it down",
         "mode": "i2v",
-        "rev": "fe65ab5f73fc5d74",
-        "fast": "7c8b752e42bcb025",
         "case": "rbench__common_manipulation_0027",
         "benchmark": "rbench",
         "source": {
@@ -3805,7 +2398,8 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24
+          "fps": 24,
+          "input": "work/benchmarks/rbench/data/imgs/common_manipulation/common_manipulation_0027.jpg"
         },
         "program": {
           "path": "rbench__common_manipulation_0027/edit_video.py",
@@ -3824,48 +2418,30 @@
       },
       {
         "id": "E19",
-        "title": "Sweep the trash into the dustpan, then empty it into the bin",
+        "title": "Open the front door of the storage box",
         "mode": "i2v",
-        "rev": "4e15dd2d8aa1a6ad",
-        "fast": "93a1acf35e8f326a",
-        "case": "rbench__common_manipulation_0048",
+        "case": "rbench__common_manipulation_0039",
         "benchmark": "rbench",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "hard10-640p-v20.48",
-          "baseline": "hard10-640p-h3/results/rbench__common_manipulation_0048/video_cap_final.mp4",
-          "guided": "hard10-640p-v20.48/results/rbench__common_manipulation_0048/video_cap_final.mp4",
-          "baseline_sha256": "fadbec6a61dc67d92241b8faf7cd54438820d24f56679ba3f234af767018c80c",
-          "guided_sha256": "28e555fbecbcffd3fd3434a01bda483c3b83c2669152ddf9803acbdbcfad9f11",
-          "draft": "hard10-640p-v20.48/results/rbench__common_manipulation_0048/draft.mp4",
-          "draft_sha256": "0ee3e02ea14627f016df246b4215fdfda7e4555521b83ad567a97308bcc944b6",
-          "seed": 7591,
-          "prompt_mode": "original",
-          "stage1_prompt_sha256": "3bec5187c1d81879191d3a474a1e87ae5f599d68da904b6c5c2407da4ea2b28e",
-          "input": {
-            "dataset": "DAGroup-PKU/RBench",
-            "revision": "6bdccf349ff5a8f68302428351e94f34ecd62450",
-            "path": "imgs/common_manipulation/common_manipulation_0048.jpg",
-            "sha256": "e08aa2348ebeec3abe1df26b77e0fcf14425851f93bd1111c1acb156252cd273",
-            "license": "cc-by-4.0"
-          },
+          "dataset": "Hongyang-Du/code_as_causal",
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24
+          "fps": 24,
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0039.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0039.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
+          "input": "work/benchmarks/rbench/data/imgs/common_manipulation/common_manipulation_0039.jpg"
         },
         "program": {
-          "path": "hard10-640p-v20.48/results/rbench__common_manipulation_0048/edit_video.py",
-          "sha256": "2d97f6dbe7d4853fb04c37973ee1aec6c251bd9443e0b92e15aa7bb76f71273e",
+          "path": "rbench__common_manipulation_0039/edit_video.py",
           "lines": [
-            278,
-            279,
-            389
+            162
           ],
-          "highlight": 279
+          "highlight": 162
         },
         "comparison": {
-          "frame": 99,
+          "frame": 116,
           "circles": false
         }
       },
@@ -3873,8 +2449,6 @@
         "id": "E07",
         "title": "Roll dough with two grippers",
         "mode": "i2v",
-        "rev": "14ad201c9ddddbbe",
-        "fast": "3a3d4f37887944f6",
         "case": "rbench__common_manipulation_0046",
         "benchmark": "rbench",
         "source": {
@@ -3886,7 +2460,8 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24
+          "fps": 24,
+          "input": "work/benchmarks/rbench/data/imgs/common_manipulation/common_manipulation_0046.jpg"
         },
         "program": {
           "path": "rbench__common_manipulation_0046/edit_video.py",
@@ -3899,136 +2474,6 @@
         },
         "comparison": {
           "frame": 8,
-          "baseline": {
-            "cx": 0.626,
-            "cy": 0.717,
-            "radius_norm": 0.113
-          },
-          "guided": {
-            "cx": 0.642,
-            "cy": 0.701,
-            "radius_norm": 0.113
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.624,
-                  0.719
-                ],
-                [
-                  12,
-                  0.629,
-                  0.704
-                ],
-                [
-                  16,
-                  0.67,
-                  0.7
-                ],
-                [
-                  26,
-                  0.548,
-                  0.751
-                ],
-                [
-                  38,
-                  0.528,
-                  0.806
-                ],
-                [
-                  50,
-                  0.53,
-                  0.795
-                ],
-                [
-                  62,
-                  0.53,
-                  0.802
-                ],
-                [
-                  74,
-                  0.53,
-                  0.813
-                ],
-                [
-                  86,
-                  0.53,
-                  0.826
-                ],
-                [
-                  102,
-                  0.53,
-                  0.82
-                ],
-                [
-                  119,
-                  0.53,
-                  0.824
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.65,
-                  0.707
-                ],
-                [
-                  12,
-                  0.654,
-                  0.705
-                ],
-                [
-                  16,
-                  0.67,
-                  0.7
-                ],
-                [
-                  26,
-                  0.548,
-                  0.751
-                ],
-                [
-                  38,
-                  0.528,
-                  0.806
-                ],
-                [
-                  50,
-                  0.53,
-                  0.795
-                ],
-                [
-                  62,
-                  0.53,
-                  0.802
-                ],
-                [
-                  74,
-                  0.53,
-                  0.813
-                ],
-                [
-                  86,
-                  0.53,
-                  0.826
-                ],
-                [
-                  102,
-                  0.53,
-                  0.82
-                ],
-                [
-                  119,
-                  0.53,
-                  0.824
-                ]
-              ]
-            ]
-          },
           "circles": false
         }
       },
@@ -4036,8 +2481,6 @@
         "id": "E02",
         "title": "Turn the chair 180 degrees",
         "mode": "i2v",
-        "rev": "d9dd4505218e2a7a",
-        "fast": "9e1f5a97d2e5ff00",
         "case": "rbench__common_manipulation_0025",
         "benchmark": "rbench",
         "source": {
@@ -4049,7 +2492,8 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24
+          "fps": 24,
+          "input": "work/benchmarks/rbench/data/imgs/common_manipulation/common_manipulation_0025.jpg"
         },
         "program": {
           "path": "rbench__common_manipulation_0025/edit_video.py",
@@ -4139,8 +2583,6 @@
         "id": "E13",
         "title": "Put the pink flowers in the vase",
         "mode": "i2v",
-        "rev": "5217daefa22d903d",
-        "fast": "09c5c8154dc335e4",
         "case": "rbench__common_manipulation_0016",
         "benchmark": "rbench",
         "source": {
@@ -4152,7 +2594,8 @@
           "width": 640,
           "height": 352,
           "frames": 120,
-          "fps": 24
+          "fps": 24,
+          "input": "work/benchmarks/rbench/data/imgs/common_manipulation/common_manipulation_0016.jpg"
         },
         "program": {
           "path": "rbench__common_manipulation_0016/edit_video.py",

@@ -28,7 +28,7 @@ data/             what the page shows
   simulation.json   original prompts, panel order, simulation time, solver names and media hashes
   cuts.json         size of each comparison clip, timing of the teaser clips, cache revisions
   outlines.json     SAM 3 outlines or recorded prompt points for the teaser
-  sources/          records of where each case came from; the page does not load them
+  sources/          case, prompt and program provenance for the offline audit
 media/            videos and images (run node tools/audit.mjs for current sizes)
   cut/              short clips and stills cut for a case: <ID>-cmp.mp4, <ID>-first.mp4, ...
   simulation/       four synchronized videos, an initial frame and a thumbnail per case
@@ -114,8 +114,39 @@ the benchmarks, and then the downstream applications with an overview above thei
 - The page ends with the heuristic world model. It has no walkthrough films: the button, the grid of every
   case and the dialog that opened them are gone, and so are `media/films/`, the `films` list in
   `data/site.js` and `data/sources/teasers.json`, which recorded the films' hashes. They are in the
-  repository's history (the last commit with them is `cc88823`). `rev` and `fast` in
-  `data/sources/cases.json` are the hashes of the film a case had.
+  repository's history (the last commit with them is `cc88823`).
+
+## Verifying the comparisons
+
+Each of the 50 gallery comparisons and ten simulation tasks uses a MiniMax-H3 baseline with
+prompt enhancement by GPT-6.3 Astra. These are selected examples. The radar summarizes separate
+evaluation runs whose prompt settings vary. Scripted worlds compare a rules draft with its render.
+
+The page shows short descriptions. `data/sources/prompts.json` records the prompt mode, model,
+guide revision and hashes of the enhanced prompts, source videos and program. The `sim-` prefix
+distinguishes simulation tasks. `data/sources/cases.json` maps each gallery slot to its source.
+Dataset paths start at the root of `code_as_causal`. Studio output paths start at
+`video-cap-v1/work/runs`. Original image and video inputs are relative to `video-cap-v1`.
+
+Use the Video CaP Python environment with the original inputs, runs and trajectory archives in place.
+
+```sh
+PROJECT=/path/to/video-cap-v1
+DATASET=/path/to/code_as_causal
+"$PROJECT/work/venv/bin/python" tools/verify-prompts.py "$DATASET" "$PROJECT"
+node tools/audit.mjs
+```
+
+The first command checks the saved prompt against the [pinned MiniMax-H3 writing
+guides](https://github.com/MiniMax-AI/MiniMax-H3/tree/199b7d0e1fd95e7b3eafa8c15eca692534142427/skills/h3-prompt-writing).
+It checks render settings, source pixels, the prompt records for both results, each active editing
+pass and the program. It decodes both sides of every comparison and checks frame timing and
+brightness against the source videos, allowing for encoding and existing locator circles.
+Simulation videos use direct file hashes. After replacing any media, run the first command with
+`--write` to refresh the records and cache revisions. It writes only after every case passes.
+
+The second command works from this checkout alone. It checks the displayed lines of code, sources,
+prompt records, media digests and cache revisions. Keep the original run logs on the controller.
 
 ## Simulation
 
@@ -123,47 +154,38 @@ The two rows in `SITE.simulations` use the case IDs in `data/simulation.json`. E
 sentence. The two `views` follow the order of the panels supplied by the solver. Two more
 `parameters` describe the shared setup. The **Full prompt** button shows the original instruction.
 The timeline maps frames 0 through 123 to the simulation interval including both endpoints.
-Direct links such as `#case-sim-T01` keep the spoon experiment separate from the older `#case-T01`.
+Simulation links use the `sim-` prefix, as in `#case-sim-M04` for the bouncing ball.
 
 Run `python3 tools/import-simulations.py /path/to/video-cap-v1/work` with FFmpeg available to
 refresh the selected cases. The importer checks the shared inputs, the MiniMax-H3 prompt modes
 and the source video used by Code as Causality before copying any media. The three columns show
 the solver, MiniMax-H3 with prompt enhancement and Code as Causality. The importer still copies the
 MiniMax-H3 run with the original prompt (`original.mp4`), which the page does not show.
-Use `node tools/audit.mjs` to check the files and `node tools/bump.mjs` before publishing.
+Refresh the prompt records, run the offline audit and use `node tools/bump.mjs` before publishing.
 
-The two names and the credit under them are written once, as `NAMES`, `NOTES` and `AUTHOR` at the top of
-`assets/app.js`, so the Simulation columns, every other comparison and the key of the benchmark radar name the
-same two results in the same words.
+The two model names and their credits are defined once in `assets/app.js`. The gallery and
+simulation viewer share those credits. The radar uses just the method names.
 
-The third row, Scientific animations, uses the paired outputs in `data/sources/cases.json`.
-M01 methane, S05 acetylene and S06 ball rebounds start from an image. T15 heat flow starts from text.
-S04 heavy domino is an edit, so it also shows the original video.
-
-The domino source and reference come from [PCVE-RigidBench](https://huggingface.co/datasets/ccmoony/PCVE-RigidBench).
-The ball diagram and reference excerpt come from [VBVR-Pro-Bench](https://huggingface.co/datasets/Video-Reason/VBVR-Pro-Bench),
+The Microscopic dynamics row contains the bond angle of water, cell division, heat flow,
+electron transitions and a fission chain. All five start from text.
+The counting and connected-vessel tasks use [VBVR-Pro-Bench](https://huggingface.co/datasets/Video-Reason/VBVR-Pro-Bench),
 © 2026 Hippocampal, Inc., [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 ## Robotics
 
-E19 uses the original prompt and starting image for Common Manipulation 0048 from
-[DAGroup-PKU/RBench](https://huggingface.co/datasets/DAGroup-PKU/RBench)
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-
-The MiniMax-H3 clip in Video CaP Studio (`hard10-640p-h3`) is the input to `hard10-640p-v20.48`.
-The page shortens the prompt for display. The full prompt, input image and videos have hashes in
-`data/sources/cases.json`. Run `python3 tools/plain-cut.py /path/to/vcap_registry/versions E19`
-to rebuild the comparison from these runs.
+The five tasks use Common Manipulation from [DAGroup-PKU/RBench](https://huggingface.co/datasets/DAGroup-PKU/RBench)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). E19 shows the hinged door of the storage box
+in task 0039. E07 uses the recorded pair from task 0046.
 
 ## Classifying comparisons
 
 The sections describe the task. For a world modeling example, use the physical or chemical
-phenomenon that decides whether the result is correct. An edit that removes a collision belongs
-in mechanics. Changing a dress color belongs in video editing. Use one home per comparison.
+phenomenon that decides whether the result is correct. The ramp collision illustrates momentum in mechanics.
+Removing a falling bottle illustrates video editing. Use one home per comparison.
 For example, classify a draining soap film by its interference colors under waves and optics.
 The input format is a separate field.
 The Video generation row is the exception. It opens the first group with five prompt-only cases
-(S03 handprint, W07 vibrating plate, W02 polarizer, M09 milk acidity, D03 dye mixing).
+(S03 water layers, W07 vibrating plate, W02 polarizer, M09 milk acidity, D03 dye mixing).
 
 World modeling has ten rows of five cases, each named after one field: Fluid mechanics and Solid mechanics
 and heat transfer (the two simulator rows), Microscopic dynamics, Classical mechanics, Waves and optics,
@@ -171,11 +193,9 @@ Electromagnetism, Chemistry, Counterfactual, Mathematics and algorithms, and Rob
 heat comparison row, because the simulator rows already show fluids and heat. Chemistry is five reactions.
 Row ids stay as they were when a row is renamed, so a link such as `#world-water-air` still opens.
 
-Keep five Robotics comparisons in order (E15 bowl, E19 dustpan, E07 dough, E02 chair, E13 flowers).
-Keep five examples in Scientific animations and separate the two molecule diagrams with other topics.
-This row still uses the original `#world-simulation` link. The S03 handprint is in Video generation.
-Give each other comparison row five
-distinct cases whose differences are easy to see at playback speed. Check both results against the prompt,
+Keep five Robotics comparisons in order (E15 bowl, E19 storage box, E07 dough, E02 chair, E13 flowers).
+The Microscopic dynamics row keeps the original `#world-simulation` link.
+Give each other comparison row five distinct cases whose differences are easy to see at playback speed. Check both results against the prompt,
 the original input for an edit, and the benchmark reference or scores when available.
 The playable worlds in `acts` have their own controls and are counted separately.
 
@@ -191,7 +211,7 @@ When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
    The row "Heuristic world model" is `acts` in `data/site.js`: each case names a world by `id` and `style` (its
    films are in `media/world/<id>-<style>/`), and its `law` is a line copied from that world's rules.
    If only SAM 3 point prompts are available, use `kind: "prompts"` with the normalized positive
-   points from that frame, as in T17. Label these as prompt points in the teaser.
+   points from that frame. Label these as prompt points in the teaser.
    A teaser case needs, in `media/cut/`: `<ID>-first.mp4` (what the first step plays) and `-first.jpg` (its
    last frame, with corresponding tracks in `data/outlines.json`), `-draft.jpg` and `-final.jpg` (the program's
    draft and the result at that frame), `-render.mp4` (noise over the draft, clearing to the result),
@@ -199,9 +219,8 @@ When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
    `stage` in `data/cuts.json`: the frame size and the seconds of `first` and `ours`.
 3. Mirror the row titles, order, clips and input modes in `data/sources/cases.json`.
    Record the source revision, paired outputs and program lines.
-   Check the baseline's prompt setting in the run metadata. Use `baselineNote` to override the
-   default enhanced-prompt credit when needed and `guidedNote` for a different coding setup.
-4. Run `node tools/audit.mjs` to check the files and the gallery records.
+   Choose a run with the recorded Astra enhancement and an active guided render.
+4. Run the verification command above with `--write`, then `node tools/audit.mjs`.
 5. Run `node tools/bump.mjs`.
 
 ## Circles on a comparison
@@ -213,8 +232,8 @@ ring the subject, the clip carries none. `comparison.circles` in `data/sources/c
 choice for each case.
 `python3 tools/plain-cut.py RAW_ROOT ID` cuts a clip without circles from the raw results.
 
-The page asks for a case's clips as `...?v=<rev>`, with `rev` from `data/cuts.json`. Give
-the case a new `rev` whenever one of those files is replaced, or returning visitors keep the old one.
+Each gallery clip and still has a `?v=<rev>` from `data/cuts.json`. The revision covers all the
+case’s media, including its input and teaser when present.
 
 ## Weight
 

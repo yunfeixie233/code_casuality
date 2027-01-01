@@ -11,15 +11,12 @@
   const revisions = new Map();
   const version = id => revisions.has(id) ? `?v=${revisions.get(id)}` : "";
   // A cut is one of the short clips and stills made for a case: media/cut/E02-first.mp4.
-  const cut = (id, leaf) => `${MEDIA}cut/${id}-${leaf}` +
-    (/^(cmp|src)\./.test(leaf) ? version(id) : "");
+  const cut = (id, leaf) => `${MEDIA}cut/${id}-${leaf}${version(id)}`;
   const simulationFile = (id, record, leaf) => `${MEDIA}simulation/${id}/${leaf}?v=${record.sha256[leaf].slice(0, 12)}`;
   const NS = "http://www.w3.org/2000/svg";
   // Every prompt on the page is the same two lines: which kind it is, then the prompt.
   const kindOf = clip => clip.keys ? "Scripted keys" : clip.edit ? "Editing prompt" : "Generation prompt";
-  // The two results the page compares, and the language model behind both: it rewrites the prompt for MiniMax-H3
-  // and writes the editing program. They are named here once, so every column of the page and the key of the
-  // benchmark chart use the same words.
+  // These credits describe the verified pairs in the gallery and the simulation viewer.
   const NAMES = { base: "MiniMax-H3", ours: "Code as Causality" };
   const AUTHOR = "by GPT-6.3 Astra";
   const NOTES = { base: "Prompt enhancement", ours: "Pixel-editing program" };
@@ -950,14 +947,13 @@
   // shows a share of the best.
   function bench() {
     const { title, rows } = SITE.bench, box = $("#benchPair");
-    // The key names the two results as every comparison does: the name, then what the language model did for it.
-    const sides = ["base", "ours"], credit = side => `(${NOTES[side]} ${AUTHOR})`;
-    const keys = sides.map(side => `${NAMES[side]} ${credit(side)}`);
+    // The historical benchmark runs have different prompt settings.
+    const sides = ["base", "ours"], keys = sides.map(side => NAMES[side]);
     $("#benchTitle").textContent = title;
     const show = (v, top, unit) => (unit ? `${v.toFixed(1)}${unit}` : top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2)).replace("-", "−");
     const said = rows.map(([name, base, ours, top, unit]) => `${name}: ${show(base, top, unit)} to ${show(ours, top, unit)}`).join(", ");
     const key = el("p", { class: "bn-key" },
-      ...sides.map(side => el("span", { class: side }, el("i", { "aria-hidden": "true" }), el("span", {}, el("b", { text: NAMES[side] }), ` ${credit(side)}`))));
+      ...sides.map(side => el("span", { class: side }, el("i", { "aria-hidden": "true" }), el("b", { text: NAMES[side] }))));
 
     // Where the names do not fit around the radar, its axes are numbered and this list names them.
     const list = el("ol", { class: "bn-list" }, ...rows.map(([name, base, ours, top, unit], i) =>
@@ -1039,6 +1035,16 @@
       else pair.videos.forEach(v => v.pause());
     }
   }, { threshold: 0.25 });
+
+  // Separate players can start on different frames even when they crop the
+  // same movie. Ease small offsets back into sync to avoid repeated seeks.
+  function syncVideo(lead, video, seek) {
+    if (video.paused || video.seeking) return;
+    const drift = lead.currentTime - video.currentTime;
+    if (Math.abs(drift) > 0.25) return seek(video);
+    const rate = Math.abs(drift) < 0.008 ? 1 : 1 + Math.max(-0.3, Math.min(0.3, 6 * drift));
+    if (Math.abs(rate - video.playbackRate) > 0.01) video.playbackRate = rate;
+  }
 
   // A tapered arrow along a curve: thin where the code ends, thick where the video begins.
   let arrows = 0;
@@ -1188,8 +1194,6 @@
       return { video, cap, note, node: el("figure", { class: `duo-side ${side}` },
         el("div", { class: "duo-name" }, el("b", { text: name }), note), el("div", { class: "tile" }, video), cap) };
     });
-    const defaultBaselineNote = [...base.note.childNodes];
-    const defaultGuidedNote = [...ours.note.childNodes];
     const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
     const flow = el("div", { class: "agent-flow" }, law, pointer);
     const agent = el("div", { class: "agent" },
@@ -1250,8 +1254,6 @@
       ask.replaceChildren(...joined(clip.ask));
       lawTitle.textContent = clip.law[0];
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
-      base.note.replaceChildren(...(clip.baselineNote ? [clip.baselineNote] : defaultBaselineNote));
-      ours.note.replaceChildren(...(clip.guidedNote ? [clip.guidedNote] : defaultGuidedNote));
       base.cap.replaceChildren(units(clip.base));
       ours.cap.replaceChildren(units(clip.ours));
     }
@@ -1312,6 +1314,8 @@
       waiting.clear();
       pair.videos.forEach(video => {
         if (!still) waiting.add(video);
+        video.playbackRate = 1;
+        video.preload = "none";
         const leaf = video === source.video ? "src" : "cmp";
         video.poster = cut(clip.id, `${leaf}.jpg`);
         video.src = cut(clip.id, `${leaf}.mp4`);
@@ -1342,6 +1346,16 @@
       if (waiting.size) video.pause();
       else if (pair.seen && !pair.over) start(pair);
     }
+    let ticking;
+    function align(video) {
+      video.playbackRate = 1;
+      video.currentTime = base.video.currentTime;
+    }
+    function tick() {
+      if (base.video.paused || waiting.size) return;
+      for (const video of pair.videos) if (video !== base.video) syncVideo(base.video, video, align);
+      ticking = requestAnimationFrame(tick);
+    }
     for (const { video } of [base, ours, source]) {
       video.addEventListener("playing", ready);
       video.addEventListener("error", ready);
@@ -1352,6 +1366,10 @@
         for (const other of pair.videos) if (!waiting.has(other)) other.pause();
       });
     }
+    if (!still) base.video.addEventListener("playing", () => {
+      cancelAnimationFrame(ticking);
+      ticking = requestAnimationFrame(tick);
+    });
     base.video.addEventListener("timeupdate", () => {
       const { currentTime, duration } = base.video;
       if (duration) buttons.get(current.id).style.setProperty("--p", (currentTime / duration).toFixed(3));
@@ -1525,17 +1543,7 @@
       const index = Math.floor(lead.currentTime * record.fps);
       if (frame !== index) {
         display(index);
-        // Correct clock drift gradually. Repeated hard seeks make the slower
-        // decoders fall further behind, especially when all three start at once.
-        for (const video of followers) {
-          if (video.paused || video.seeking) continue;
-          const drift = lead.currentTime - video.currentTime;
-          if (Math.abs(drift) > 0.25) seek(video);
-          else {
-            const rate = Math.abs(drift) < 0.008 ? 1 : 1 + Math.max(-0.3, Math.min(0.3, 6 * drift));
-            if (Math.abs(rate - video.playbackRate) > 0.01) video.playbackRate = rate;
-          }
-        }
+        for (const video of followers) syncVideo(lead, video, seek);
       }
       ticking = requestAnimationFrame(tick);
     }
@@ -1808,6 +1816,20 @@
   // case hands over to the row under it.
   // `reveals` opens a row for a link to it.
   const reveals = new WeakMap();
+  // Keep the selected pair clear of the floating navigation on short screens.
+  // Leave the row of choices in sight whenever it fits with the two results.
+  function fitCase(panel, behavior) {
+    const stage = $(".wm-stage", panel);
+    if (!stage || !$(".duo-side.base", stage)) return;
+    const bottom = $(".side-now")?.offsetHeight ? 76 : 16;
+    const end = $(".sim-controls", stage) || $(".duo-side.ours", stage);
+    const head = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const top = panel.getBoundingClientRect().top - head;
+    const past = end.getBoundingClientRect().bottom + bottom - innerHeight;
+    const room = $(".duo-side.base", stage).getBoundingClientRect().top - 12;
+    const by = Math.min(room, Math.max(past, Math.min(top, 0)));
+    if (Math.abs(by) > 1) scrollBy({ top: by, behavior });
+  }
   const groupName = group => group.short || group.title.join(" ");
   const lines = texts => texts.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })]);
   function apps(cuts, records, outlines) {
@@ -1848,6 +1870,7 @@
           // in the window, but never so far that the line that was just pressed leaves by the top; a line that
           // is under the top bar comes down from under it.
           settle() {
+            if ($(".duo-side.base", panel)) return fitCase(panel, still ? "auto" : "smooth");
             const stage = stageOf(panel), box = stage.getBoundingClientRect();
             const head = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
             const room = panel.getBoundingClientRect().top - head;
@@ -1907,7 +1930,8 @@
       const lane = el("div", { class: "map-lane" },
         ...(item.title ? [el("a", { class: "map-part", href: `#${item.id}`, text: item.title })] : []),
         el("div", { class: "map-tiles" }, ...entries.map(entry => {
-          entry.pic = el("span", { class: "map-pic" },
+          const tall = clip1(entry.row, entry.clips[0]).panel < 584 / 420;
+          entry.pic = el("span", { class: tall ? "map-pic tall" : "map-pic" },
             el("img", { src: still1(entry.row, entry.clips[0]), alt: "", loading: "lazy", width: 480, height: 263 }));
           entry.tile = el("a", { class: "map-tile", href: entry.href }, entry.pic, el("b", { text: entry.name }));
           entry.at = 0;
@@ -1952,7 +1976,11 @@
       $("img", entry.pic).src = still1(entry.row, clip);
       const video = el("video", { playsinline: "", loop: "", "aria-hidden": "true", tabindex: "-1" });
       video.muted = true;
-      if (panel) {
+      const tall = panel < 584 / 420;
+      entry.pic.classList.toggle("tall", tall);
+      if (tall) {
+        video.style.aspectRatio = panel;
+      } else if (panel) {
         // A comparison is two panels in one file. Show the right one, as large as it takes to cover the tile.
         const box = entry.pic.getBoundingClientRect(), k = Math.max(1, box.width / box.height / panel);
         video.className = "half";
@@ -2116,6 +2144,7 @@
     // A link to a row, or to a case of it, opens its stage.
     reveals.get(target.closest(".wm"))?.();
     target.scrollIntoView();
+    if (key.startsWith("case-")) fitCase(target, "instant");
   }
   addEventListener("hashchange", follow);
 

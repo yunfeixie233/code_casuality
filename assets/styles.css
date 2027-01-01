@@ -423,14 +423,11 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .bn-pair{--base:#86868b;--ours:var(--blue);max-width:760px;margin:32px auto 0;text-align:left}
 .bn-card{min-width:0;padding:20px 28px;border-radius:var(--r-l);background:var(--band)}
 .bn-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:6px 0 0;font:400 var(--fs-2)/1.3 var(--text);color:var(--ink2)}
-/* a key is its swatch and one run of text: the name never breaks, and a credit too long for the line wraps evenly */
 .bn-key>span{display:inline-flex;align-items:baseline;gap:7px;min-width:0}
-.bn-key span span{text-wrap:balance}
 .bn-key i{flex:none;width:14px;height:8px;border-radius:2px;background:var(--base)}
 .bn-key .ours i{background:var(--ours)}
 .bn-key b{font-weight:600;color:var(--ink);white-space:nowrap}
-/* a phone: a name on its own line, its credit under it */
-@media (max-width:519px){.bn-card{padding:18px 16px}.bn-key{justify-content:flex-start;gap:8px 18px}.bn-key b{display:block}}
+@media (max-width:519px){.bn-card{padding:18px 16px}.bn-key{justify-content:flex-start;gap:8px 18px}}
 .bn-list{display:none;margin:16px 0 0;padding:0;list-style:none;font:400 var(--fs-2)/1.3 var(--text);font-variant-numeric:tabular-nums}
 .bn-card.tight .bn-list{display:grid;gap:7px}
 .bn-list li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;column-gap:8px;align-items:baseline}
@@ -647,10 +644,11 @@ a.map-part::after{content:"";position:absolute;inset:-7px -8px -4px}
 @media (hover:hover){.case:hover{z-index:3;background:var(--band)}}
 .case:focus-visible{z-index:3}
 .case-pic{position:relative;flex:none;display:block;width:100%;aspect-ratio:584/320;border-radius:var(--r-m);overflow:hidden;background:var(--band);transform-origin:50% 100%;transition:transform .32s var(--ease),box-shadow .32s var(--ease)}
-.case-pic.tall{background:#fff}
+.case-pic.tall,.map-pic.tall{background:#fff}
 .case-pic img,.case-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case-pic.tall img,.map-pic.tall img{object-fit:contain}
 .case-pic video{object-position:100% 50%;opacity:0;transition:opacity .22s var(--ease)}
-.case-pic.tall video{inset:0 auto 0 50%;width:auto;aspect-ratio:var(--ar);transform:translateX(-50%)}
+.case-pic.tall video,.map-pic.tall video{inset:0 auto 0 50%;width:auto;aspect-ratio:var(--ar);object-position:100% 50%;transform:translateX(-50%)}
 .case-pic.live video{opacity:1}
 .case-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 .case.peek .case-pic{transform:scale(1.2);box-shadow:0 2px 8px rgba(0,0,0,.14),0 12px 28px rgba(0,0,0,.22)}
