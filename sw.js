@@ -3,7 +3,7 @@ const ROOT = new URL(self.registration.scope);
 const PREFIX = 'causality-' + ROOT.pathname;
 // One number for the whole page. index.html asks for its files with ?v=VERSION, and a new number replaces
 // the cached page. tools/bump.mjs raises it here and in the pages together.
-const VERSION = 155;
+const VERSION = 156;
 const SHELL = PREFIX + 'shell-' + VERSION;
 const MEDIA = PREFIX + 'media';
 const LIMIT = 384 * 1024 * 1024;
