@@ -205,8 +205,17 @@
     // Three tasks with two or three cases each. They play as one list.
     const groups = SITE.hero.groups, cases = groups.flatMap(group => group.cases);
     const groupOf = cfg => groups.findIndex(group => group.cases.includes(cfg));
-    // Every visit opens on one of them at random. The others follow in order.
-    let index = Math.floor(Math.random() * cases.length), visible = false, token = { live: false };
+    // Every visit opens on the case `hero.first` names. The others follow in an order drawn anew each visit,
+    // and the round then repeats. Picking a case by hand goes on from its place in that order.
+    const order = cases.map((cfg, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const opener = cases.findIndex(cfg => cfg.id === SITE.hero.first);
+    if (opener >= 0) order.unshift(...order.splice(order.indexOf(opener), 1));
+    const after = i => order[(order.indexOf(i) + 1) % order.length];
+    let index = order[0], visible = false, token = { live: false };
     const current = () => cases[index];
     const fillAsk = (box, cfg) => {
       $(".ask-kind", box).textContent = kindOf(cfg);
@@ -397,7 +406,7 @@
         first.src = cut(id, "first.mp4");
         render.src = cut(id, "render.mp4");
         ours.src = oursFile(cfg);
-        new Image().src = cut(cases[(index + 1) % cases.length].id, "first.jpg");
+        new Image().src = cut(cases[after(index)].id, "first.jpg");
       }
       $("#hzHold").src = cut(id, "first.jpg");
       $("#hzDraft").src = cut(id, "draft.jpg");
@@ -498,7 +507,7 @@
         await spend(ms(PACE.end), tok);
         stage.style.setProperty("--stage", 0);
         await clock(tok, t => t > 360);
-        index = (index + 1) % cases.length;
+        index = after(index);
         load();
         settle(-1, false);
         await clock(tok, t => t > 120);
@@ -746,8 +755,11 @@
       // 1. Latent: the round starts from noise and nothing else. The frozen model denoises it under the prompt,
       // and the latent it ends in is decoded into its first take. A video of your own is pixels already, and
       // comes in along the pixel lane, whose line shows before the arrow starts.
+      // The prompt goes into that denoising, by a short arrow from its plate into the line ahead of the first step.
+      const into = noise.x + noise.w + 10;
       put(0, fade(tile(noise, [["cut/noise.png"]])), fade(text(noise.x, noise.y + noise.h + 15, say.start, "pf-sub"), .1), fade(bubble(noise.x, 2), .1),
-        paint(noise.x + noise.w + 2, first, "keep", .3), fade(text(noise.x + noise.w + 6, lat - 13, say.model, "pf-role pf-sub"), .5),
+        draw(line(`M${into} 52V${lat - 11}`, "keep"), .3, .25), fade(head(into, lat - 3, "down", "keep"), .5),
+        paint(noise.x + noise.w + 2, first, "keep", .5), fade(text(into + 10, lat - 13, say.model, "pf-role pf-sub"), .7),
         fade(tile(first, [["first.jpg"]]), 1.3), fade(name(first.x, under, 0), 1.4),
         fade(S("g", {}, line(`M104 ${pix}H${first.x - 11}`, "keep"), head(first.x - 3, pix, "right", "keep"), text(52, pix + 19, say.own, "pf-sub")), 1.5));
       // 2. Pixel: SAM 3's track of the object, as the mask the program will be handed.

@@ -27,6 +27,8 @@ window.SITE = {
     sig: ["def edit_video(frames, ", "masks", "):"],
     agent: "edits pixels in Python",
     swept: "Same rules, same keys. Only the words changed.",
+    // The case every visit opens on. The others follow it in a random order.
+    first: "F01",
     groups: [
       { id: "video", name: "Video generation", cases: [
         { id: "H02", edit: true, name: "Change the yellow dress to navy",

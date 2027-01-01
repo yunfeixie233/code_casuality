@@ -505,7 +505,7 @@ span.map-part{font-weight:500}
 .wm-name{margin:0;font:600 var(--fs-3)/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
 .lines .wm{border-top:1px solid var(--hair)}
 .lines .wm:last-child{border-bottom:1px solid var(--hair)}
-.lines .wm-line{display:grid;grid-template-columns:minmax(96px,14%) minmax(0,1fr);align-items:center;gap:0 12px;padding:8px 0}
+.lines .wm-line{display:grid;grid-template-columns:minmax(124px,14%) minmax(0,1fr);align-items:center;gap:0 12px;padding:8px 0}
 .lines .case-list{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));justify-content:start;gap:0 4px}
 .lines .case{gap:6px;padding:6px 6px 8px}
 .lines .case-text b{font-size:var(--fs-2)}

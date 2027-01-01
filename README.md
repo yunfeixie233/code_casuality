@@ -62,6 +62,7 @@ the benchmarks, and then the downstream applications with an overview above thei
 - `hero.groups` in `data/site.js` is the teaser: three tasks with up to three cases each. All go through the
   same four steps (`hero.stops`): input, track, program, render. A case says what its first step takes in
   (`input`), and a world that takes keys names its film (`film`) and shows lines of its rules file.
+  Every visit opens on the case `hero.first` names (F01). The others follow in a random order, drawn anew each visit.
   A small video is named after its case's `chip` in the rows below, or by a `chip` of its own on the teaser
   case where that name is too long for one line.
   A world painted under two prompts plays one film (`media/world/<id>-<style>/sweep.mp4`) that starts in the
@@ -79,7 +80,8 @@ the benchmarks, and then the downstream applications with an overview above thei
   pixel below (`marks.axis`). A box is centred on the line of the space it is in, the frozen model works along
   the latent line (from noise, through its denoising steps, to a latent with no noise left, drawn as a dot), and
   the only arrows from one line to the other are the encode and the decode. A prompt or a
-  key is in neither space. The method's prompt and the keys stay above both lines. In the rules figure each
+  key is in neither space. The method's prompt and the keys stay above both lines, and the prompt has
+  a short arrow into the first denoising, which runs under it. In the rules figure each
   prompt goes into the denoising it steers: a plate beside the latent line with a short arrow into that run
   (`prompted()`), the first prompt under the line and the new one over it, and the painted pictures carry no label. A step names its `view`. The view `track` draws the case's SAM 3 outlines over
   `first.jpg`, or over the step's own picture (`shots`) when it names one, as the rules do for the painted frame. The views `shot` and `keys` take their pictures from the step's `shots`
