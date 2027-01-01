@@ -41,7 +41,7 @@ window.SITE = {
           input: "the model’s first take",
           tags: ["The hand leaves no heat trace", "SAM 3 tracks the hand", "The program’s draft", "Rendered by the same model"],
           steps: [["Calculate heat transferred by touch.", "flux = 0.46*conductance*pressure*(1.0-surface)"], ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"], ["Show the warm print after the hand lifts.", "patch[changed] = warmed[changed]"]] },
-        { id: "W07", chip: "Vibrant", name: "Increase the vibration frequency of a plate covered in salt",
+        { id: "W07", chip: "Vibrate", name: "Increase the vibration frequency of a plate covered in salt",
           ask: "Raise the vibration frequency of a plate covered in salt.",
           input: "the model’s first take",
           tags: ["The grains form a broken ring", "SAM 3 tracks the plate", "The program’s draft", "Rendered by the same model"],
