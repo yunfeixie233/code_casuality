@@ -581,7 +581,11 @@ window.SITE = {
       { id: "strike", style: "storm", bytes: 10180, chip: "Strike", ask: "Sidestep, strike twice, back away, walk up to the pit",
         law: ["A blow that lands knocks the creature back, harder each time.", "foe.slide = FOE.knock + FOE.more * (foe.hits - 1);"],
         draft: "The rules track each hit, the countdown fuse, and the crater.",
-        ours: "The creature is knocked back twice, then bursts and leaves a crater." }
+        ours: "The creature is knocked back twice, then bursts and leaves a crater." },
+      { id: "shoot", style: "dust", bytes: 11806, chip: "Shoot", ask: "Peek right, 1-tap headshot, flick right, spray-transfer two",
+        law: ["Mouse Δ sweeps aim across targets while each AK-47 shot kicks the barrel up.", "hero.yaw = wrap(hero.yaw + clamp(wrap(act.targetYaw - hero.yaw), -act.turnRate * DT, act.turnRate * DT));"],
+        draft: "The rules track counter-strafe steps, mouse aim Δ, AK-47 recoil, and three hits.",
+        ours: "The AK-47 lands the 1-tap headshot, whips right, and spray-transfers both enemies." }
     ]
   },
 
