@@ -104,7 +104,7 @@ window.SITE = {
       { id: "world", title: ["Causal dynamics", "in world modeling"], short: "Causal dynamics in world modeling",
         lede: "Code as Causality delivers precise causal dynamics across fluids, microscopic systems, mechanics, waves, optics, fields, chemistry, counterfactuals, algorithms, and robotics, without external physics simulators or Blender. All reasoning is expressed directly in code.",
         parts: [
-          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "waves", "fields", "chemistry", "sim", "reasoning", "manipulation"] }
+          { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "sim", "simulation", "dynamics", "waves", "fields", "chemistry", "reasoning", "manipulation"] }
         ] },
       // An interactive world model with action control: the worlds that take keys.
       { id: "action", title: ["Heuristic", "world model"],
