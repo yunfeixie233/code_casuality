@@ -215,7 +215,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .hz-steps code .g{color:transparent}
 .hz-steps li.typing code .w{border-right:2px solid var(--blue);margin-right:-2px}
 @keyframes hz-breathe{0%,100%{opacity:.45}50%{opacity:1}}
-/* while the pointer rests on the prompt or the program, the walk-through waits and says so */
+/* while the pointer rests on the prompt or the program, the walkthrough waits and says so */
 
 .hz-model{min-width:0}
 .hz-stage{position:relative;width:100%;aspect-ratio:var(--ar,1280/704);border-radius:var(--r-l);overflow:hidden;background:var(--band);opacity:var(--stage,1);transition:opacity .35s var(--ease)}
@@ -453,15 +453,13 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 
 /* ---------- applications: the overview ---------- */
 /* The three groups, each with a tile for every row or case in it. On a wide screen the groups stand side by
-   side as three columns of one height: two tiles are large ones, three make a column, more make more columns.
-   Over its tiles a lane has one line, for its name or for its number of examples, so all tiles start level. */
+   side as three columns of one height: two tiles are large ones, three make a column, more make more columns. */
 .apps{padding-top:var(--sec);text-align:center}
 .map{display:flex;flex-direction:column;gap:14px;margin-top:34px;text-align:left}
 .map-group{display:flex;flex-direction:column;min-width:0;padding:14px 16px 16px;border-radius:var(--r-l);background:var(--band)}
 .map-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:fit-content;color:var(--ink);text-decoration:none}
 .map-head b{font:600 var(--fs-3)/1.25 var(--display);letter-spacing:-.01em}
-.map-head span{font:500 var(--fs-2)/1.3 var(--text);letter-spacing:-.005em;color:var(--ink2);white-space:nowrap}
-.map-lanes{flex:1;display:flex;flex-direction:column;gap:16px;margin-top:10px}
+.map-lanes{flex:1;display:flex;flex-direction:column;gap:16px;margin-top:12px}
 .map-lane{min-width:0}
 .map-part{display:block;width:fit-content;margin-bottom:8px;font:600 var(--fs-2)/1.3 var(--text);letter-spacing:-.005em;color:var(--ink2);text-decoration:none}
 span.map-part{font-weight:500}

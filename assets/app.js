@@ -25,7 +25,7 @@
   // benchmark chart use the same words.
   const NAMES = { base: "MiniMax-H3", ours: "Code as Causality" };
   const AUTHOR = "by GPT-6.3 Astra";
-  const NOTES = { base: "Prompt Enhancement", ours: "Pixel-editing program" };
+  const NOTES = { base: "Prompt enhancement", ours: "Pixel-editing program" };
 
   function el(tag, props = {}, ...kids) {
     const node = document.createElement(tag);
@@ -590,7 +590,7 @@
       }
     }
 
-    // The stage always shows a pause button of its own, so the walk-through reads as something that can stop.
+    // The stage always shows a pause button of its own, so the walkthrough reads as something that can stop.
     // Reading the prompt or the program does not stop it.
     function controls() {
       const control = el("button", { class: "hz-ctl", type: "button" });
@@ -604,7 +604,7 @@
       const say = paused => {
         control.classList.toggle("on", paused);
         control.title = paused ? "Play" : "Pause";
-        control.setAttribute("aria-label", paused ? "Play the walk-through" : "Pause the walk-through");
+        control.setAttribute("aria-label", paused ? "Play the walkthrough" : "Pause the walkthrough");
       };
       grip.watch(say);
       say(false);
@@ -1631,8 +1631,8 @@
     const file = (clip, leaf) => `${MEDIA}world/${clip.id}-${clip.style}/${leaf}`;
     const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" }), size = el("span");
     const [draft, ours] = [
-      ["base draft", "Rules’ draft", "What the rules drew", "draft"],
-      ["ours", NAMES.ours, `${NAMES.base} paints the same frames`, "film"]
+      ["base draft", "Rules’ draft", "Rendered directly from code", "draft"],
+      ["ours", NAMES.ours, `${NAMES.base} renders the same frames`, "film"]
     ].map(([side, name, text, leaf]) => {
       const video = el("video", { playsinline: "", preload: "none" });
       video.muted = true;
@@ -1912,16 +1912,14 @@
       : isSim(row) ? { src: simulationFile(clip.id, records[clip.id], "ours.mp4") }
         : { src: cut(clip.id, "cmp.mp4"), panel: 584 / cuts[clip.id].cmp.h };
     const tiles = [];
-    const count = entries => entries.reduce((sum, entry) => sum + entry.clips.length, 0);
     const lanes = group => group.parts.flatMap(item => {
       const rows = item.rows.map(id => rowOf.get(id)).filter(row => records || !isSim(row));
       if (!rows.length) return [];
       const entries = rows.length > 1
         ? rows.map(row => ({ row, clips: clipsOf(row), name: row.title, href: `#world-${row.id}` }))
         : clipsOf(rows[0]).map(clip => ({ row: rows[0], clips: [clip], name: clip.chip, href: `#case-${isSim(rows[0]) ? "sim-" : ""}${clip.id}` }));
-      // Over its tiles a lane has its name, or where it has none, how many examples it leads to.
       const lane = el("div", { class: "map-lane" },
-        item.title ? el("a", { class: "map-part", href: `#${item.id}`, text: item.title }) : el("span", { class: "map-part", text: `${count(entries)} examples` }),
+        ...(item.title ? [el("a", { class: "map-part", href: `#${item.id}`, text: item.title })] : []),
         el("div", { class: "map-tiles" }, ...entries.map(entry => {
           entry.pic = el("span", { class: "map-pic" },
             el("img", { src: still1(entry.row, entry.clips[0]), alt: "", loading: "lazy", width: 480, height: 263 }));
@@ -1936,22 +1934,18 @@
       lane.style.setProperty("--cols", cols);
       lane.style.setProperty("--w", wide);
       lane.dataset.w = wide;
-      lane.dataset.n = count(entries);
       return [lane];
     });
     const map = el("div", { class: "map" }, ...A.groups.map(group => {
-      // A group whose lanes all have names says how many examples it has after its own name.
-      const all = lanes(group), n = all.reduce((sum, lane) => sum + +lane.dataset.n, 0);
+      const all = lanes(group);
       const box = el("div", { class: "map-group" },
-        el("a", { class: "map-head", href: `#${group.id}` }, el("b", { text: groupName(group) }),
-          ...(group.parts.every(item => item.title) ? [el("span", { text: `${n} examples` })] : [])),
+        el("a", { class: "map-head", href: `#${group.id}` }, el("b", { text: groupName(group) })),
         el("div", { class: "map-lanes" }, ...all));
       box.style.setProperty("--w", all.reduce((sum, lane) => sum + +lane.dataset.w, 0));
       return box;
     }));
-    const lede = A.lede.replace("{cases}", count(tiles));
     $("#parts").append(el("section", { class: "apps wrap", id: "apps" },
-      el("h2", { class: "hl-head", text: A.title }), el("p", { class: "lede", text: lede }), map), ...sections);
+      el("h2", { class: "hl-head", text: A.title }), el("p", { class: "lede", text: A.lede }), map), ...sections);
     // A figure is drawn once it is on the page.
     figures.forEach(([fig, M]) => pipeline(fig, M, outlines, cuts));
 

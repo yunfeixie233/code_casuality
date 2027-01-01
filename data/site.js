@@ -26,7 +26,7 @@ window.SITE = {
     stops: [["Input"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
     sig: ["def edit_video(frames, ", "masks", "):"],
     agent: "edits pixels in Python",
-    swept: "Same rules, same keys. Only the words changed.",
+    swept: "Same rules, same keys. Only the prompt changed.",
     // The case every visit opens on. The others follow it in a random order.
     first: "F01",
     groups: [
@@ -72,7 +72,7 @@ window.SITE = {
           ask: "Gas, right turn, brake for the red light, left turn.",
           input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
           tags: ["The scene and the keys", "SAM 3 tracks the car", "The rules’ draft", "Prompt: a quiet town in late sun"],
-          steps: [["Gas pushes the car, the brake holds it back.", "car.v = Math.max(0, car.v + pull * DT);"], ["The car turns as far as its wheels point.", "car.h = wrap(car.h + car.v * clamp(want, -hold, hold) * DT);"], ["The light keeps its own time.", "s.light = since >= 0 && since % 20 < 12 ? \"green\" : \"red\";"]] },
+          steps: [["Gas pushes the car, and the brake slows it down.", "car.v = Math.max(0, car.v + pull * DT);"], ["The car turns as far as its wheels point.", "car.h = wrap(car.h + car.v * clamp(want, -hold, hold) * DT);"], ["The light keeps its own time.", "s.light = since >= 0 && since % 20 < 12 ? \"green\" : \"red\";"]] },
         { id: "glide", keys: true, film: "world/glide-hills/sweep.mp4", name: "Glide through the rings",
           sweep: { at: 4.7, tag: "New prompt: a sea of clouds at sunset", still: "world/glide-hills/swept.jpg" },
           ask: "Roll right through the rings, then level out.",
@@ -81,7 +81,7 @@ window.SITE = {
           steps: [["Too slow, and the nose drops.", "if (wing.v < WING.stall) nose = Math.min(nose, -0.3);"], ["A banked wing turns, faster when it flies slower.", "wing.h = wrap(wing.h + G * Math.tan(wing.bank) / wing.v * DT);"], ["Warm air carries the wing up.", "const lift = off < 1 ? THERMAL.lift * (1 - off * off) : 0;"]] },
         { id: "ski", keys: true, film: "world/ski-alps/sweep.mp4", name: "Ski down a groomed run",
           sweep: { at: 4.7, tag: "New prompt: the Dolomites in alpenglow", still: "world/ski-alps/swept.jpg" },
-          ask: "Tuck down the slope, carve round two gates, plough to a stop.",
+          ask: "Tuck down the slope, carve around two gates, plow to a stop.",
           input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
           tags: ["The scene and the keys", "SAM 3 tracks the skis", "The rules’ draft", "Prompt: a clear winter morning"],
           steps: [["An edged ski carves a turn, tighter when it is slower.", "ski.h = clamp(ski.h + G * Math.tan(ski.edge) / Math.max(ski.v, SKI.least) * DT, -1.2, 1.2);"], ["The slope pulls. The air and the snow hold back.", "ski.v = Math.max(0, ski.v + (pull - hold) * DT);"], ["A gate counts when the skis pass on its outer side.", "if (gate && was < gate.d && ski.d >= gate.d && (ski.x - gate.x) * gate.side > 0) s.gates++;"]] }
@@ -96,13 +96,13 @@ window.SITE = {
   // `short` is a group's name where there is little room: in the overview and in the sidebar.
   apps: {
     title: "Downstream applications",
-    lede: "One workflow, three kinds of application, {cases} examples. Pick a tile to go to its examples.",
+    lede: "One workflow for video generation, video editing, and world modeling.",
     groups: [
       { id: "video", title: ["Character and scene video", "generation and editing"], short: "Video generation and editing", parts: [
         { id: "video-rows", rows: ["generation", "editing"] }
       ] },
       { id: "world", title: ["Causal dynamics", "in world modeling"], short: "Causal dynamics in world modeling",
-        lede: "Code as Causality delivers precise causal dynamics across fluids, microscopic systems, mechanics, waves, optics, fields, chemistry, reasoning, and robotics, without external physics simulators or Blender. All reasoning is expressed directly in code.",
+        lede: "Code as Causality delivers precise causal dynamics across fluids, microscopic systems, mechanics, waves, optics, fields, chemistry, counterfactuals, algorithms, and robotics, without external physics simulators or Blender. All reasoning is expressed directly in code.",
         parts: [
           { id: "world-rows", rows: ["water-air", "particles-mechanics-heat", "simulation", "dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "sim", "reasoning", "manipulation"] }
         ] },
@@ -160,7 +160,7 @@ window.SITE = {
   // the round is a diagram: `note` is a step's sentence in the caption under it, and `marks` the words drawn on it.
   method: {
     id: "E02", ask: "Turn the chair 180 degrees",
-    lede: "How our workflow combines both in five steps, without retraining the video model.",
+    lede: "We combine both by steering a frozen video model with code, without retraining.",
     code: "final=render(math.pi)",
     steps: [
       { view: "first", name: "Initial video", by: "video model",
@@ -202,7 +202,7 @@ window.SITE = {
       { view: "shot", name: "Paint", by: "video model", shots: ["draft.jpg", "final.jpg"], say: ["Prompt", "A quiet town in late sun"],
         text: "The video model turns the draft into a street that looks real. The marked objects get less noise, so they stay where the rules put them." },
       { view: "track", name: "Track", by: "SAM 3", shots: ["final.jpg"],
-        text: "SAM 3 tracks the car in the painted video. Its overlap with the rules’ mark says how much of the state the painting kept." },
+        text: "SAM 3 tracks the car in the rendered video. Comparing it against the draft measures how faithfully the video preserves the world state." },
       { view: "shot", name: "Change the prompt", by: "video model", shots: ["final.jpg", "world/drive-town/swept.jpg"], say: ["New prompt", "A neon boulevard at midnight"],
         text: "A new prompt, a new look. The rules and the keys stay the same." }
     ],
@@ -409,7 +409,7 @@ window.SITE = {
       id: "waves", title: "Mechanical waves",
       clips: [
         { id: "W09", chip: "Vibrating jet", ask: "Play a low tone through a speaker with a water tube attached",
-          law: ["Carry that sideways motion downstream.", "oscillation = amplitude*shutter*(q+age*dq)"],
+          law: ["Carry the sideways motion downstream.", "oscillation = amplitude*shutter*(q+age*dq)"],
           base: "The stream keeps a smooth arc.",
           ours: "A series of bends travels down the stream." },
         { id: "W11", edit: true, chip: "Boat wake", ask: "Replace the splashing waves beside the boat with calm water",
@@ -556,27 +556,27 @@ window.SITE = {
     clips: [
       { id: "drive", style: "town", bytes: 11122, chip: "Drive", ask: "Gas, right turn, brake for the red light, left turn",
         law: ["Gas pushes the car. The brake and the air hold it back.", "car.v = Math.max(0, car.v + pull * DT);"],
-        draft: "The rules hold the car’s speed, its heading and the light.",
+        draft: "The rules track the car’s speed, heading, and traffic light.",
         ours: "The car takes both corners and waits at the red light." },
       { id: "glide", style: "hills", bytes: 7901, chip: "Glide", ask: "Roll right through the rings, then level out",
         law: ["A banked wing turns, faster when it flies slower.", "wing.h = wrap(wing.h + G * Math.tan(wing.bank) / wing.v * DT);"],
         draft: "The rules trade height for speed and turn the banked wing.",
         ours: "The glider banks through the same rings over sunlit hills." },
-      { id: "push", style: "field", bytes: 12434, chip: "Push", ask: "Walk up, push the block right, walk round, push it back",
+      { id: "push", style: "field", bytes: 12434, chip: "Push", ask: "Walk up, push the block right, walk around, push it back",
         law: ["Leaning on the block slows the pusher down.", "const top = leaning ? HERO.push : cmd.run ? HERO.run : HERO.walk;"],
         draft: "The rules slide and turn the block under each push.",
         ours: "A person leans on a concrete block and it moves the same way." },
       { id: "slice", style: "orchard", bytes: 11387, chip: "Slice", ask: "Swipe through each throw, let two fall whole",
-        law: ["A fast stroke through a fruit parts it in two.", "act.down && was.down && len / DT >= BLADE.least"],
-        draft: "The rules throw each fruit and part it under the stroke.",
-        ours: "The same fruit fall open at the same moment, in a real orchard." },
-      { id: "ski", style: "alps", bytes: 6691, chip: "Ski", ask: "Tuck down the slope, carve round two gates, plough to a stop",
+        law: ["A fast swipe through a fruit splits it in two.", "act.down && was.down && len / DT >= BLADE.least"],
+        draft: "The rules toss each fruit and split it along the swipe.",
+        ours: "The sliced fruits fall open at the same moments in a real orchard." },
+      { id: "ski", style: "alps", bytes: 6691, chip: "Ski", ask: "Tuck down the slope, carve around two gates, plow to a stop",
         law: ["Skis on their edges carve a turn, tighter when slower.", "ski.h = clamp(ski.h + G * Math.tan(ski.edge) / Math.max(ski.v, SKI.least) * DT, -1.2, 1.2);"],
-        draft: "The rules hold the skis’ edges, the slope’s pull and the gates.",
-        ours: "The skier carves round the same gates on a real mountain." },
+        draft: "The rules track the skis’ edge angle, slope pull, and gates.",
+        ours: "The skier carves around the same gates on a real mountain." },
       { id: "strike", style: "storm", bytes: 10180, chip: "Strike", ask: "Sidestep, strike twice, back away, walk up to the pit",
         law: ["A blow that lands knocks the creature back, harder each time.", "foe.slide = FOE.knock + FOE.more * (foe.hits - 1);"],
-        draft: "The rules hold the blows, the fuse and the pit it leaves.",
+        draft: "The rules track each hit, the countdown fuse, and the crater.",
         ours: "The creature is knocked back twice, then bursts and leaves a crater." }
     ]
   },
