@@ -1,7 +1,14 @@
 # Code as Causality: project page
 
-The `gh-pages` branch is the site at https://yunfeixie233.github.io/code_as_casuality/. There is no build
-step: what is in this folder is what is served.
+The site is https://code-as-causality.github.io/. There is no build step: what is in this folder is what is
+served.
+
+It is worked on in the `gh-pages` branch of `yunfeixie233/code_as_casuality`, which GitHub also serves at
+https://yunfeixie233.github.io/code_as_casuality/. The address above is served from the `main` branch of
+`code-as-causality/code-as-causality.github.io`, which holds the same files without this repository's history.
+After pushing `gh-pages`, run `sh tools/publish.sh` to bring that address up to date. Every path in the page is
+relative, so the same files serve both addresses; the page's canonical address and its share picture name the
+first one.
 
 ## Layout
 
