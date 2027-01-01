@@ -1548,7 +1548,7 @@
       record = records[clip.id];
       link.href = `#case-sim-${clip.id}`;
       link.setAttribute("aria-label", `Link to ${clip.chip}`);
-      kind.textContent = `${clip.id} · ${clip.chip}`;
+      kind.textContent = clip.chip;
       task.textContent = clip.ask;
       method.textContent = clip.method;
       const fields = record.panels.map((panel, i) => [panel, clip.views[i]]);
