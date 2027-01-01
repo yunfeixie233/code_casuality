@@ -750,30 +750,22 @@ a.map-part::after{content:"";position:absolute;inset:-7px -8px -4px}
 .duo.acts .agent-flow{padding-bottom:0}
 @media (max-width:999px){.duo.acts .agent{margin-bottom:28px}}
 @media (min-width:1000px){
-  /* Two columns that start and end together. On the left the keys, the rules and the draft, one under another; on the
-     right the film under its name. Rows: the keys, the rules' name, the rules, the draft's name, the draft, the captions.
-     The film runs from under its name to the foot of the draft (app.js gives the draft the width that fits, --draft). */
-  .duo.acts .duo-trio{grid-template-columns:max(300px,36cqw) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto}
-  .duo.acts .duo-top{grid-column:1;grid-row:1;margin-top:calc(var(--fs-3) * 1.25 + 10px);margin-bottom:12px}
-  .duo.acts .duo-prompt{flex:1}
-  .duo.acts .ask.bubble{padding:10px 14px 12px}
-  .duo.acts .ask-text{margin-top:2px;font-size:var(--fs-2)}
-  .duo.acts .agent{grid-column:1;grid-row:2/4}
+  /* Two columns that start and end together. On the left the rules over the draft; on the right the film under its
+     name. Rows: the names, the rules, the draft's name, the draft, the captions. The film runs from the top of the
+     rules card to the foot of the draft (app.js gives the draft the width that fits, --draft). */
+  .duo.acts .duo-trio{grid-template-columns:max(300px,36cqw) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto}
+  .duo.acts .agent{grid-column:1;grid-row:1/3}
   .duo.acts .agent-flow{display:grid;grid-row:2}
-  .duo.acts .draft{grid-column:1;grid-row:4/7}
-  .duo.acts .draft .duo-name{margin-top:12px}
+  .duo.acts .draft{grid-column:1;grid-row:3/6}
+  .duo.acts .draft .duo-name{margin-top:16px}
   .duo.acts .draft .tile{width:var(--draft,100%);justify-self:center}
-  .duo.acts .ours{grid-column:2;grid-row:1/7}
+  .duo.acts .ours{grid-column:2;grid-row:1/6}
   .duo.acts .ours>*{grid-column:1}
   .duo.acts .ours .duo-name{grid-row:1;align-self:start}
-  .duo.acts .ours .tile{grid-row:1/6;align-self:start;margin-top:calc(var(--fs-3) * 1.25 + 10px)}
-  .duo.acts .ours p{grid-row:6}
+  .duo.acts .ours .tile{grid-row:2/5;align-self:start}
+  .duo.acts .ours p{grid-row:5}
 }
-/* where the column is narrow the keys are set as small as the rules, so the draft keeps some room */
 @media (min-width:1000px) and (max-width:1239px){
-  .duo.acts .duo-top{margin-bottom:12px}
-  .duo.acts .ask.bubble{padding:10px 14px 12px}
-  .duo.acts .ask-text{margin-top:2px;font-size:var(--fs-2)}
   .duo.acts .draft .duo-name{margin-top:12px}
 }
 /* the draft answers the rules, and the film answers the draft */
