@@ -518,11 +518,7 @@ window.SITE = {
         { id: "S06", chip: "Benzene isomers", ask: "Enumerate the benzene-ring isomers of benzyl alcohol",
           law: ["Enumerate the ether and all three symmetry-distinct cresol positions.", "for j,(cx,start,name,loc) in enumerate((('o-Cresol',...),('m-Cresol',...),('p-Cresol',...)))"],
           base: "An impossible fused polycyclic nitrogen scaffold replaces the isomers.",
-          ours: "Anisole and ortho-, meta- and para-cresol draw in order beside stationary benzyl alcohol." },
-        { id: "S07", chip: "Xylem dye uptake", ask: "Reveal scattered vascular bundles in a maize stem",
-          law: ["Scatter monocot vascular bundles smaller toward the rim and stain paired xylem vessels.", "sz=(.083-.045*radius**1.55)*rng.uniform(.71,1.2)"],
-          base: "The cut stem displays a single ring of radial citrus-like wedges.",
-          ours: "Scattered monocot vascular bundles appear across the cross-section with red dye inside the xylem." }
+          ours: "Anisole and ortho-, meta- and para-cresol draw in order beside stationary benzyl alcohol." }
       ]
     },
     {
@@ -650,7 +646,6 @@ window.SITE = {
     ["T15", "Compare heat flow through rock wool, steel and wood"],
     ["S05", "Show how a carbon–carbon triple bond forms in acetylene"],
     ["S06", "Enumerate the benzene-ring isomers of benzyl alcohol"],
-    ["S07", "Reveal scattered vascular bundles in a maize stem"],
     ["E15", "Toss a bowl, turn it 180\u00b0, catch it and set it down"],
     ["E19", "Sweep the trash into the dustpan, then empty it into the bin"],
     ["E07", "Roll dough with two grippers"],

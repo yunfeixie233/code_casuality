@@ -494,13 +494,6 @@
         "mode": "i2v",
         "rev": "2cc6eb21b03bcf21",
         "fast": "d3dd33fe7ae93c06"
-      },
-      {
-        "id": "S07",
-        "title": "Reveal scattered vascular bundles in a maize stem",
-        "mode": "t2v",
-        "rev": "0bd220fc540ac2c5",
-        "fast": "583709d1eb575bb4"
       }
     ]
   },
