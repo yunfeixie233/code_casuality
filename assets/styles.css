@@ -1,0 +1,869 @@
+/* Adapted from the Code as Pixels gh-pages template. See LICENSE-Code-as-Pixels. */
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url(inter-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+:root{
+  --page:#ffffff; --band:#f5f5f7; --fill:#e8e8ed; --hair:#d2d2d7;
+  --ink:#1d1d1f; --ink2:#6e6e73; --blue:#1d5fd6; --red:#b4182d;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
+  --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --r-l:12px; --r-m:8px; --r-s:6px;
+  /* The column of the page is no wider than 1200px, so that a row of videos with its name and its cases fits the height
+     of a laptop's screen, and it keeps a margin (--gut) on both sides. */
+  --gut:24px; --wide:1200px; --sec:88px;
+  /* All type on the page uses these sizes, and each has one job. Headlines: --fs-6 for a section (--fs-7 for the
+     title where the screen is tall), --fs-5 for a part of one. Text: --fs-4 is the line under a headline and every
+     prompt, --fs-3 what is read and the names of things, --fs-2 what is said about them (notes, captions, labels).
+     --fs-1 is kept for labels on or under small pictures, the numbers in dots and the pills of the top bar.
+     Code is --fs-code, a pixel under --fs-2, because monospace runs large. Weights are 600 for a headline or a
+     name and 400 for text. Text is --ink, or --ink2 where it is secondary; --blue and --red name the two methods. */
+  --fs-1:12px; --fs-2:14px; --fs-3:17px; --fs-4:21px; --fs-5:28px; --fs-6:40px; --fs-7:48px; --fs-code:13px;
+  --ease:cubic-bezier(.28,.11,.32,1);
+  --lift:0 .5px 4px rgba(0,0,0,.12),0 6px 13px rgba(0,0,0,.12);
+}
+@media (min-width:735px){:root{--gut:max(40px, 4vw);--sec:120px}}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--text);font-size:var(--fs-3);line-height:1.47;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{width:min(var(--wide), calc(100% - 2 * var(--gut)));margin-inline:auto}
+
+/* ---------- nav pill ---------- */
+.nav{position:fixed;z-index:50;top:max(8px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:calc(100% - 16px);height:54px;display:flex;align-items:center;gap:8px;padding:0 10px 0 20px;border-radius:var(--r-l);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 6px 24px rgba(0,0,0,.04);transition:transform .32s var(--ease),opacity .26s var(--ease)}
+.nav.away:not(:hover):not(:focus-within){transform:translate(-50%,calc(-100% - 24px));opacity:0;pointer-events:none}
+.nav-title{font:600 var(--fs-3)/1 var(--display);letter-spacing:-.01em;margin-right:auto;white-space:nowrap;color:inherit;text-decoration:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 13px;border-radius:var(--r-m);font:500 var(--fs-1)/1 var(--text);letter-spacing:0;white-space:nowrap;border:1px solid var(--ink2);background:none;color:var(--ink);text-decoration:none;transition:background-color .2s var(--ease)}
+.pill svg{width:13px;height:13px;flex:none}
+a.pill,.btn{position:relative}
+a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
+.btn::after{inset:-4px 0}
+.pill:hover{background:var(--band)}
+.pill.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill.ink:hover{background:#333336}
+.pill .short{display:none}
+.pill.soon{border-style:dashed;border-color:var(--hair);color:var(--ink2)}
+.pill small{font-size:inherit}
+@media (max-width:640px){
+  .pill .full{display:none}
+  .pill .short{display:inline}
+  .pill.mini{width:32px;height:32px;padding:0}
+  .pill.mini svg{width:15px;height:15px}
+  .pill.soon{padding:0 10px}
+  .pill.soon small{display:none}
+}
+@media (max-width:430px){.nav{gap:6px;padding:0 10px 0 16px}.nav-title{font-size:var(--fs-3)}}
+/* from a tablet up the bar is as wide as the page's column, so its ends line up with what is under it */
+@media (min-width:735px){.nav{width:min(var(--wide), calc(100% - 2 * var(--gut)))}}
+
+/* ---------- sidebar ---------- */
+.side{position:fixed;z-index:40}
+.side-list,.side-now{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 6px 24px rgba(0,0,0,.08)}
+.side a{display:flex;align-items:center;gap:10px;color:var(--ink2);font:500 var(--fs-2)/1.2 var(--text);letter-spacing:-.005em;text-decoration:none;white-space:nowrap;transition:color .2s var(--ease)}
+.side a i{flex:none;width:14px;height:2px;border-radius:1px;background:#b4b4bb;transition:width .25s var(--ease),background-color .2s var(--ease)}
+.side a.sub i{width:7px;margin-right:19px}
+.side a:is(:hover,.within,[aria-current]){color:var(--ink)}
+.side a:is(:hover,[aria-current]) i{background:var(--ink)}
+.side a[aria-current]{font-weight:600}
+.side a:focus-visible{outline-offset:-2px;border-radius:var(--r-s)}
+
+/* with a mouse: a rail in the margin, open while the pointer is on it */
+@media (min-width:900px) and (hover:hover){
+  .side{left:7px;top:50%;transform:translateY(-50%)}
+  .side-now{display:none}
+  .side-list{width:26px;max-height:calc(100dvh - 150px);padding:9px 0;border-radius:var(--r-m);overflow:hidden;transition:width .3s var(--ease),border-radius .3s var(--ease),box-shadow .3s var(--ease)}
+  .side a{width:264px;height:min(27px, calc((100dvh - 170px) / var(--n,24)));padding-left:6px}
+  .side a span{opacity:0;transition:opacity .2s var(--ease)}
+  .side a.sub[aria-current] i{width:14px;margin-right:12px}
+  .side:is(:hover,.peek,:has(:focus-visible)) .side-list{width:264px;border-radius:var(--r-l);background:rgba(255,255,255,.96);overflow-y:auto;scrollbar-width:none;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 34px rgba(0,0,0,.14)}
+  .side:is(:hover,.peek,:has(:focus-visible)) a span{opacity:1}
+}
+/* wide screens have room to keep the names in view: the list, 12px before it and 16px after, in the margin beside the column (--wide) */
+@media (min-width:1784px) and (hover:hover){
+  .side{left:12px}
+  .side .side-list{width:264px;border-radius:var(--r-l);overflow-y:auto;scrollbar-width:none}
+  .side a span{opacity:1}
+}
+/* touch and small screens: a button that names the section, with the list above it */
+@media (max-width:899px),(hover:none){
+  .side{left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+  .side.start:not(.open){opacity:0;transform:translate(-50%,16px);pointer-events:none;visibility:hidden;transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+  .side-now{background:rgba(255,255,255,.92);display:flex;align-items:center;gap:9px;height:42px;padding:0 18px 0 15px;border:0;border-radius:var(--r-m);font:600 var(--fs-2)/1 var(--text);letter-spacing:-.005em;white-space:nowrap}
+  .side-now svg{width:15px;height:15px;fill:none}
+  .side-list{position:absolute;bottom:calc(100% + 10px);width:292px;max-height:calc(100dvh - 150px);padding:8px 0;border-radius:var(--r-l);background:rgba(255,255,255,.97);overflow-y:auto;opacity:0;transform:translateY(8px) scale(.98);transform-origin:50% 100%;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s .2s}
+  .side.open .side-list{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+  .side a{height:40px;padding:0 18px;font-size:var(--fs-2)}
+  .side a.sub{height:36px}
+}
+
+/* ---------- shared controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 16px;border:0;border-radius:var(--r-m);background:var(--page);color:var(--ink);font:500 var(--fs-2)/1 var(--text);white-space:nowrap;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.btn:hover{background:var(--band)}
+.btn svg{width:11px;height:11px}
+.fseg{display:inline-flex;gap:2px;padding:4px;border-radius:var(--r-l);background:var(--fill)}
+.fseg button{min-height:40px;padding:0 18px;border:0;border-radius:var(--r-m);background:none;font:600 var(--fs-2)/1 var(--text);letter-spacing:-.005em;color:var(--ink);white-space:nowrap;transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+.fseg button[aria-pressed=true]{background:var(--page);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tile{position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--band)}
+
+/* click a video to pause or play its set: one button in the middle of the frame */
+.pausable{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pause{position:absolute;z-index:3;inset:0;margin:auto;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 3px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.18);color:var(--ink);opacity:0;transform:scale(.86);pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.pause.on{opacity:.4;transform:none}
+.pause:is(.show,:focus-visible){opacity:1;transform:none}
+.pause svg{width:24px;height:24px}
+:is(.pause,.hz-ctl,.sim-play) .bars{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round}
+:is(.pause,.hz-ctl,.sim-play) .tri{fill:currentColor}
+:is(.pause,.hz-ctl,.sim-play):not(.on) .tri,:is(.pause,.hz-ctl,.sim-play).on .bars{display:none}
+.hz-stage .pause{width:68px;height:68px}
+.hz-stage .pause svg{width:29px;height:29px}
+@media (max-width:560px){.hz-stage .pause{width:56px;height:56px}.hz-stage .pause svg{width:24px;height:24px}}
+/* a very narrow portrait video gets a smaller one */
+.duo-side .tile{container-type:inline-size}
+@container (max-width:140px){.pause{width:38px;height:38px}.pause svg{width:17px;height:17px}}
+.knob{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:.5px solid rgba(0,0,0,.04);box-shadow:var(--lift);pointer-events:none}
+.bd{position:absolute;display:grid;place-items:center;width:var(--bd,24px);height:var(--bd,24px);border-radius:50%;background:var(--c);color:#fff}
+.bd svg{width:58%;height:58%}
+
+/* Lines break where the sentence does. A .ln is one sentence or phrase: it moves to the next line whole,
+   and breaks inside only when it is wider than the line. Sizes follow the width, so the units keep fitting. */
+.ln{display:inline-block;max-width:100%;vertical-align:top}
+.nb{white-space:nowrap}
+.hx{font:600 var(--fs-6)/1.1 var(--display);letter-spacing:-.012em;margin:0 auto;max-width:1050px;text-wrap:balance}
+.hx[data-len=l]{font-size:clamp(var(--fs-5),4.55vw,var(--fs-7))}
+.hl-head{font:600 clamp(var(--fs-5),4.2vw,var(--fs-6))/1.1 var(--display);letter-spacing:-.012em;margin:0 auto;text-wrap:balance}
+.lede{font:400 var(--fs-3)/1.47 var(--text);margin:20px auto 0;max-width:40em;text-wrap:balance}
+/* the line under a section's headline is larger than the one under a part's, like the line under the title */
+@media (min-width:735px){.hl-head+.lede,.group-head+.lede{font-size:var(--fs-4);line-height:1.38;max-width:44em}}
+
+/* ---------- prompts ---------- */
+/* A prompt reads the same wherever it appears: its kind in small type, then the prompt in bold italic. Every prompt on the page is italic, and nothing else is. */
+.ask{min-width:0;text-align:left}
+.ask-kind{display:block;font:600 var(--fs-2)/1.3 var(--text);letter-spacing:0;color:var(--ink)}
+.ask-text{display:block;margin:3px 0 0;font:italic 600 var(--fs-4)/1.3 var(--text);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.ask.bubble{padding:13px 22px 16px;border-radius:var(--r-l);background:var(--fill)}
+
+/* ---------- teaser: the pipeline in one take ---------- */
+.tz{padding-top:112px;text-align:center}
+/* who wrote it: names that link to their pages, then where they work and what the marks mean */
+.tz-who{margin:16px auto 0;font:400 var(--fs-3)/1.5 var(--text);text-wrap:balance}
+.tz-who .au{white-space:nowrap}
+.tz-who a{color:inherit;text-decoration:none}
+.tz-who a:hover{color:var(--blue)}
+.tz-who sup,.tz-eq sup{font-size:.7em;line-height:0;vertical-align:.4em}
+.tz-eq{margin:6px 0 0;font:400 var(--fs-2)/1.4 var(--text);color:var(--ink2);text-wrap:balance}
+.tz-eq span{display:inline-block;margin:0 8px}
+.tz-by{margin:20px auto 0;max-width:36em;font:400 var(--fs-3)/1.5 var(--text);text-wrap:balance}
+@media (min-width:735px){.tz-by{font-size:var(--fs-4)}}
+.hz{position:relative;display:grid;gap:14px 40px;grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "ask" "m" "reel" "cm" "code" "ca";max-width:760px;margin:30px auto 0;text-align:left;--s:0}
+.hz-rail{grid-area:rail}
+.tz-prompt{grid-area:ask}
+.hz-code{grid-area:code}
+.hz-model{grid-area:m}
+.tz-ca{grid-area:ca}
+.tz-cm{grid-area:cm}
+.tz-cap{margin:0 0 18px;text-align:center}
+.tz-cap b{display:block;font:600 var(--fs-4)/1.17 var(--display);letter-spacing:-.01em}
+.tz-cap span{display:block;margin-top:4px;font:400 var(--fs-3)/1.35 var(--text)}
+@media (min-width:1000px){
+  /* two columns that end level: the prompt and the program, then the stage with the six videos under it */
+  .hz{max-width:1180px;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"rail rail" "ask m" "code m" "code reel" "ca cm"}
+  .tz-cap{margin:4px 0 0}
+}
+
+.hz-rail{position:relative;margin-bottom:14px}
+.hz-rail ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.hz-rail::before,.hz-rail::after{content:"";position:absolute;left:12.5%;top:10px;height:2px;border-radius:1px}
+.hz-rail::before{width:75%;background:var(--hair)}
+.hz-rail::after{width:calc(25% * var(--s));background:var(--ink);transition:width .45s var(--ease)}
+.hz-rail button{position:relative;z-index:1;display:grid;justify-items:center;gap:3px;width:100%;padding:0 4px 6px;border:0;border-radius:var(--r-m);background:none;text-align:center}
+.hz-rail button::before{content:"";width:10px;height:10px;margin:6px 0 9px;border-radius:50%;background:var(--hair);box-shadow:0 0 0 5px var(--page);transition:background-color .3s var(--ease)}
+.hz-rail li.done button::before{background:var(--ink)}
+.hz-rail b{font:600 var(--fs-3)/1.2 var(--display);letter-spacing:-.008em;color:var(--ink2);transition:color .3s var(--ease)}
+.hz-rail li.done b{color:var(--ink)}
+.hz-rail span{font:400 var(--fs-2)/1.3 var(--text);color:var(--ink2);text-wrap:balance;transition:color .3s var(--ease)}
+.hz-rail li.done span{color:var(--ink)}
+.hz-rail .knob{z-index:2;top:11px;left:calc(12.5% + 25% * var(--s));width:14px;height:14px;margin:-7px 0 0 -7px;border:0;background:var(--ink);box-shadow:0 0 0 4px var(--page);transition:left .45s var(--ease)}
+@media (max-width:560px){.hz-rail b{font-size:var(--fs-2)}.hz-rail span{font-size:var(--fs-1)}}
+
+.tz-prompt{margin:0;min-height:var(--ask,60px)}
+.hz-code{position:relative;min-width:0;min-height:var(--code,0);padding:24px 28px 28px;border-radius:var(--r-l);background:var(--band);overflow:hidden}
+.hz-sig{margin:0;font:400 var(--fs-code)/1.7 var(--mono);letter-spacing:0;color:var(--ink2);white-space:nowrap}
+.hz-sig i{font-style:normal;padding:2px 5px;margin:0 -5px;border-radius:var(--r-s);transition:color .3s var(--ease),background-color .3s var(--ease)}
+.hz:not([data-step="0"]) .hz-sig i{color:var(--blue);background:rgba(29,95,214,.1)}
+.hz-steps{display:grid;gap:16px;margin:18px 0 0;padding:0 0 0 2ch;list-style:none}
+.hz-steps b{display:block;width:fit-content;max-width:100%;font:600 var(--fs-3)/1.3 var(--display);letter-spacing:-.008em;text-wrap:balance}
+.hz-steps code{display:block;width:fit-content;max-width:100%;min-height:1.7em;margin-top:3px;font:400 var(--fs-code)/1.7 var(--mono);letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2ch;text-indent:-2ch;text-wrap:balance}
+@media (min-width:1000px){
+  .hz-code{padding-inline:20px}
+  .hz-steps code{font-size:var(--fs-1)}
+}
+@media (max-width:365px){
+  .nav{gap:5px;padding:0 8px}
+  .nav-title{font-size:var(--fs-2)}
+  .pill{padding:0 10px}
+  .hz-code{padding-inline:16px}
+  .hz-sig{font-size:var(--fs-1)}
+}
+/* before a step is written: bars where its lines will go */
+.hz-steps li:not(.on) b,.hz-steps li:not(.on) code{color:transparent;border-radius:var(--r-s);background:var(--fill);animation:hz-breathe 1.9s ease-in-out infinite}
+.hz-steps li:not(.on) code{line-height:1.25;min-height:0;margin-top:8px}
+.hz-steps code .g{color:transparent}
+.hz-steps li.typing code .w{border-right:2px solid var(--blue);margin-right:-2px}
+@keyframes hz-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+/* while the pointer rests on the prompt or the program, the walk-through waits and says so */
+
+.hz-model{min-width:0}
+.hz-stage{position:relative;width:100%;aspect-ratio:var(--ar,1280/704);border-radius:var(--r-l);overflow:hidden;background:var(--band);opacity:var(--stage,1);transition:opacity .35s var(--ease)}
+.hz-stage>video,.hz-stage>img,.hz-stage>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* a frame taller than the stage keeps its lower edge, where a world's film shows its keys */
+.hz-stage.low>video,.hz-stage.low>img{object-position:50% 100%}
+#hzHold,#hzRender,#hzOurs,#hzFinal{opacity:0}
+.hz-stage.held #hzHold{transition:opacity .25s var(--ease)}
+.hz-stage.held #hzHold,.hz-stage.rendering #hzRender,.hz-stage.replay #hzOurs,.hz-stage.final #hzFinal{opacity:1}
+#hzDraft{clip-path:inset(0 calc(100% - var(--wipe,0) * 100%) 0 0)}
+.hz-edge{position:absolute;top:0;bottom:0;left:calc(var(--wipe,0) * 100% - 1px);width:2px;background:#fff;opacity:var(--wiping,0)}
+#hzSvg{pointer-events:none}
+#hzSvg path{fill:rgba(255,255,255,.2);fill-opacity:0;stroke:#fff;stroke-width:3.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px rgba(0,0,0,.6));transition:stroke-dashoffset .2s,fill-opacity .2s}
+.hz-stage.tracked #hzSvg path{fill-opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease) calc(var(--i) * 60ms),fill-opacity .35s var(--ease) calc(var(--i) * 60ms + .25s)}
+#hzLabs span{position:absolute;transform:translate(-50%,calc(-100% - 8px)) scale(.9);padding:5px 9px;border-radius:var(--r-s);background:var(--ink);color:#fff;font:500 var(--fs-1)/1 var(--mono);letter-spacing:0;white-space:nowrap;opacity:0;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.hz-stage.tracked #hzLabs span{opacity:1;transform:translate(-50%,calc(-100% - 8px));transition-delay:.25s}
+#hzLabs span.beside{transform:translate(8px,0) scale(.9);transform-origin:left}
+.hz-stage.tracked #hzLabs span.beside{transform:translate(8px,0)}
+.hz-tag{position:absolute;left:14px;top:14px;max-width:calc(100% - 84px);padding:8px 13px;border-radius:var(--r-m);background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);font:600 var(--fs-2)/1.2 var(--text);letter-spacing:-.005em;color:var(--ink)}
+.hz-tag:empty{display:none}
+/* the speed of a clip that plays faster than it was made */
+.hz-tag i{margin-left:8px;padding-left:8px;border-left:1px solid rgba(0,0,0,.22);font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+/* under a second look's label, what stayed the same */
+.hz-tag small{display:block;margin-top:3px;font-size:inherit;font-weight:400;text-wrap:balance}
+/* always in view: the teaser's own pause button. Paused, it opens to say so. It sits in the upper right,
+   because a world's film shows its keys in the lower left. */
+.hz-ctl{position:absolute;z-index:4;right:14px;top:14px;display:flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border:0;border-radius:var(--r-m);background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 3px rgba(0,0,0,.16),0 4px 12px rgba(0,0,0,.14);color:var(--ink);font:600 var(--fs-2)/1 var(--text);letter-spacing:-.005em;transition:background-color .2s var(--ease)}
+.hz-ctl::before{content:"";position:absolute;inset:-6px}
+.hz-ctl svg{flex:none;width:16px;height:16px}
+.hz-ctl span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .25s var(--ease),margin .25s var(--ease),opacity .2s var(--ease)}
+.hz-ctl.on span{max-width:5em;margin:0 3px 0 6px;opacity:1}
+@media (hover:hover){.hz-ctl:hover{background:#fff}}
+.hz-stage .bd{right:18px;bottom:18px;--bd:40px;--c:var(--blue);box-shadow:0 0 0 3px #fff;opacity:0;transform:scale(.6);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.hz-stage.done .bd{opacity:1;transform:none}
+@media (max-width:560px){
+  .hz-tag{left:10px;top:10px;max-width:calc(100% - 64px);padding:6px 9px;font-size:var(--fs-1)}
+  #hzLabs span{font-size:var(--fs-1);padding:4px 7px}
+  .hz-stage .bd{right:12px;bottom:12px;--bd:28px}
+  .hz-tag i{margin-left:6px;padding-left:6px}
+  .hz-ctl{right:10px;top:10px;min-width:30px;height:30px;padding:0 8px;font-size:var(--fs-1)}
+  .hz-ctl svg{width:14px;height:14px}
+}
+
+/* ---------- method ---------- */
+/* One figure. The steps of a round stand on a rail that fills as the round plays, a dashed loop allows one more round, and the
+   figure ends in the benchmarks: grey is the frozen model, blue is the method. A step is dim until its turn. */
+.mf{padding-top:var(--sec);text-align:center}
+.mf-fig{--g:20px;--node:26px;--base:#86868b;--ours:var(--blue);position:relative;margin-top:16px;text-align:left;container:mf / inline-size}
+.mf-lede{margin:0 auto;max-width:44em;text-align:center;font:400 var(--fs-4)/1.38 var(--text);letter-spacing:-.01em;text-wrap:balance}
+.mf-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:26px;min-height:36px}
+.mf-ask.ask{margin:0;padding:10px 18px 12px}
+.mf-ask .ask-text{font-size:var(--fs-3)}
+.mf-flow{display:grid;grid-template-columns:var(--node) minmax(0,1fr);gap:0 14px;margin:22px 0 0;padding:0;list-style:none}
+.mf-step{position:relative;display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start;padding-bottom:30px}
+.mf-step>*{grid-column:2;min-width:0}
+.mf-step>:not(.mf-node){opacity:.3;transition:opacity .5s var(--ease)}
+.mf-step.on>*{opacity:1}
+/* the rail from one step's number to the next, and its fill */
+.mf-step:not(.end)::before,.mf-step:not(.end)::after{content:"";position:absolute;left:calc(var(--node) / 2 - 1px);top:var(--node);width:2px;height:calc(100% - var(--node));background:var(--hair)}
+.mf-step:not(.end)::after{background:var(--blue);transform:scaleY(0);transform-origin:50% 0;transition:transform .7s var(--ease)}
+.mf-flow .mf-step.past:not(.end)::after{transform:none}
+.mf-node{grid-column:1;grid-row:1;z-index:1;display:grid;place-items:center;width:var(--node);height:var(--node);border-radius:50%;background:var(--page);box-shadow:inset 0 0 0 1.5px var(--hair);font:600 var(--fs-1)/1 var(--text);font-variant-numeric:tabular-nums;color:var(--ink2);transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease)}
+.mf-step.on .mf-node{background:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue);color:#fff}
+.mf-name{grid-row:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-height:var(--node);padding-top:3px}
+.mf-name b{font:600 var(--fs-3)/1.25 var(--display);letter-spacing:-.01em}
+.mf-step .tile{margin-top:10px;aspect-ratio:var(--ar,890/488);max-width:440px}
+.mf-step .tile>img,.mf-step .tile>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mf-step p{margin:10px 0 0;max-width:34em;font:400 var(--fs-3)/1.47 var(--text)}
+/* segment: the outline is drawn, then the object is named */
+.mf-step svg path{fill:rgba(255,255,255,0);stroke:#fff;stroke-width:4.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.mf-step.on svg path{fill:rgba(255,255,255,.2);stroke-dashoffset:0;transition:stroke-dashoffset 1s .25s var(--ease),fill .4s 1.05s}
+.mf-chip{position:absolute;left:10px;top:10px;padding:5px 9px;border-radius:var(--r-s);background:rgba(255,255,255,.94);font:500 var(--fs-1)/1 var(--mono);font-style:normal;letter-spacing:0;opacity:0}
+.mf-step.on .mf-chip{opacity:1;transition:opacity .3s 1.05s}
+/* what was asked for, in words: a prompt, or the key that is held */
+.mf-chip.say{max-width:calc(100% - 20px);font:500 var(--fs-1)/1.25 var(--text);letter-spacing:-.005em}
+.mf-chip.say span{margin-right:2px;color:var(--ink2)}
+.mf-chip.say em{font-style:italic;font-weight:600}
+/* the picture moves in on the keys drawn into its lower left corner */
+/* A line of the rules is longer than a line of Python. Where its picture is narrow, its type follows the picture's width. */
+.mf-flow.lead .draft .tile{container-type:inline-size}
+.mf-flow.lead .mf-code{font-size:min(var(--fs-1), 3.5cqw)}
+.mf-zoom{transform-origin:0 100%}
+.mf-step.on .mf-zoom{transform:scale(2.5);transition:transform 1.1s .3s var(--ease)}
+/* code: the program is typed over the draft it drew */
+.mf-code{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:7px 9px 8px;border-radius:var(--r-m);background:rgba(255,255,255,.94);font:500 var(--fs-1)/1.5 var(--mono);letter-spacing:0;overflow:hidden}
+.mf-ln{display:block;width:0;overflow:hidden;white-space:pre;color:var(--ink2)}
+.mf-ln.rule{color:var(--blue)}
+.mf-step.on .mf-ln{width:calc(var(--n) * 1ch);transition:width calc(var(--n) * 24ms) steps(var(--n),end) .3s}
+.mf-step.on .mf-ln.rule{transition-delay:1.15s}
+/* repaint: noise where the draft changed, then the result */
+.mf-after{opacity:0}
+.mf-step.on .mf-after{opacity:1;transition:opacity .9s 1.1s var(--ease)}
+.mf-step .tile>img.mf-inset{inset:8px auto auto 8px;width:38%;height:auto;aspect-ratio:var(--ar,890/488);border-radius:4px;box-shadow:0 0 0 2px #fff;opacity:0}
+.mf-step.on .tile>img.mf-inset{opacity:1;transition:opacity .5s 1.6s var(--ease)}
+/* check: what the agent compares, and the two things it can say */
+.mf-step.check .tile{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:8px}
+.mf-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mf-trio span{display:block;text-align:center;font:400 var(--fs-1)/1.35 var(--text);color:var(--ink2)}
+.mf-trio img{width:100%;height:auto;aspect-ratio:var(--ar,890/488);object-fit:cover;border-radius:4px;margin-bottom:2px}
+.mf-verdict{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.mf-verdict i{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 7px;border-radius:100px;background:var(--page);box-shadow:inset 0 0 0 1px var(--hair);font:500 var(--fs-1)/1 var(--text);font-style:normal;white-space:nowrap}
+.mf-verdict .ok::before{content:"";width:8px;height:4px;margin-top:-3px;border:solid var(--blue);border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)}
+.mf-verdict .more{background:none;box-shadow:none;border:1.5px dashed var(--blue)}
+/* the loop: in one column a dashed pill under the check, on a wide screen an arc from the check back to the code */
+.mf-loop{grid-column:2;justify-self:start;margin-top:-14px;padding:6px 12px;border:1.5px dashed var(--blue);border-radius:100px;font:600 var(--fs-1)/1.2 var(--text);opacity:.3;transition:opacity .5s var(--ease)}
+.mf-loop.on{opacity:1}
+.mf-loop small{font:inherit}
+/* The figure lays itself out by its own width, which is the column's. Below 1060px the round is a list of steps. */
+@container mf (min-width:680px) and (max-width:1059px){
+  .mf-flow{grid-template-columns:var(--node) minmax(0,300px) minmax(0,1fr);gap:0 18px}
+  .mf-step{padding-bottom:24px}
+  .mf-step .mf-name{grid-column:2/4}
+  .mf-step p{grid-column:3;grid-row:2;margin-top:10px}
+}
+/* From there up it is a diagram, drawn 1200 wide and scaled to the column. Its two dashed lines are lanes: latent
+   above, pixel below, and a box is centred on the line of the space it is in. Grey is the model's first pass,
+   green what the code made, blue the model painting again. */
+.pf,.pf-cap{display:none}
+.pf{--keep:#8d95a3;--code:#0a8049;--flow:var(--blue);width:100%;height:auto;margin-top:22px;overflow:visible}
+/* Its type is the page's: the names of the two lanes and the prompt in --fs-3, every other word in --fs-2 (a name
+   or a role in bold), code in --fs-code, and --fs-1 only on the pictures and in the numbered dots. */
+.pf text{font:400 var(--fs-2) var(--text);fill:var(--ink)}
+.pf .pf-sub{fill:var(--ink2)}
+.pf .pf-name{font:600 var(--fs-2) var(--display);letter-spacing:-.01em}
+.pf .pf-name .pf-sub{font-weight:400}
+.pf .pf-role{font-weight:600}
+.pf .pf-role.pf-sub{font-weight:400}
+.pf .pf-mono{font:500 var(--fs-code) var(--mono)}
+.pf .pf-lane{font:600 var(--fs-3) var(--display);letter-spacing:-.01em}
+.pf .pf-way{font-weight:500}
+.pf text.keep{fill:var(--keep)}
+.pf text.code{fill:var(--code)}
+.pf text.flow{fill:var(--flow)}
+.pf .halo{paint-order:stroke;stroke:var(--page);stroke-width:6px;stroke-linejoin:round}
+.pf-guide{fill:none;stroke:#b4b4bb;stroke-dasharray:2 4}
+.pf-line{fill:none;stroke-width:2;stroke-linecap:round}
+.pf-line.keep{stroke:var(--keep)}
+.pf-line.code{stroke:var(--code)}
+.pf-line.flow{stroke:var(--flow);stroke-width:3}
+.pf-head.keep{fill:var(--keep)}
+.pf-head.code{fill:var(--code)}
+.pf-head.flow{fill:var(--flow)}
+.pf-bead{fill:var(--page);stroke:var(--flow);stroke-width:2}
+.pf-bead.keep{stroke:var(--keep)}
+.pf-node{fill:var(--flow)}
+.pf-node.keep{fill:var(--keep)}
+.pf-back{fill:var(--page)}
+.pf-edge{fill:none;stroke:rgba(0,0,0,.16)}
+.pf-tile.code .pf-edge{stroke:var(--code);stroke-width:2.5}
+.pf-tile.flow .pf-edge{stroke:var(--flow);stroke-width:3}
+.pf-mask{fill:var(--code);fill-opacity:.5;stroke:var(--code);stroke-width:1.5;stroke-linejoin:round}
+/* the same track on a painted picture: a white outline, as the teaser draws it */
+.pf-seen{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.65))}
+.pf-dot{fill:var(--blue)}
+.pf .pf-n{font:600 var(--fs-1) var(--text);fill:#fff}
+.pf-ask rect{fill:var(--fill)}
+.pf-ask .kind{font-weight:600}
+.pf-ask .ask{font:italic 600 var(--fs-3) var(--display);letter-spacing:-.012em}
+.pf-chip rect{fill:rgba(255,255,255,.94)}
+.pf-chip .mono{font:500 var(--fs-1) var(--mono)}
+.pf-chip .said{font:italic 600 var(--fs-1) var(--text);letter-spacing:-.01em}
+.pf-card>rect{fill:var(--band);stroke:#e2e2e7}
+.pf-card text{font:500 var(--fs-code) var(--mono)}
+.pf-card .sig{fill:var(--ink2)}
+.pf-card .code{fill:var(--code);font-weight:600}
+.pf-card .lead{fill:var(--ink);font-weight:600}
+.pf-type{fill:var(--band);transform-box:fill-box;transform-origin:100% 50%}
+.pf-agent circle{fill:var(--ink);stroke:var(--page);stroke-width:2}
+.pf-agent path,.pf-ok path{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pf-ok circle{fill:var(--flow);stroke:var(--page);stroke-width:2}
+.pf-ok path{stroke-width:2.2}
+.pf-loop{fill:none;stroke:var(--flow);stroke-width:1.5;stroke-dasharray:5 4}
+.pf-gap{fill:var(--page)}
+.pf-key rect{fill:var(--page);stroke:var(--hair)}
+.pf-key text{font-size:var(--fs-1);font-weight:600;fill:var(--ink2)}
+.pf-key.lit rect{fill:var(--ink);stroke:var(--ink)}
+.pf-key.lit text{fill:#fff}
+/* a step's marks wait for its turn: they fade in, lines draw themselves, and the program is typed */
+.pf-s .a{opacity:0}
+.pf-s.on .a{opacity:1;transition:opacity .5s var(--ease) var(--d,0s)}
+.pf-s .w{stroke-dasharray:1 2;stroke-dashoffset:1}
+.pf-s.on .w{stroke-dashoffset:0;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s)}
+.pf-s.on .pf-seen{fill-opacity:.08;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s),fill-opacity .4s var(--ease) 1s}
+.pf-s.on .pf-type{transform:scaleX(0);transition:transform calc(var(--n) * 22ms) steps(var(--n),end) var(--d,0s)}
+/* Under the diagram, what each step does: a list in one column, numbered like the steps, in the page's text size. */
+.pf-cap{margin:28px auto 0;padding:0;max-width:50em;list-style:none;font:400 var(--fs-3)/1.47 var(--text);color:var(--ink2)}
+.pf-cap li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;transition:color .5s var(--ease)}
+.pf-cap li+li{margin-top:8px}
+.pf-cap li.on{color:var(--ink)}
+.pf-cap i{display:grid;place-items:center;width:22px;height:22px;margin-top:1.5px;border-radius:50%;background:#b9b9bf;color:#fff;font:600 var(--fs-1)/1 var(--text);font-style:normal;font-variant-numeric:tabular-nums;transition:background-color .5s var(--ease)}
+.pf-cap li.on i{background:var(--blue)}
+@container mf (min-width:1060px){
+  .mf-flow,.mf-ask{display:none}
+  .pf,.pf-cap{display:block}
+  .mf-top{position:absolute;right:0;z-index:1;margin-top:18px;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.mf-fig *,.mf-fig ::before,.mf-fig ::after{transition:none!important}}
+
+/* ---------- benchmark results ---------- */
+/* Pairs of scores on one radar, one axis a benchmark. Grey is the frozen model, blue is the method. */
+.bench{padding-top:var(--sec);text-align:center}
+.bn-pair{--base:#86868b;--ours:var(--blue);max-width:760px;margin:32px auto 0;text-align:left}
+.bn-card{min-width:0;padding:20px 28px;border-radius:var(--r-l);background:var(--band)}
+.bn-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:6px 0 0;font:400 var(--fs-2)/1.3 var(--text);color:var(--ink2)}
+.bn-key span{display:inline-flex;align-items:center;gap:7px}
+.bn-key i{flex:none;width:14px;height:8px;border-radius:2px;background:var(--base)}
+.bn-key .ours i{background:var(--ours)}
+.bn-key b{font-weight:600;color:var(--ink)}
+@media (max-width:519px){.bn-card{padding:18px 16px}}
+.bn-list{display:none;margin:16px 0 0;padding:0;list-style:none;font:400 var(--fs-2)/1.3 var(--text);font-variant-numeric:tabular-nums}
+.bn-card.tight .bn-list{display:grid;gap:7px}
+.bn-list li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;column-gap:8px;align-items:baseline}
+.bn-list .bn-n{font-weight:600;color:var(--ink2)}
+.bn-list .bn-val{color:var(--ink2);white-space:nowrap}
+.bn-list b{font-weight:600;color:var(--ours)}
+.bn-plot svg{display:block;overflow:visible}
+.bn-ring{fill:none;stroke:var(--hair)}
+.bn-ring.out{stroke:#b4b4bb}
+.bn-spoke{stroke:var(--hair)}
+.bn-shapes{transform:scale(0);transition:transform .9s var(--ease)}
+.bn-pair.on .bn-shapes{transform:none}
+.bn-s{fill:var(--c);fill-opacity:.1;stroke:var(--c);stroke-width:2;stroke-linejoin:round}
+.bn-s.ours{stroke-width:2.5}
+.bn-dot{fill:var(--c);stroke:var(--band);stroke-width:1.5}
+.bn-lab{font-family:var(--text);font-weight:600;fill:var(--ink);letter-spacing:-.005em}
+.bn-lab .bn-v{font-weight:400;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.bn-lab .bn-o{font-weight:600;fill:var(--ours)}
+.bn-lab.bn-n{fill:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.bn-shapes{transition:none}}
+
+/* ---------- applications: the overview ---------- */
+/* The three groups, each with a tile for every row or case in it. On a wide screen the groups stand side by
+   side as three columns of one height: two tiles are large ones, three make a column, more make more columns.
+   Over its tiles a lane has one line, for its name or for its number of examples, so all tiles start level. */
+.apps{padding-top:var(--sec);text-align:center}
+.map{display:flex;flex-direction:column;gap:14px;margin-top:34px;text-align:left}
+.map-group{display:flex;flex-direction:column;min-width:0;padding:14px 16px 16px;border-radius:var(--r-l);background:var(--band)}
+.map-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:fit-content;color:var(--ink);text-decoration:none}
+.map-head b{font:600 var(--fs-3)/1.25 var(--display);letter-spacing:-.01em}
+.map-head span{font:500 var(--fs-2)/1.3 var(--text);letter-spacing:-.005em;color:var(--ink2);white-space:nowrap}
+.map-lanes{flex:1;display:flex;flex-direction:column;gap:16px;margin-top:10px}
+.map-lane{min-width:0}
+.map-part{display:block;width:fit-content;margin-bottom:8px;font:600 var(--fs-2)/1.3 var(--text);letter-spacing:-.005em;color:var(--ink2);text-decoration:none}
+span.map-part{font-weight:500}
+@media (hover:hover){a.map-head:hover b,a.map-part:hover{color:var(--blue)}}
+.map-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map-lane.big .map-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.map-tile{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--ink);text-decoration:none}
+.map-pic{position:relative;flex:1 1 auto;display:block;min-height:0;aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:#080e18;transition:box-shadow .3s var(--ease)}
+.map-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.map-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s var(--ease)}
+.map-pic video.half{inset:50% auto auto auto;height:auto;transform:translateY(-50%)}
+.map-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.map-tile.live video{opacity:1}
+/* the tile that is playing has the ring of a chosen case */
+.map-tile.live .map-pic{box-shadow:0 0 0 2px var(--band),0 0 0 4px var(--ink)}
+.map-tile b{flex:none;font:600 var(--fs-1)/1.25 var(--text);letter-spacing:-.005em;text-wrap:balance}
+.map-lane.big .map-tile b{font-size:var(--fs-2)}
+.map-tile:focus-visible{outline-offset:4px;border-radius:var(--r-m)}
+@media (hover:hover){.map-tile:hover b{color:var(--blue)}}
+@media (min-width:700px) and (max-width:999px){.map-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:1000px){
+  .map{flex-direction:row}
+  .map-group{flex:var(--w) 1 0}
+  .map-lanes{flex-direction:row;gap:14px}
+  .map-lane{flex:var(--w) 1 0;display:flex;flex-direction:column}
+  .map-tiles,.map-lane.big .map-tiles{flex:1 0 374px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}
+  .map-tile{grid-row:span 2}
+  .map-lane.big .map-tile{grid-row:span 3}
+  .map-pic{aspect-ratio:auto}
+  .map-tile b{min-height:2.5em}
+  .map-lane.big .map-tile b{min-height:0}
+}
+
+/* ---------- world model ---------- */
+.world{padding-top:var(--sec);text-align:center}
+/* A group of applications, then its parts. A part has a title of its own only where its group has several. */
+.group-head{margin:0 auto;font:600 clamp(var(--fs-5),4.2vw,var(--fs-6))/1.1 var(--display);letter-spacing:-.012em;text-wrap:balance}
+.part+.part{margin-top:84px}
+.part-head{margin:36px 0 0;font:600 var(--fs-5)/1.15 var(--display);letter-spacing:-.008em;text-wrap:balance}
+.part .lede{margin-top:10px;max-width:46em}
+/* A part lists its rows as lines, one under another, so every case is in sight while scrolling: the name of
+   the row, then a button for each of its cases, in columns the lines share. One row has its stage open, under
+   its line. A part of one row has no name to give: its buttons are in the middle, over its stage. */
+.world>.lede{margin-top:14px}
+.rows{margin-top:30px}
+.wm{text-align:left}
+.wm .wm-line .cases{margin-top:0}
+.wm-stage{margin-top:22px}
+.wm-name{margin:0;font:600 var(--fs-3)/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.lines .wm{border-top:1px solid var(--hair)}
+.lines .wm:last-child{border-bottom:1px solid var(--hair)}
+.lines .wm-line{display:grid;grid-template-columns:minmax(96px,14%) minmax(0,1fr);align-items:center;gap:0 12px;padding:8px 0}
+.lines .case-list{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));justify-content:start;gap:0 4px}
+.lines .case{gap:6px;padding:6px 6px 8px}
+.lines .case-text b{font-size:var(--fs-2)}
+.lines .case.peek .case-pic{transform:scale(1.3)}
+.lines .wm-stage{margin-top:10px;padding-bottom:30px}
+@media (max-width:640px){
+  .lines .wm-line{display:block;padding:12px 0 8px}
+  .lines .wm-name{margin-bottom:8px;text-align:center}
+  .lines .wm-stage{margin-top:12px;padding-bottom:26px}
+}
+.case-link{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--r-m);color:var(--ink2)}
+.case-link:is(:hover,:focus-visible){color:var(--blue);background:var(--band)}
+.duo-tools,.sim-tools{display:flex;align-items:center;gap:4px;flex:none}
+
+.duo{--gap:28px;margin-top:26px;min-width:0;min-height:var(--tall,0)}
+.duo-top{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;width:100%;min-width:0;margin-bottom:18px}
+.duo-trio{display:grid;gap:0 var(--gap);grid-template-columns:minmax(0,1fr);justify-items:center}
+.duo-side,.agent{min-width:0;margin:0;width:100%;text-align:center}
+.duo-name b{display:block;font:600 var(--fs-3)/1.25 var(--text);letter-spacing:-.01em}
+.duo-name:not(.sized) span{display:block;margin-top:2px;font:400 var(--fs-2)/1.35 var(--text)}
+.duo-name i{font-style:normal;white-space:nowrap}
+/* a name with a figure after it, on one line: the size of the rules */
+.duo-name.sized{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px}
+.duo-name.sized span{font:400 var(--fs-3)/1.25 var(--text);color:var(--ink2);font-variant-numeric:tabular-nums}
+.duo:not(.edit) .source{display:none}
+.duo-side.base .duo-name b{color:var(--red)}
+.duo-side.ours .duo-name b{color:var(--blue)}
+.duo-side .tile{margin-top:10px;border-radius:var(--r-l);aspect-ratio:var(--ar,584/320)}
+.duo-side .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
+.duo-side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.duo-side.ours video{object-position:100% 50%}
+/* a case that has played through fades out, and the next one of its row fades in */
+.duo-side video{transition:opacity .35s var(--ease)}
+.duo.turn .duo-side video{opacity:0}
+.duo-side p{margin:10px 0 0;padding:0 6px;font:400 var(--fs-2)/1.4 var(--text);text-wrap:balance}
+/* the result answers when the arrow reaches it */
+.duo-side.lit .tile{animation:lit 1.5s .55s var(--ease)}
+@keyframes lit{0%,100%{box-shadow:0 0 0 0 rgba(29,95,214,0)}30%{box-shadow:0 0 0 5px rgba(29,95,214,.34)}}
+
+.agent-flow{position:relative;margin-top:10px;padding-bottom:100px}
+.law{padding:15px 16px 16px;border-radius:var(--r-l);background:var(--band);text-align:left}
+.law b{display:block;font:600 var(--fs-3)/1.3 var(--display);letter-spacing:-.008em;text-wrap:balance}
+.law code{display:block;margin-top:10px;padding:10px 12px 10px calc(12px + 2ch);text-indent:-2ch;text-wrap:balance;border-radius:var(--r-m);background:var(--page);box-shadow:0 0 0 1px rgba(0,0,0,.06);font:500 var(--fs-code)/1.6 var(--mono);letter-spacing:0;color:var(--blue);white-space:pre-wrap;overflow-wrap:anywhere}
+.law code .g{color:transparent}
+.law code.typing .w{border-right:2px solid var(--blue);margin-right:-2px}
+.arrow{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.arrow-line{fill:none;stroke:#fff;stroke-width:16;stroke-dasharray:1;stroke-dashoffset:1}
+.arrow-head{fill:var(--blue);opacity:0}
+.sent .arrow-line{stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.45,0,.3,1)}
+.sent .arrow-head{opacity:1;transition:opacity .15s .48s}
+@media (max-width:999px){
+  .duo-trio{max-width:600px;margin-inline:auto}
+  .duo-side.source,.duo-side.base{margin-bottom:28px}
+  /* one under the other, a portrait clip stays within the window: it is narrower than the column and centred */
+  .duo-side .tile{max-width:calc(var(--ar,584/320) * 70vh);max-width:calc(var(--ar,584/320) * 70svh);margin-inline:auto}
+}
+/* Keep both results together on phones. Put a video's original above the pair and
+   the explanation below so neither interrupts the comparison. */
+@media (max-width:759px){
+  .duo:not(.acts) .duo-trio{--gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo:not(.acts) .duo-top{grid-area:1/1/2/-1}
+  .duo.edit .source{grid-area:2/1/3/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:center;margin-bottom:18px}
+  .duo.edit .source .tile{grid-area:1/2;margin-top:0;width:100%;max-width:max(84px, var(--ar) * 19svh)}
+  .duo.edit .source .duo-name{text-align:right}
+  .duo.edit .source p:empty{display:none}
+  .duo:not(.acts) :is(.base,.ours){grid-row:3/6;display:grid;grid-template-rows:subgrid;align-content:start;margin:0}
+  .duo:not(.acts) .duo-side .tile{width:100%}
+  .duo:not(.acts) .agent{grid-area:6/1/7/-1;margin:22px 0 0}
+  .duo:not(.acts) .agent-flow{padding-bottom:0}
+  .duo:not(.acts) .arrow{display:none}
+}
+@media (max-width:640px){
+  .duo-top{flex-direction:column;align-items:flex-start}
+  .duo:not(.acts) .duo-name b{font-size:var(--fs-2);text-wrap:balance}
+  .duo:not(.acts) .duo-name span{font-size:var(--fs-1);text-wrap:balance}
+  .duo:not(.acts) .duo-side p{padding:0;text-wrap:pretty}
+  .duo:not(.acts) .duo-side .tile{border-radius:var(--r-m)}
+  .duo:not(.acts) .ask.bubble{padding:12px 16px 14px}
+  .duo:not(.acts) .ask-text{font-size:var(--fs-3)}
+}
+@media (min-width:760px){
+  .duo{container-type:inline-size}
+  /* editing: the original and both results side by side, the agent above the gap its arrow drops into.
+     Every case has the same three columns. A portrait clip is narrower than its column and sits in the middle of it. */
+  .edit .duo-trio{--third:calc((100cqw - 2 * var(--gap)) / 3);--col:var(--third);
+    max-width:none;grid-template-columns:repeat(3,var(--col));grid-template-rows:auto auto auto 1fr;justify-content:center}
+  .edit .duo-top{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;
+    width:calc(50cqw - var(--col) / 2 - var(--gap));margin:0 0 24px calc(var(--col) * 1.5 + var(--gap) - 50cqw)}
+  .edit .agent{grid-column:2/4;grid-row:1;align-self:end;display:block;width:min(100%,540px);margin-bottom:24px}
+  .edit .agent-flow{padding:0}
+  .edit .duo-side{grid-row:2/5;display:grid;grid-template-rows:subgrid;align-content:start;margin:0}
+  .edit .duo-side .tile{width:clamp(120px, var(--fit,1) * var(--third), 100%);margin-inline:auto}
+}
+/* On tablets keep both generated results in sight below their shared program. */
+@media (min-width:760px) and (max-width:999px){
+  .duo:not(.edit,.acts) .duo-trio{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto 1fr}
+  .duo:not(.edit,.acts) .duo-top{grid-column:1/-1}
+  .duo:not(.edit,.acts) .agent{grid-area:2/1/3/-1;max-width:540px;margin-bottom:24px}
+  .duo:not(.edit,.acts) .agent-flow{padding-bottom:0}
+  .duo:not(.edit,.acts) .duo-side .tile{width:100%}
+  .duo:not(.edit,.acts) :is(.base,.ours){grid-row:3/6;display:grid;grid-template-rows:subgrid;align-content:start;margin:0}
+}
+@media (min-width:1000px){
+  /* generation: the agent between the two results. Names, pictures and captions share three rows. */
+  .duo:not(.edit) .duo-trio{--mid:clamp(272px, 21cqw, 300px);grid-template-columns:minmax(0,1fr) var(--mid) minmax(0,1fr);grid-template-rows:auto auto auto 1fr}
+  .duo:not(.edit) .duo-top{grid-column:1/-1}
+  .duo:not(.edit) :is(.duo-side,.agent){display:grid;grid-row:2/5;grid-template-rows:subgrid;align-content:start}
+  /* square clips keep the stage height and stay next to the agent */
+  .duo:not(.edit) .duo-side{width:calc(100% * var(--fit,1))}
+  .duo:not(.edit) .base{justify-self:end}
+  .duo:not(.edit) .ours{justify-self:start}
+  .duo:not(.edit) .source{display:none}
+  .duo:not(.edit) .agent-flow{grid-row:2/4;padding:0}
+}
+@media (min-width:1000px) and (max-width:1239px){.law{padding:12px 13px 13px}.law b{font-size:var(--fs-2)}.law code{margin-top:8px;padding:8px 10px 8px calc(10px + 2ch);font-size:var(--fs-1)}}
+
+/* cases: a picture with one title under it, and nothing beside it */
+.cases{margin-top:22px}
+.case-list{display:grid;gap:8px 12px;grid-template-columns:repeat(var(--n,5),minmax(0,232px));justify-content:center}
+.case{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:8px 8px 12px;border:0;border-radius:var(--r-l);background:none;text-align:center;transition:background-color .25s var(--ease)}
+.case[aria-pressed=true]{background:var(--band)}
+@media (hover:hover){.case:hover{z-index:3;background:var(--band)}}
+.case:focus-visible{z-index:3}
+.case-pic{position:relative;flex:none;display:block;width:100%;aspect-ratio:584/320;border-radius:var(--r-m);overflow:hidden;background:var(--band);transform-origin:50% 100%;transition:transform .32s var(--ease),box-shadow .32s var(--ease)}
+.case-pic.tall{background:#fff}
+.case-pic img,.case-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case-pic video{object-position:100% 50%;opacity:0;transition:opacity .22s var(--ease)}
+.case-pic.tall video{inset:0 auto 0 50%;width:auto;aspect-ratio:var(--ar);transform:translateX(-50%)}
+.case-pic.live video{opacity:1}
+.case-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.case.peek .case-pic{transform:scale(1.2);box-shadow:0 2px 8px rgba(0,0,0,.14),0 12px 28px rgba(0,0,0,.22)}
+.case-play{position:absolute;left:7px;bottom:7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:opacity .2s var(--ease)}
+.case-play svg{width:12px;height:12px}
+.case-pic.live .case-play,.case[aria-pressed=true] .case-play{opacity:0}
+.case[aria-pressed=true] .case-pic{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--ink)}
+.case-bar{position:absolute;z-index:1;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.72);opacity:0}
+.case-bar::before{content:"";display:block;height:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .26s linear}
+.case[aria-pressed=true] .case-bar{opacity:1}
+.case-text{min-width:0}
+.case-text b{display:block;font:600 var(--fs-3)/1.25 var(--display);letter-spacing:-.01em;text-wrap:balance}
+
+/* a row of cases can come in named groups */
+.cases.grouped{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+.grouped .case-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:start}
+.grouped .case-text b{font-size:var(--fs-2)}
+.grouped .case.peek .case-pic{transform:scale(1.42)}
+.case-kind{display:flex;align-items:center;gap:12px;margin:0 8px 6px;font:600 var(--fs-2)/1.3 var(--text);letter-spacing:-.005em;color:var(--ink)}
+.case-kind::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+@media (max-width:999px){
+  .cases,.cases.grouped{margin-top:30px}
+  .case-list{grid-template-columns:repeat(var(--n,5),minmax(0,calc((100% - 24px) / 5)));gap:6px}
+  .case{gap:8px;padding:6px 6px 10px}
+  .case-text b{font-size:var(--fs-2)}
+  .cases.grouped{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  /* Keep a single scrolling strip for playable worlds and named groups. */
+  .cases:is(.acts-cases,.grouped){display:flex;gap:18px;margin-inline:calc(-1 * var(--gut));padding:4px calc(var(--gut) - 8px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:calc(var(--gut) - 8px);scrollbar-width:none}
+  .cases::-webkit-scrollbar{display:none}
+  .cases:is(.acts-cases,.grouped) .case-list{display:flex;gap:4px;align-items:flex-start}
+  .cases:is(.acts-cases,.grouped) .case{flex:none;width:156px;padding:8px 8px 11px;scroll-snap-align:start}
+  /* Keep comparison choices together, with the last two centred. */
+  .cases:not(.acts-cases,.grouped){margin:20px -6px 0}
+  .cases:not(.acts-cases,.grouped) .case-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 0}
+  .cases:not(.acts-cases,.grouped) .case{grid-column:span 2;padding-bottom:8px}
+  .cases:not(.acts-cases,.grouped) .case-list:has(.case:is(:nth-child(2),:nth-child(4)):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cases:not(.acts-cases,.grouped) .case:nth-child(4):nth-last-child(2){grid-column:2/span 2}
+  .cases:not(.acts-cases,.grouped) .case-text b{font-size:var(--fs-1);overflow-wrap:anywhere}
+}
+/* ---------- simulation ---------- */
+.sim-task{margin:0 0 22px}
+.sim-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.sim-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.sim-params{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--hair)}
+.sim-params dt,.sim-solver{font:600 var(--fs-2)/1.35 var(--text)}
+.sim-params dd{margin:2px 0 0;font:400 var(--fs-2)/1.35 var(--text);font-variant-numeric:tabular-nums}
+.sim-details{margin-top:15px;padding-top:12px;border-top:1px solid var(--hair);font:400 var(--fs-2)/1.6 var(--text)}
+.sim-details p{max-width:90ch;margin:0;overflow-wrap:anywhere}
+.sim-details p span{display:block;margin-top:10px}
+.sim-details .sim-solver{margin-top:12px}
+.sim-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sim .duo-side{margin:0}
+/* A nearly square pair of panels is no taller than 320px, so its timeline and the cases stay on the screen with it. */
+.sim .duo-side .tile{max-width:calc(var(--ar) * 320px);margin-inline:auto}
+.sim .duo-side video,.sim .case-pic video{object-fit:contain;object-position:center;background:#080e18}
+.sim .pause{width:42px;height:42px}
+.sim .pause.on:not(.show,:focus-visible){opacity:0}
+.sim-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sim-play{display:grid;place-items:center;flex:none;width:36px;height:36px;border:0;border-radius:var(--r-m);padding:0;background:var(--band)}
+.sim-play:hover{background:var(--fill)}
+.sim-play svg{width:18px;height:18px}
+.sim-controls input{flex:1;min-width:60px;height:34px;cursor:pointer;accent-color:var(--blue);margin:0}
+.sim-time{font:500 var(--fs-2)/1.25 var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:9.5em;text-align:right}
+.sim-error{width:100%;color:var(--red);font-size:var(--fs-2)}
+.sim .cases{margin-top:14px}
+@media (max-width:1000px){
+  .sim-params{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* On phones, keep the floating menu clear of the timeline and case buttons. */
+@media (max-width:899px),(hover:none){
+  .side:has([href="#simulation"]:is(.within,[aria-current])){top:max(10px,env(safe-area-inset-top));bottom:auto}
+  .side:has([href="#simulation"]:is(.within,[aria-current])) .side-list{top:calc(100% + 10px);bottom:auto}
+  .nav:not(.away) + .side:has([href="#simulation"]:is(.within,[aria-current])){top:calc(64px + max(8px,env(safe-area-inset-top)))}
+}
+@media (max-width:640px){
+  .sim .sim-task{padding:14px 16px 16px;margin:0 0 18px}
+  .sim-heading>div{display:contents}
+  .sim-heading{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px 4px}
+  .sim-heading .ask-text{grid-column:1/-1;margin:0;font-size:var(--fs-3)}
+  .sim-toggle{grid-area:1/2;height:32px;padding:0 10px;font-size:var(--fs-1)}
+  .sim-heading .case-link{grid-area:1/3;width:32px;height:32px}
+  .sim-params{gap:10px 16px;margin-top:12px}
+  /* The reference in the middle of the first line, the two results side by side under it, all one size. */
+  .sim-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}
+  .sim-grid .duo-side{grid-column:span 2}
+  .sim-grid .duo-side:first-child{grid-column:2/span 2}
+  .sim .duo-side{display:flex;flex-direction:column;justify-content:flex-end}
+  .sim .duo-name b{font-size:var(--fs-2)}
+  .sim .duo-name span{font-size:var(--fs-1)}
+  .sim .duo-side .tile{width:100%;margin-top:6px;border-radius:var(--r-m)}
+  .sim .pause{width:32px;height:32px}
+  .sim .pause svg{width:17px;height:17px}
+  .sim-time{font-size:var(--fs-1)}
+}
+
+/* what the row of worlds claims, said before it: a sentence, then three short points on one panel, the grey of the teaser's */
+.duo.acts .agent-flow{padding-bottom:0}
+@media (max-width:999px){.duo.acts .agent{margin-bottom:28px}}
+@media (min-width:1000px){
+  /* rows: the keys, the names, the rules, the draft's name, the draft, the captions. The film runs from the top of the rules to the foot of
+     the draft: its height sizes the rules' row, which takes what the draft leaves (app.js gives the draft its width, --draft). */
+  .duo.acts .duo-trio{grid-template-columns:max(300px,36cqw) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto}
+  .duo.acts .agent{grid-column:1;grid-row:2/4}
+  .duo.acts .agent-flow{display:grid;grid-row:2}
+  .duo.acts .draft{grid-column:1;grid-row:4/7}
+  .duo.acts .draft .duo-name{margin-top:18px}
+  .duo.acts .draft .tile{width:var(--draft,100%);justify-self:center}
+  .duo.acts .ours{grid-column:2;grid-row:2/7}
+  .duo.acts .ours .tile{grid-row:2/5;align-self:start}
+  .duo.acts .ours p{grid-row:5}
+}
+/* the draft answers the rules, and the film answers the draft */
+.duo.acts .draft.lit .tile{animation-delay:.1s}
+.duo.acts .ours.lit .tile{animation-delay:.65s}
+.duo.acts .duo-side video,.acts-cases .case-pic video{object-position:50% 50%}
+.duo-side.draft .duo-name b{color:inherit}
+a.btn{text-decoration:none}
+.acts-cases .case-list{grid-template-columns:repeat(6,minmax(0,200px))}
+.acts-cases .case-text b{font-size:var(--fs-2)}
+
+/* the six teaser videos: one selector for the teaser, shaped like a switch. Each of the three tasks is a
+   segment that holds its pair of videos, and the segment of the case in view is raised. */
+.reel{grid-area:reel;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:6px 0 12px;padding:4px;border-radius:var(--r-l);background:var(--fill)}
+.reel-set{min-width:0;padding:9px 8px 10px;border-radius:var(--r-m);transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.reel-set.on{background:var(--page);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+/* a task shows its cases side by side, each a small video with its name under it. A task with two
+   keeps them in the middle, at the size the others have. */
+.reel-row{display:flex;justify-content:center;align-items:flex-start;gap:7px}
+/* a name takes one line or two, and the videos under it stay in one row */
+.reel .case-kind{display:grid;place-items:center;min-height:2.6em;margin:0 0 8px;text-align:center;color:var(--ink2);text-decoration:none;text-wrap:balance;transition:color .3s var(--ease)}
+.reel .case-kind::after{content:none}
+.reel-set.on .case-kind{color:var(--ink)}
+@media (hover:hover){.reel .case-kind:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+.reel .case{flex:0 0 calc((100% - 14px) / 3);gap:6px;width:auto;padding:0;border-radius:var(--r-m);background:none}
+.reel .case-pic{aspect-ratio:1280/704}
+.reel .case-pic video{object-position:50% 50%;opacity:1}
+.reel .case-text b{font-size:var(--fs-1);line-height:1.2;color:var(--ink2);transition:color .3s var(--ease)}
+.reel .case[aria-pressed=true] .case-text b{color:var(--ink)}
+/* the videos are small here: a thinner ring, a smaller number and a thinner bar */
+.reel .case[aria-pressed=true] .case-pic{box-shadow:0 0 0 1.5px var(--page),0 0 0 3.5px var(--ink)}
+.reel .case-n{left:3px;top:3px;width:18px;height:18px}
+.reel .case-bar{height:3px}
+@media (hover:hover){.reel .case:not([aria-pressed=true]):hover .case-pic{box-shadow:0 0 0 1.5px var(--page),0 0 0 3.5px var(--hair)}}
+/* this bar is drawn on every frame, so it needs no glide and stops with the videos */
+.reel .case-bar::before{transition:none}
+.case-n{position:absolute;z-index:1;left:6px;top:6px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:600 var(--fs-1)/1 var(--text);font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:background-color .25s var(--ease),color .25s var(--ease)}
+.case[aria-pressed=true] .case-n{background:var(--ink);color:#fff}
+@media (min-width:1000px){.reel{align-self:start;margin:0}}
+@media (min-width:1200px){.reel-set{padding:10px 9px 11px}}
+/* where the column under the stage is narrow, three tasks side by side leave videos too small to read:
+   the tasks go one under another, each with its name at the left of its row of videos */
+@media (max-width:699px),(min-width:1000px) and (max-width:1199px){
+  .reel{grid-template-columns:minmax(0,1fr)}
+  .reel-set{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;column-gap:12px}
+  .reel .case-kind{min-height:0;margin:0;justify-items:start;text-align:left}
+  .reel-row{justify-content:flex-start}
+  .reel .case{max-width:100px}
+}
+/* a phone: the name goes above its row, so the videos have the whole width */
+@media (max-width:560px){
+  .reel-set{display:block;padding:8px 8px 9px}
+  .reel .case-kind{margin-bottom:7px;justify-items:center;text-align:center}
+  .reel-row{justify-content:center}
+  .reel .case{max-width:none}
+}
+/* a short screen (a laptop, a tablet on its side): the header tightens so the whole stage, pause button included, is on the first screen */
+@media (min-width:1000px) and (max-height:900px){
+  .tz{padding-top:96px}
+  .hx,.hx[data-len=l]{font-size:var(--fs-6)}
+  .tz-by{margin-top:14px}
+  .hz{margin-top:22px}
+  .hz-rail{margin-bottom:6px}
+}
+/* shorter still: the names take two lines above the stage, so the header gives back what it can */
+@media (min-width:1000px) and (max-height:860px){
+  .tz{padding-top:72px}
+  .tz-who{margin-top:12px}
+  .tz-by{margin-top:10px}
+  .hz{margin-top:16px}
+}
+@media (min-width:1200px) and (max-height:900px){.hz{max-width:1080px}}
+/* a tablet on its side: a little more room for the program */
+@media (min-width:1000px) and (max-width:1199px){
+  .hz{gap:14px 28px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .hz-code{padding-inline:16px}
+}
+
+
+/* ---------- the wall ---------- */
+/* Every case on the white of the page: columns of five tiles that app.js moves to the left. A tile's size is --scale.
+   A tile has the corners and the hairline of the page's other pictures, so a white still keeps its edge. */
+.wl{--rows:5;--edge:16px;--row:clamp(64px,min(27vw,(100svh - 160px) / var(--rows)),208px);--tile:calc(1.72 * var(--row));position:relative;z-index:41;margin-top:var(--sec);background:var(--page)}
+.wl-field{position:relative;height:calc(var(--rows) * var(--row) + 2 * var(--edge));overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;cursor:grab}
+.wl-field.dragging,.wl-field.dragging .wl-tile{cursor:grabbing}
+.wl-col{position:absolute;left:0;top:var(--edge);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),var(--row));place-items:center;width:max(100px,10vw,1.82 * var(--row));pointer-events:none;will-change:transform}
+.wl-col:has(.wl-tile:hover),.wl-col:has(.wl-tile:focus-visible){z-index:2}
+.wl-tile{position:relative;left:15%;width:clamp(min(80px,1.4 * var(--row)),var(--scale) * var(--tile),1.48 * var(--row));max-width:none;aspect-ratio:16/9;padding:0;border:0;border-radius:var(--r-m);background:var(--band);overflow:hidden;pointer-events:auto;cursor:pointer;transition:scale .32s cubic-bezier(.22,.7,.19,1)}
+.wl-tile:nth-child(2n){left:-36%}
+.wl-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);pointer-events:none}
+.wl-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* A comparison clip is two panels wide. Its frame shows only the right panel, the result with the method. */
+.wl-clip{position:absolute;left:50%;top:50%;translate:-50% -50%;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+.wl-tile.live .wl-clip{opacity:1}
+.wl-clip video{position:absolute;inset:0 0 0 auto;width:auto;max-width:none;height:100%}
+.wl-clip video.whole{inset:0;width:100%;object-fit:cover}
+@media (hover:hover){.wl-field:not(.dragging) .wl-tile:hover{scale:1.08;z-index:1}}
+.wl-tile:focus-visible{scale:1.08;z-index:1}
+.wl-field:not(.dragging) .wl-tile:active{scale:.97}
+.wl-tile.held{opacity:0}
+@media (max-height:520px){.wl{--rows:3}.wl-tile:nth-child(n+4){display:none}}
+main:has(.wl)+.foot{margin-top:28px}
+
+.foot{margin-top:var(--sec);padding:20px 0 44px;border-top:1px solid var(--hair)}
+.foot p{margin:0;font:400 var(--fs-2)/1.4 var(--text);color:var(--ink2)}
+.foot a{color:inherit;text-underline-offset:3px}
+.foot a:hover{color:var(--ink)}
+
+dialog.film{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:max(64px,env(safe-area-inset-top)) 16px 24px;border:0;background:rgba(0,0,0,.86);color:#fff;display:none;align-items:center;justify-content:center}
+dialog.film[open]{display:flex}
+dialog.film::backdrop{background:rgba(0,0,0,.5)}
+.film video{width:min(1200px,100%);aspect-ratio:auto 16/9;max-height:calc(100dvh - 112px);border-radius:var(--r-l);background:#fff}
+.film-btn{position:absolute;z-index:1;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(66,66,69,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#fff;display:grid;place-items:center}
+.film-btn:hover{background:rgba(88,88,92,.8)}
+.film-btn svg{width:14px;height:14px}
+.film-x{top:max(16px, env(safe-area-inset-top));right:max(16px, env(safe-area-inset-right))}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}

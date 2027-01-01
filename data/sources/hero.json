@@ -1,0 +1,121 @@
+{
+ "F01": {
+  "case": "F01-tank-exchange",
+  "benchmark": "Physics 25",
+  "run": "physics25-vcap",
+  "config": "v20.49",
+  "first": {
+   "file": "source.mp4",
+   "sha256": "95892b4c8255b1c618137a6410e6400d88d7004766c0d93ea5d74ebe899d203a",
+   "what": "MiniMax-H3 with prompt enhancement, as the run read it"
+  },
+  "draft": {
+   "file": "draft.mp4",
+   "sha256": "02378a522e011e10fe377986aa6e6792da8e40fd8eee5755cfbce0ddcebd3ba3"
+  },
+  "final": {
+   "file": "video_cap_final.mp4",
+   "sha256": "6fee5400317c8020432b4fae26623f47d1a9c9e23d49339b5bac5d6be7b2af14",
+   "what": "the same file as media/simulation/F01/ours.mp4"
+  },
+  "program": {
+   "file": "edit_video.py",
+   "sha256": "5d288281a78464b79cf984416af52bef203f628df2ad1e5e358101010c371454",
+   "lines": [
+    55,
+    57,
+    152
+   ]
+  },
+  "hold": 123,
+  "stage": {
+   "w": 1280,
+   "h": 704,
+   "frame": {
+    "x": 263,
+    "w": 754
+   },
+   "what": "each 480 x 448 frame enlarged to the stage's height, between two bands that continue its own border"
+  },
+  "tracks": {
+   "file": "sam_draft.mp4",
+   "sha256": "b884eca809deb97987db961a2539a7553cbc486d84e2881b0a6ecba36e896942",
+   "what": "the run's SAM 3 tracks at the hold frame, read back from its overlay video (each track tinted 38% in its own colour); the mask files stayed on the worker",
+   "names": {
+    "E0": "multicolored mixing regions",
+    "E1": "multicolored mixing regions",
+    "E2": "multicolored mixing regions",
+    "E3": "multicolored mixing regions",
+    "G0": "blue inlet and outlet arrows",
+    "G1": "blue inlet and outlet arrows",
+    "G2": "outlet",
+    "P10_1": "upper left-facing outlet arrow"
+   },
+   "shapes": {
+    "mixing regions": [
+     "E1",
+     "E3",
+     "E2",
+     "E0"
+    ],
+    "inlets": [
+     "G0",
+     "G1"
+    ],
+    "left outlet": [
+     "P10_1"
+    ],
+    "right outlet": [
+     "G2"
+    ]
+   }
+  }
+ },
+ "W07": {
+  "case": "vsb_physics_3",
+  "benchmark": "videoscience_bench",
+  "run": "video_cap_v20_48_astra",
+  "dataset": {
+   "name": "Hongyang-Du/code_as_causal",
+   "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+   "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz"
+  },
+  "first": {
+   "file": "videoscience_bench/minimax_h3_768p/vsb_physics_3.mp4",
+   "sha256": "43cdb5de708789b301f4d2144f64d201ac77ebffa95f62c8b4f02996772d49bc",
+   "what": "MiniMax-H3 with prompt enhancement; the run's draft is this video with the program's pixels written in"
+  },
+  "draft": {
+   "file": "vsb_physics_3/draft.mp4",
+   "sha256": "05ec81d85376962c53139b3c2a31aaf8594801911dfabeb8af85dad7b5a3a605"
+  },
+  "final": {
+   "file": "vsb_physics_3/video_cap_final.mp4",
+   "sha256": "62a074fbcf30e4c542e2f4f073b6b8f852f652618f8210cf4e3d7e3833527ee4",
+   "what": "the same frames as videoscience_bench/video_cap_v20_48_astra/vsb_physics_3.mp4"
+  },
+  "program": {
+   "file": "vsb_physics_3/edit_video.py",
+   "sha256": "5516d759baaba05f7beac3f447aefecf8dd1a82c47ebf72745d66b0535df4da2",
+   "lines": [
+    140,
+    145,
+    151
+   ]
+  },
+  "hold": 122,
+  "stage": {
+   "w": 1280,
+   "h": 704
+  },
+  "render": {
+   "what": "noise in 8 px cells over the part of the draft that differs from the first take at the hold frame, clearing to the result"
+  },
+  "tracks": {
+   "what": "the trajectory keeps the run's SAM 3 concept names and point prompts but not its masks; the outline is SAM 3 run again on the hold frame of the first take with the run's concept name",
+   "shapes": {
+    "plate": "square metal plate"
+   }
+  }
+ }
+}

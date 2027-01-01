@@ -1,0 +1,232 @@
+{
+  "F01": {
+    "case": "F01-tank-exchange",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the top view and B is the bottom view. Compare flushing in two full 100 L tanks, each 1 m wide, 0.5 m high and 0.2 m deep. Start at rest with 100% orange old water. Inject blue fresh water horizontally from the left between y=0.30 and 0.40 m at 0.002 m/s. Water leaves at zero gauge pressure between y=0.10 and 0.20 m on the LEFT in A and RIGHT in B. Measure y upward from the floor. Use 2D incompressible laminar flow with no-slip walls, kinematic viscosity 1e-6 m²/s and passive dye diffusivity 1e-7 m²/s. Simulate 0–2460 s. Keep the tanks full. Color by the local fraction of old water from vivid orange for all old through yellow, mint and cyan to blue for all fresh. Short white dashes follow the local water velocity. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "OpenFOAM",
+    "width": 480,
+    "height": 448,
+    "frames": 124,
+    "fps": 24,
+    "duration": 41,
+    "unit": "min",
+    "panels": [
+      "Top",
+      "Bottom"
+    ],
+    "sha256": {
+      "initial.png": "1fdc2b861e0efc381c5c1e5f68b48fcc5fa72bf8eec9d35a97fe476cfa77b045",
+      "simulation.mp4": "629be9d4d018c400c19ef20cde18a93b15fd274f03e9f35a1a4a814e1d239c0c",
+      "enhanced.mp4": "1fe4f3d5146228126bc83fb7eb93a01839b32139a698f08f670f2b1655019374",
+      "ours.mp4": "6fee5400317c8020432b4fae26623f47d1a9c9e23d49339b5bac5d6be7b2af14",
+      "original.mp4": "ebaddc6840121cc1258b817f18ef28aa40015fd0837b33dcf2848cb80347f844",
+      "mini.jpg": "2765397006a64309a233fc3cba588b9822738ba52ae1b6454f1d94c276908e88"
+    }
+  },
+  "F02": {
+    "case": "F02-dam-break",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the left view and B is the right view. Two 58.4 cm square tanks initially contain identical 14.6 cm wide and 29.2 cm high columns of still water against the left wall. Remove their retaining gates at t=0. The right tank has a solid 2.336 cm wide sill starting at x=29.2 cm with height 4.672 cm. Air is above and the tops are open. Gravity is 9.81 m/s², water density 1000 kg/m³, viscosity 1e-6 m²/s and surface tension 0.07 N/m. Use no-slip walls. Evolve the collapsing water, splashing and run-up until 0.738 s. Distinguish water from air and color the water by speed from blue at rest through green and yellow to red for 3 m/s or faster. Leave the barrier and camera fixed. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "OpenFOAM interFoam",
+    "width": 640,
+    "height": 320,
+    "frames": 124,
+    "fps": 24,
+    "duration": 0.738,
+    "unit": "s",
+    "panels": [
+      "Left",
+      "Right"
+    ],
+    "sha256": {
+      "initial.png": "256af8f5105531e5ee1f3ce29c8fe0f100f9e42bec76bb78c6ce74e2bcb67487",
+      "simulation.mp4": "8b02f98339a54d95049b35a8107a8533faf92e92dc55b47f89b6e1e8a6297642",
+      "enhanced.mp4": "0f04d27ef93726705d2501d3958138f0767090503dc12731c46246aced920c6d",
+      "ours.mp4": "c1cfe9a485d1ba7a7fb245ee56c1afe4a4f8847931e96541a3eee53668d66b26",
+      "original.mp4": "0dbb6941e5fc4e72b04aa7b673c904b402b5a518d4c06e60aadbd1d6e5b4376c",
+      "mini.jpg": "526d1db0d5fb60bf80b6e4c4e707118644b1b147d84489f8f077b02ed295bbb6"
+    }
+  },
+  "F04": {
+    "case": "F04-droplet",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the left view and B is the right view. Two identical round water drops of diameter 27 mm fall from rest at the center of separate 18 cm square containers. The pools are initially still, 45 mm deep. The gaps from the bottoms of the drops to the water are 27 mm on the left and 81 mm on the right. Release both at time zero. Follow their fall, collision with the surface, splash, cavity and waves for 184.5 ms. Use a 2D cross section, gravity 9.81 m/s², water density 1000 kg/m³, air density 1 kg/m³, surface tension 0.07 N/m, water kinematic viscosity 1e-6 m²/s, air 1.48e-5 m²/s. Keep both pools and their walls fixed. Show speed in water from blue at rest through green and yellow to red at 1.5 m/s or faster, and a pale edge on the free surface. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "OpenFOAM interFoam",
+    "width": 640,
+    "height": 320,
+    "frames": 124,
+    "fps": 24,
+    "duration": 184.5,
+    "unit": "ms",
+    "panels": [
+      "Left",
+      "Right"
+    ],
+    "sha256": {
+      "initial.png": "c87792411df81ce4016382d4bbe7fe36e9194f2970694144cce508d666f3bc66",
+      "simulation.mp4": "6bcc6ca777defecf0ff79be171577c8d400615914ed8ddfc0d8f879a14d1b6d3",
+      "enhanced.mp4": "7ddcc6aa1a53456f39a32e6aa617ff7b5ff543b92a43151b75d2bfcfadcc259d",
+      "ours.mp4": "ac049b984e30d83e211ab4bc133f27dd2260e3ae5e8cf1053926f94b4300952e",
+      "original.mp4": "2c3a5917072815af2d6fd36401525dc3c43036d62bedfb96f7bcb8d3feabffe2",
+      "mini.jpg": "ca5ee44d7381c9400294872c6b7da105c6eb77572e75059642dc8e2a595f76d6"
+    }
+  },
+  "A01": {
+    "case": "A01-cylinder-wake",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the top view and B is the bottom view. In a 2D low-speed model wind tunnel compare a round post above and a square post below. Both are 20 mm across. Show the developing air wake for 16.4 s. Domain size 25 by 12 post widths, posts centered at (5,6) widths. Start with uniform horizontal velocity plus a weak upward disturbance v/U=0.05 exp(-r²), where r is distance in post widths from the center. Both objects stay fixed. Air enters from the left at 0.075 m/s, kinematic viscosity 1.5e-5 m²/s. No slip on objects, free slip at the top and bottom, zero gauge outlet pressure. Show short white dashes carried downstream around the silhouette. Color by vorticity, the local rotation of the air, cyan where it turns clockwise and orange where it turns counterclockwise. Leave the field dark below 1.125 per second and brighten to the palest tone at 15 per second. Outline in white the region where horizontal velocity is below -0.001125 m/s. Keep the two windows, timings and color scales synchronized. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "Gmsh + OpenFOAM icoFoam",
+    "width": 640,
+    "height": 320,
+    "frames": 124,
+    "fps": 24,
+    "duration": 16.4,
+    "unit": "s",
+    "panels": [
+      "Top",
+      "Bottom"
+    ],
+    "sha256": {
+      "initial.png": "db680a2312280f2bac01d94477acc248e29d8097f432952c82a1ed1d8f6816b8",
+      "simulation.mp4": "f92e9488309e559ba73be2a8b771309d275506ff6d92792fd9d657d45a49e49d",
+      "enhanced.mp4": "1702d61c736904fd3fedfef1147a44c584a3194d2e8662d777ee3a082bd61b14",
+      "ours.mp4": "f9917f8f73341568970c93f7dc1ae34c887c40d444d8b4a7b7eee4e9bdfae520",
+      "original.mp4": "780268f3ae488a0607d950365f7f05b25a43fcad9c7fc7b8e82ca08498956181",
+      "mini.jpg": "510bae4776971f26fec496c12940eeb8eeaeecb83f1200293a886df2bda60201"
+    }
+  },
+  "A05": {
+    "case": "A05-windbreak",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the top view and B is the bottom view. Wind flows over a level floor past two fences, viewed from the side. Fence A is solid. Fence B has three through-slots. Each fence is 10 mm high and 2.5 mm thick and starts at x=0. The three slots are 1 mm tall and centered 2.5, 5 and 7.5 mm above the floor. At time zero, step the uniform inlet at x=-40 mm from rest to 0.30 m/s. Use a 2D domain with a no-slip floor and fence, slip ceiling at 50 mm, pressure outlet at 100 mm, and air kinematic viscosity 1.5e-5 m²/s. Run for 0.82 s. Keep the white measurement boxes fixed, 10 to 30 mm behind each fence and 2 to 8 mm above the floor. Show air speed from dark purple at rest through teal and green to yellow at 0.675 m/s, and reverse horizontal flow below -0.0045 m/s in orange. Move fine white streaks with the air. Geometry stays fixed. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "OpenFOAM icoFoam",
+    "width": 640,
+    "height": 320,
+    "frames": 124,
+    "fps": 24,
+    "duration": 0.82,
+    "unit": "s",
+    "panels": [
+      "Top",
+      "Bottom"
+    ],
+    "sha256": {
+      "initial.png": "c741b65a8806e6264778946b0a82ee10387c5edc1e022c739108788a0329b0f7",
+      "simulation.mp4": "083f60ef2203942d82fb29c7cf0a3370acf92e574d3a474200816e3aea2bf585",
+      "enhanced.mp4": "6d293fd48ddb5a2f3706c346c49a8ffb976fcb0d59345d0dd0e1ae663873ee56",
+      "ours.mp4": "15fe9258016523c325f090f36917d7820572bfb034a47e734d12f5fe14b150d3",
+      "original.mp4": "d2e06fb2f5d90547697925a18c77dfd6d8f692d6e19c1a86a73a276cf4fc6dc7",
+      "mini.jpg": "76f7476bc13408d7f01621f8a5ff93c398bc43a4e9c5624d6e19fcf5f33c9d0e"
+    }
+  },
+  "P04": {
+    "case": "P04-pegboard",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the left view and B is the right view. Drop 66 identical beads at rest onto a staggered array of stationary 12 mm diameter pegs. There are 8 rows from y=260 to 92 mm at 24 mm intervals. Each has 9 pins from x=-100 to 100 mm at 25 mm spacing, with every second row shifted right by 12.5 mm. Initial bead centers form an 11 by 6 grid from x=-43.5 and y=298 mm with 8.7 mm spacing. Compare low impact damping at left and high at right. Normal damping rates are 900/s and 7800/s respectively, friction coefficient 0.18. Keep the dashed line at y=78 mm. Follow the fall for 984 ms. Use a vertical 2D cross section with floor y=0 and walls x=±120 mm. Add identical independent uniform ±0.2 mm jitter to initial xy pairs in row-major order with NumPy default_rng seed 536. Moving spheres are 8 mm in diameter, density 2500 kg/m³. Gravity is 9.81 m/s². Include rotation and a linear spring, viscous damping and Coulomb friction with contact history. Normal stiffness is 21000 N/m, tangential stiffness 2/7 of normal, normal dashpot coefficient equals damping rate times effective mass, tangential damping half of normal. Use the same contact law for walls. White beads turn orange below the dashed line. Preserve every bead. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "LAMMPS 22 Jul 2025 · granular DEM",
+    "width": 512,
+    "height": 384,
+    "frames": 124,
+    "fps": 24,
+    "duration": 984,
+    "unit": "ms",
+    "panels": [
+      "Left",
+      "Right"
+    ],
+    "sha256": {
+      "initial.png": "7e1c6a55f017a2d1b4567049a0d2b7262d1808ddd1179dae774c8928d8394932",
+      "simulation.mp4": "6d64327ebeccd529138fb7971a2569fddc0f94d763c4585f1c19347b9e8cdb5f",
+      "enhanced.mp4": "1091c397e3922819df5ab7637f608889351fcf9ed71813f0ced29d9a6dc3251f",
+      "ours.mp4": "bfbe6eafc17619376e3fea9ab319ab874f0f90873cf1c02e202f02ff627166ff",
+      "original.mp4": "0591e83d3389e94aa3bdaf6c6b184ff0e9133bc150eea0744ea3fc9b4bd794a7",
+      "mini.jpg": "f2622e4ba9d41eb71600634451216ceef65606d3ff311fa7b94705a5c168225c"
+    }
+  },
+  "M02": {
+    "case": "M02-moving-load",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the top view and B is the bottom view. Two identical 8 m concrete beams, 0.4 m deep, rest horizontally with a pin on the left and a roller on the right at mid-depth. A 120 kN downward point force moves at constant speed on the top from left to right, crossing A in 104 ms and B in 208 ms. Show its position by a yellow arrow, remove it as it exits and keep watching the unloaded span until t=260 ms. Both beams start undeformed with zero velocity. Track vertical displacement at midspan. Model linear isotropic plane stress, width into the page 1 m, E=30 GPa, Poisson ratio 0.2, density 2400 kg/m³. Neglect self-weight and damping. Draw the deformed mesh with vertical displacements amplified by 32 only. Color by axial stress, blue at -10 MPa, near white at zero, red at +10 MPa. The yellow dot follows the same material point throughout. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "scikit-fem P2 plane stress + Newmark",
+    "width": 640,
+    "height": 352,
+    "frames": 124,
+    "fps": 24,
+    "duration": 260,
+    "unit": "ms",
+    "panels": [
+      "Top",
+      "Bottom"
+    ],
+    "sha256": {
+      "initial.png": "c7792f7f3f86cf193aeaf2e267f5c5393ff5f0f8d32a48cca3537cf0f251aa55",
+      "simulation.mp4": "597b6755ced93b5df75dd555960530fac0ef682b84909353a6330dd383dfa54f",
+      "enhanced.mp4": "09a0c10885ac01a2467267e25c9d033b6fd64fadfb0249e0d12f160a2121f05d",
+      "ours.mp4": "3af30b569c30fb8f7c60e67f94b682c462b66cfad36f0da4c4a3dd13865d8575",
+      "original.mp4": "e5e922c29f35470ee1dc5e7c3f8b22b5cce38cc3b4db3229336d4f22eb48bb7e",
+      "mini.jpg": "ab6b58f9975c68be6195034eb0d01092b15b7462bb530667524f30f3f40d0b11"
+    }
+  },
+  "M04": {
+    "case": "M04-bouncing-ball",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the left view and B is the right view. Release two 1 kg balls with their bottoms 24 cm above the midpoint of separate, initially horizontal 2 m elastic nets at rest. Each ball moves vertically under g=9.81 m/s². Model each net in cross-section as a taut string with mass 0.25 kg/m and fixed ends, constant tension 120 N at left and 480 N at right. Neglect net weight and damping. The center of each string pushes upward on the ball with force 28000 N/m times positive overlap between the string center and the bottom of the ball. Track for 1.10 s. Show the actual traveling waves and ball rebound, mark the center deflection in yellow during contact. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "scikit-fem P1 string + unilateral contact",
+    "width": 640,
+    "height": 192,
+    "frames": 124,
+    "fps": 24,
+    "duration": 1.1,
+    "unit": "s",
+    "panels": [
+      "Left",
+      "Right"
+    ],
+    "sha256": {
+      "initial.png": "58c712a867bb8a6d4e16b987edbe6ff6e8451746a35bb59c467fe21a479dfab9",
+      "simulation.mp4": "18dd901c77a67ceb23db3f9d3ca3357e3ea3b9306f5218ca85639cbc4512ae7c",
+      "enhanced.mp4": "ee04322fdc230caacbb055e078184b4d90b5d8d82b6b61689c85e332969f30a8",
+      "ours.mp4": "87e721df9c6b2bd942dffdb0e18069860c3bd1783eb641fbf31ade58b3074147",
+      "original.mp4": "c86e779321db306fb3a4cbcdfee29db850b44da31838adb7390dac5397dc2cfb",
+      "mini.jpg": "28336b6c9b52b5e685ef0ef147478cb7af6c0afe3d0e180d07d80cbded5981cc"
+    }
+  },
+  "T05": {
+    "case": "T05-hot-pan",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the left view and B is the right view. Heat two circular pan bottoms from uniform 20°C, top view. Radius 0.12 m, thickness 0.006 m, negligible through-thickness gradients. Use the axisymmetric in-plane heat equation. Left copper has conductivity 385 W/(m K), specific heat 385 J/(kg K), density 8960 kg/m³. Right cast iron has 52 W/(m K), 460 J/(kg K), 7200 kg/m³. Apply 300 W to each underside uniformly inside the centered 0.04 m radius marked by a dashed gold ring. Keep the rest of the underside and rim insulated, use symmetry at the center and top-surface convection at 12 W/(m² K) to room air at 20°C. Simulate 0 to 120 s, excluding handles from heat transfer. Color the surface by temperature on the fixed shared blue 20°C through cyan, mint, yellow to red 180°C scale. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "Axisymmetric finite volumes · implicit radial conduction",
+    "width": 640,
+    "height": 256,
+    "frames": 124,
+    "fps": 24,
+    "duration": 120,
+    "unit": "s",
+    "panels": [
+      "Left",
+      "Right"
+    ],
+    "sha256": {
+      "initial.png": "27b729cabf12d87ed6db13022cb0e057e454f4e7a782c08d0a90672302b4693a",
+      "simulation.mp4": "a0e28d45db8cc458aaf757802afa7dcdaa44207facc7b3dcf3f19f437c6d553e",
+      "enhanced.mp4": "b6b5e05e6b125462acbb066f211fd67abc667fd72d1de7b745143c810dbe03ab",
+      "ours.mp4": "d3d81cd211c6eed5ccd05880b4fb99591136d647cfe9332806fdd7d7ba20ccb4",
+      "original.mp4": "d52506b6bf2048d027ba3f3f89ca3f2f7a74d2c984af1ba1dee30647af258ccd",
+      "mini.jpg": "558132caad77ea1c3f82404d6e5afaeebc31e174509e8be4a85a72574dd82221"
+    }
+  },
+  "T01": {
+    "case": "T01-spoons",
+    "prompt": "Fixed scientific animation of two synchronized experiments. A is the top view and B is the bottom view. Simulate axial heat conduction along two straight 0.10 m spoon handles, A stainless steel and B wood. The oval spoon bowls at the left are held at 95°C by hot water. At t=0 the dry handles are uniformly 20°C except their roots at x=0 fixed at 95°C. Use constant thermal diffusivities 4.0e-6 and 1.2e-7 m²/s respectively, uniform cross-section, insulated sides and zero heat flux at each right tip x=0.10 m. Evolve 0 to 1200 s. Color the handle temperature along its length, blue at 20°C through cyan, mint and yellow to red at 95°C. Render 124 equally spaced samples of the stated interval including both endpoints. Playback is 24 fps. Match the supplied first image exactly. Show only the physical scene, colors and motion. Maintain the same framing, geometry, background and scale throughout. Keep every frame free of text, digits, legends, counters, charts, gauges and side panels. No cuts or camera movement.",
+    "solver": "1D heat equation · images and eigenmodes",
+    "width": 640,
+    "height": 192,
+    "frames": 124,
+    "fps": 24,
+    "duration": 1200,
+    "unit": "s",
+    "panels": [
+      "Top",
+      "Bottom"
+    ],
+    "sha256": {
+      "initial.png": "6a4d5204df54967098b07b51cacd5534da64d3d02a897914b25d8db268db3e29",
+      "simulation.mp4": "133bf0a75955f9d3c96edf38999f9acc375130396c26ed2521e7665d6cc81a7f",
+      "enhanced.mp4": "fb1a246e2301952b6cbf879496281a8894f54373aacec261632e95de90b50969",
+      "ours.mp4": "1524d1c9735b40114a556584600f059355713b1387ed05ba59f2e0503bf12d61",
+      "original.mp4": "b214b9adb273aab76dfed514164429374cdbefc9c036218cb6af503aab90383f",
+      "mini.jpg": "43a5d385bb5137dceede5828be7ea34eef38b623397fa861246500a5d39f8ada"
+    }
+  }
+}
