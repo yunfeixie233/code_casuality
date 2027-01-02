@@ -13,9 +13,118 @@ window.SITE = {
       ["PhyCoVE (Full, Joint)", 2.08, 37.17, 100],
       ["PhyWorldBench", 33.33, 49.52, 100],
       ["Sci-VBench (SCC)", 2.702, 3.156, 5],
-      ["RBench (Task Comp.)", 41.5, 51.5, 100],
+      ["RBench (Task Comp.)", 41.5, 51.0, 100],
       ["CoW-Bench", 81.43, 87.14, 100],
       ["CoVEBench (IFS)", 77.53, 90.24, 100],
+    ],
+  },
+  // Detailed per-benchmark metric tables at the end of the page (excluding Physics-IQ).
+  benchDetails: {
+    title: "Detailed benchmark results",
+    lede: "Per-benchmark metric breakdowns comparing frozen MiniMax-H3 against Code as Causality under each benchmark’s official evaluator.",
+    tables: [
+      {
+        title: "WorldReasonBench",
+        cap: "Official open-ended QA & process-aware score (%), Qwen/Qwen3.5-27B, on 76 videos (385 questions)",
+        cols: ["Overall", "Quant. Math", "Spatial Geo.", "Reasoning", "Temporal", "Hard", "Weighted"],
+        fmt: [2, 2, 2, 2, 2, 2, 2],
+        rows: [
+          { label: "MiniMax-H3", vals: [15.70, 12.63, 18.77, 10.53, 5.26, 9.21, 15.66] },
+          { label: "Code as Causality", ours: true, vals: [58.07, 70.70, 45.44, 63.16, 40.13, 60.53, 58.92] },
+        ],
+      },
+      {
+        title: "PhyCoVE (Full)",
+        cap: "Official GPT-6 Astra judge (Joint Pass %, EA / PC 1 to 5) and Kinetics-400 I3D visual fidelity, on 530 matched counterfactual videos",
+        cols: ["Joint Pass (%)", "Edit Acc.", "Phys. Consist.", "FVD ↓", "PSNR (dB)", "SSIM", "LPIPS ↓"],
+        lower: [3, 6],
+        fmt: [2, 2, 2, 1, 2, 3, 3],
+        rows: [
+          { label: "MiniMax-H3", vals: [2.08, 1.39, 4.73, 1178.6, 9.78, 0.257, 0.749] },
+          { label: "Code as Causality", ours: true, vals: [37.17, 3.55, 4.35, 52.5, 31.61, 0.951, 0.059] },
+        ],
+      },
+      {
+        title: "CoVEBench",
+        cap: "Official Qwen3.5-122B subjective evaluation (%) and objective video metrics, on 626 videos",
+        cols: ["IFS", "UAS", "VRS", "SEM", "MSM", "AES", "VQR"],
+        fmt: [2, 2, 2, 2, 3, 3, 3],
+        rows: [
+          { label: "MiniMax-H3 (PE)", vals: [77.53, 59.44, 80.58, 97.10, 0.650, 4.995, 4.249] },
+          { label: "Code as Causality", ours: true, vals: [90.24, 71.40, 81.80, 94.18, 0.700, 4.950, 4.065] },
+        ],
+      },
+      {
+        title: "VBVR-Pro",
+        cap: "Official visual reasoning accuracy (%), across In-Domain, Out-of-Domain, and all five categories, on 500 videos",
+        cols: ["Overall", "In-Domain", "Out-of-Domain", "Abstraction", "Perception", "Spatiality", "Transform.", "Knowledge"],
+        fmt: [2, 2, 2, 2, 2, 2, 2, 2],
+        rows: [
+          { label: "MiniMax-H3 (PE)", vals: [73.68, 67.99, 79.37, 78.14, 77.80, 72.27, 74.60, 61.51] },
+          { label: "Code as Causality", ours: true, vals: [85.77, 80.84, 90.71, 86.80, 90.74, 85.56, 86.33, 74.92] },
+        ],
+      },
+      {
+        title: "PCVE-RigidBench",
+        cap: "Official rigid-body physics editing score (PES), trajectory error (TE), mask IoU, and visual fidelity, on 129 videos",
+        cols: ["Removal PES", "Mean PES", "TE (px) ↓", "Mask IoU", "PSNR (dB)", "SSIM", "LPIPS ↓"],
+        lower: [2, 6],
+        fmt: [3, 3, 1, 3, 2, 3, 3],
+        rows: [
+          { label: "MiniMax-H3", vals: [-0.097, -0.252, 180.0, 0.119, 6.89, 0.149, 0.833] },
+          { label: "Code as Causality", ours: true, vals: [0.815, 0.669, 40.5, 0.616, 34.11, 0.970, 0.041] },
+        ],
+      },
+      {
+        title: "PhyWorldBench (Anti-Physics)",
+        cap: "Official 8-frame CAP evaluation (%), GPT-4o, on 105 counterfactual anti-physics prompts",
+        cols: ["CAP (Both)", "Objects & Events", "All Standards"],
+        fmt: [2, 2, 2],
+        rows: [
+          { label: "MiniMax-H3", vals: [33.33, 54.29, 35.24] },
+          { label: "Code as Causality", ours: true, vals: [49.52, 72.38, 51.43] },
+        ],
+      },
+      {
+        title: "Sci-VBench",
+        cap: "Official scientific phenomenon score (0 to 5) and visual quality (VT, 0 to 1), Qwen3.5-397B, on 150 videos",
+        cols: ["Overall", "Causal (SCC)", "Physical (PG)", "Scene (SC)", "Visual (VT)"],
+        fmt: [3, 3, 3, 3, 3],
+        rows: [
+          { label: "MiniMax-H3 (PE)", vals: [3.393, 2.702, 3.651, 3.229, 0.747] },
+          { label: "Code as Causality", ours: true, vals: [3.568, 3.156, 3.833, 3.309, 0.744] },
+        ],
+      },
+      {
+        title: "CoW-Bench",
+        cap: "Counterfactual world editing success (%) and physics score across all seven categories, on 140 videos (3 trials)",
+        cols: ["Edit Succ.", "Physics", "Collision", "Deform.", "Fluids", "Reflect.", "Shadow", "Smoke", "Support"],
+        fmt: [1, 3, 1, 1, 1, 1, 1, 1, 1],
+        rows: [
+          { label: "MiniMax-H3", vals: [81.4, 0.801, 80.0, 90.0, 70.0, 80.0, 80.0, 95.0, 75.0] },
+          { label: "Code as Causality", ours: true, vals: [87.1, 0.859, 95.0, 85.0, 80.0, 85.0, 100.0, 75.0, 90.0] },
+        ],
+      },
+      {
+        title: "RBench",
+        cap: "Official robot manipulation evaluation (%), on 50 videos",
+        cols: ["Overall", "Task Comp.", "Action Exec.", "Obj. Consist.", "Manip. Consist.", "Anomaly"],
+        fmt: [2, 2, 2, 2, 2, 2],
+        rows: [
+          { label: "MiniMax-H3 (PE)", vals: [27.05, 41.50, 25.00, 39.00, 30.00, 23.50] },
+          { label: "Code as Causality", ours: true, vals: [29.60, 51.00, 25.00, 37.00, 28.00, 23.00] },
+        ],
+      },
+      {
+        title: "World Models’ Last Exam",
+        cap: "Official physics benchmark evaluation (evaluate.py, %), on 40 tasks (160 videos)",
+        cols: ["Overall", "Hard"],
+        fmt: [2, 2],
+        rows: [
+          { label: "MiniMax-H3 (PE)", vals: [58.37, 38.60] },
+          { label: "Code as Causality", ours: true, vals: [70.54, 62.40] },
+        ],
+      },
     ],
   },
   // The teaser: three tasks, up to three cases each, and the same four steps for all of them. A case names what its

@@ -1017,6 +1017,40 @@
     seen.observe(box);
   }
 
+  /* ---------- benchmark detail tables ---------- */
+  function benchDetails() {
+    const data = SITE.benchDetails, box = $("#benchDetails");
+    if (!data || !box) return;
+    $("#benchDetailsTitle").textContent = data.title;
+    $("#benchDetailsLede").textContent = data.lede || "";
+    for (const tbl of data.tables) {
+      const lower = new Set(tbl.lower || []);
+      const best = tbl.cols.map((_, ci) => {
+        const vs = tbl.rows.map(r => r.vals[ci]);
+        return lower.has(ci) ? Math.min(...vs) : Math.max(...vs);
+      });
+      const colgroup = el("colgroup", {}, el("col", { class: "bt-name" }), ...tbl.cols.map(() => el("col")));
+      const thead = el("thead", {}, el("tr", {}, el("td"), ...tbl.cols.map(c => el("th", { scope: "col", text: c }))));
+      const tbody = el("tbody", {}, ...tbl.rows.map(r =>
+        el("tr", { class: r.ours ? "k-ours" : "" },
+          el("th", { scope: "row", text: r.label }),
+          ...r.vals.map((v, ci) => {
+            const digits = (tbl.fmt && tbl.fmt[ci] != null) ? tbl.fmt[ci] : 2;
+            const txt = v.toFixed(digits).replace("-", "−");
+            const isWin = v === best[ci] && tbl.rows.some(o => o.vals[ci] !== v);
+            return el("td", {}, isWin ? el("b", { text: txt }) : txt);
+          })
+        )
+      ));
+      const table = el("table", { class: "bt", style: `--n:${tbl.cols.length}` }, colgroup, thead, tbody);
+      box.append(el("div", { class: "bench-block" },
+        el("h3", { class: "bench-h", text: tbl.title }),
+        el("p", { class: "bench-cap", text: tbl.cap }),
+        el("div", { class: "bt-scroll" }, table)
+      ));
+    }
+  }
+
   /* ---------- world model ---------- */
   const pairs = new Map();
   // A comparison that has played through is not simply played again: its row decides what comes next.
@@ -2026,7 +2060,8 @@
       ...SITE.apps.groups.flatMap(group => [[group.id, groupName(group)], ...group.parts.flatMap(part => [
         ...(part.title ? [[part.id, part.title]] : []),
         // A part with one row is that row.
-        ...(part.rows.length > 1 ? part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.title ? part.id : group.id]) : [])])])];
+        ...(part.rows.length > 1 ? part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.title ? part.id : group.id]) : [])])]),
+      ...(SITE.benchDetails ? [["results", "Benchmark details"]] : [])];
     const links = items.map(([id, name, sub]) =>
       el("a", { href: `#${id}`, class: sub ? "sub" : "" }, el("i", { "aria-hidden": "true" }), el("span", { text: name })));
     const list = el("div", { class: "side-list", id: "sideList" }, ...links);
@@ -2155,6 +2190,7 @@
       pipeline($("#method"), SITE.method, outlines, cuts);
       bench();
       apps(cuts, records, outlines);
+      benchDetails();
       sidebar();
       follow();
     });
