@@ -376,10 +376,10 @@ window.SITE = {
     {
       id: "sim", title: "Counterfactual",
       clips: [
-        { id: "N01", chip: "Mirror image", ask: "Raise one arm while the reflection folds its arms and turns away",
-          law: ["Turn the reflection away.", "away=ease(t,96,114)"],
-          base: "The reflection raises an arm along with her.",
-          ours: "She holds her arm up while her reflection folds its arms and turns away." },
+        { id: "N01", archived: true, chip: "Reverse gravity", ask: "Make wine flow back up",
+          law: ["Curve the stream back toward the rim.", "yy = lip+dep*(2.*q-q*q)"],
+          base: "The wine collects at the bottom and the glass fills up.",
+          ours: "The stream turns upward and escapes over the rim." },
         { id: "N07", chip: "Reversed buoyancy", ask: "Make the bowling ball float and the feather sink",
           law: ["Find how much of the ball is submerged.", "fraction=h*h*(3*radius-h)/(4*radius**3)"],
           base: "The ball plunges below the surface ahead of the feather.",

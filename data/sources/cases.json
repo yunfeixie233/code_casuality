@@ -935,29 +935,33 @@
     "clips": [
       {
         "id": "N01",
-        "title": "Raise one arm while the reflection folds its arms and turns away",
+        "title": "Make wine flow back up",
         "mode": "t2v",
-        "case": "cat6_custom_mirror_desync",
-        "benchmark": "custom_antiphysics",
+        "case": "pwb_anti_317_1",
+        "benchmark": "phyworldbench_antiphysics",
         "source": {
-          "collection": "Video CaP Studio",
-          "revision": "showcase640-v1",
-          "width": 640,
-          "height": 352,
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_317_1.mp4",
+          "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_317_1.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
           "frames": 124,
-          "fps": 24,
-          "baseline": "showcase640_v1_minimax_h3/results/cat6_custom_mirror_desync/minimax_h3_final.mp4",
-          "guided": "showcase640_v1_vcap/results/cat6_custom_mirror_desync/video_cap_final.mp4"
+          "fps": 24
         },
         "program": {
-          "path": "showcase640_v1_vcap/results/cat6_custom_mirror_desync/edit_video.py",
+          "path": "pwb_anti_317_1/edit_video.py",
           "lines": [
-            312
+            68,
+            89,
+            179
           ],
-          "highlight": 312
+          "highlight": 89,
+          "sha256": "de3e47bc1b8d1e0b6526f30a239c5e20a6368d334efe851b18e7f88adef46cc5"
         },
         "comparison": {
-          "frame": 115,
+          "frame": 86,
           "circles": false
         }
       },

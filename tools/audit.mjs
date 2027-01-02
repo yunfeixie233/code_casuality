@@ -158,7 +158,8 @@ for (const name of ["cases"]) {
         for (const path of [...have].filter(p => p.startsWith(`media/cut/${clip.id}-`)).sort())
           content.update(fs.readFileSync(at(path)));
         const sha = content.digest("hex");
-        if (!["H02", "H03", "H07", "H08", "H09", "S03"].includes(clip.id) || prompts.cases[clip.id] ||
+        const wine = clip.id === "N01" && record.case === "pwb_anti_317_1";
+        if ((!wine && !["H02", "H03", "H07", "H08", "H09", "S03"].includes(clip.id)) || prompts.cases[clip.id] ||
             clip.guidedNote !== (clip.id === "H03" ? "Pixel-editing program" : undefined) ||
             archived?.case !== record.case || sha !== archived?.cut_sha256 || cuts[clip.id]?.rev !== sha.slice(0, 16))
           gaps.push(`Check archived comparison ${clip.id}`);

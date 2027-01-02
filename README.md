@@ -118,8 +118,9 @@ the benchmarks, and then the downstream applications with an overview above thei
 
 ## Verifying the comparisons
 
-The gallery credits GPT-6.3 Astra for MiniMax-H3 prompt enhancement on 44 comparisons and
-ten simulation tasks. The five archived edits and S03 display only the baseline model name.
+The gallery credits GPT-6.3 Astra for MiniMax-H3 prompt enhancement on 43 comparisons and
+ten simulation tasks. The five archived edits, the red wine example (`N01`) and `S03` display only
+the baseline model name.
 H03 also omits the author credit because the recording does not identify the code author.
 Both checks verify their media hashes. The Python check preserves these records with `--write`.
 

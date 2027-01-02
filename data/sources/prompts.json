@@ -120,32 +120,6 @@
       },
       "cut_sha256": "d9f02cea19b533c6b7cde925e2df09aaf809ff9c5bd4e5ebef170da235cc0d53"
     },
-    "N01": {
-      "case": "cat6_custom_mirror_desync",
-      "mode": "enhanced",
-      "kind": "T2VA",
-      "model": "gpt-6.3-astra",
-      "seed": 7591,
-      "key": "6f3028ed5b001e0c701f2185742030ef0c8176102c827f9ff86d941ac6d8bfa7",
-      "prompt_sha256": "27197d154b11e4e51d201c07b9d5300125d24b7fdbf709a7dd483b5fbd0f9d62",
-      "baseline_sha256": "9ae0ac6c270327fed39dededa547fd93c47536874cdfc60abc7f49311b781e05",
-      "guided_sha256": "edd2cbd3f483a5db1504c5abcaf08a55e2cb6ba9ca9a1189d0b27f3618cdcfdf",
-      "program_sha256": "83e0f075f46a3579aac5bee69230571e9f8ae9683868ed09932e5ea6a1c26879",
-      "renders": [
-        {
-          "target": "ecfaf8b0098966f2d0f3f2438986fd1f1f2934de49c42dcd0a362f5ea67cb9ff",
-          "source": "6f138120a23dcf5389af00f3bd1d16ebd9d92282168526043077de8bbd9bb23b"
-        },
-        {
-          "target": "2800e0a734781afb9fd5f96f850ed89c420c71aac46c77e8914d1d8c17c9998e",
-          "source": "3ca993e020615fe000055f272dfeb15deaa0174f66661d7186646bd73a39a46a"
-        }
-      ],
-      "lines": {
-        "312": "away=ease(t,96,114)"
-      },
-      "cut_sha256": "d6c8f6aa5fa3b7866113dec0ac67ead7f44eb3bcbc467e374914184554b957a0"
-    },
     "N07": {
       "case": "cat6_custom_bowling_floats_feather_sinks",
       "mode": "enhanced",
@@ -1391,6 +1365,10 @@
     "H09": {
       "case": "CoW-0076",
       "cut_sha256": "3bca8848b235352c361f6b099e98202e815a2fb7e9eedb00897624d3fe7abd2a"
+    },
+    "N01": {
+      "case": "pwb_anti_317_1",
+      "cut_sha256": "7dfad9a8b0669068ec31fd17696e690c9ac5e511f08cec96d721f7bef0334478"
     },
     "S03": {
       "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
